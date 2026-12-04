@@ -109,19 +109,60 @@ p {
   position: sticky;
   top: 0;
   z-index: 10;
-  padding: calc(var(--safe-top) + 12px) calc(var(--safe-right) + 20px) 10px calc(var(--safe-left) + 20px);
+  padding: calc(var(--safe-top) + 4px) calc(var(--safe-right) + 20px) 4px calc(var(--safe-left) + 20px);
   background: rgba(14, 16, 19, 0.88);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
   backdrop-filter: saturate(180%) blur(16px);
 }
 
-.topbar__title {
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 2px;
   max-width: 640px;
+  min-height: var(--tap);
   margin: 0 auto;
+}
+
+.topbar__title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Unterseiten: Zurück-Knopf links, etwas kleinerer Titel */
+.topbar__back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin-left: -16px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.topbar__back svg {
+  width: 28px;
+  height: 28px;
+}
+
+.topbar__back:active {
+  background: var(--surface-2);
+}
+
+.topbar__back:not([hidden]) + .topbar__title {
+  font-size: 24px;
 }
 
 /* --------------------------------------------------------------------------
@@ -207,6 +248,26 @@ p {
   border-radius: 50%;
   background: var(--warning);
   box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* Training läuft */
+.tab--live::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: calc(50% + 9px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -302,6 +363,57 @@ p {
 
 .btn--block {
   width: 100%;
+}
+
+.btn--xl {
+  min-height: 68px;
+  font-size: 19px;
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn--danger {
+  color: var(--danger);
+  border-color: rgba(255, 90, 95, 0.35);
+}
+
+a.btn {
+  text-decoration: none;
+}
+
+/* Quadratischer Knopf nur mit Icon (z. B. Löschen) */
+.icon-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  margin: -8px -12px -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-btn:active {
+  background: var(--surface-2);
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 /* --------------------------------------------------------------------------
@@ -705,9 +817,672 @@ p {
   text-align: center;
 }
 
+/* Textfelder und Suche */
+.input--text {
+  padding-right: 16px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.search {
+  position: relative;
+}
+
+.search__icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 22px;
+  height: 22px;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input--search {
+  padding: 0 16px 0 48px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.input--search::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+.empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   Listen
+   -------------------------------------------------------------------------- */
+
+.list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 0;
+}
+
+.list-item:first-child {
+  padding-top: 4px;
+}
+
+.list-item:last-child {
+  padding-bottom: 0;
+}
+
+.list-item + .list-item {
+  border-top: 1px solid var(--border);
+}
+
+.list-item__title {
+  font-weight: 650;
+}
+
+.list-item__sub {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  padding: 10px 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.link-row > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+
+.link-row:active {
+  opacity: 0.6;
+}
+
+.link-row__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.link-row__title {
+  font-weight: 600;
+}
+
+.link-row__sub {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* Gruppen (Muskelgruppen) mit Liste in einer Karte */
+.group__title {
+  margin: 0 0 8px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.group__count {
+  margin-left: 4px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.link-list,
+.pick-list {
+  padding: 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.link-list > * + *,
+.pick-list > * + * {
+  border-top: 1px solid var(--border);
+}
+
+/* Übung auswählen */
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pick__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pick__name {
+  font-weight: 600;
+}
+
+.pick__sub {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.pick__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.pick[aria-pressed="true"] .pick__mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pick[aria-pressed="true"] .pick__name {
+  color: var(--accent);
+}
+
+.pick:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.pick:disabled .pick__mark::after {
+  content: "✓";
+}
+
+/* Knopf, der unten über der Tab-Leiste stehen bleibt */
+.action-bar {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+  z-index: 5;
+  margin: 0 -16px;
+  padding: 20px 16px 12px;
+  background: linear-gradient(to bottom, rgba(14, 16, 19, 0), var(--bg) 20px);
+}
+
+/* --------------------------------------------------------------------------
+   Laufendes Training
+   -------------------------------------------------------------------------- */
+
+.workout-head__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.workout-head__stats > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workout-head__value {
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.workout-head__stats > div:first-child .workout-head__value {
+  color: var(--accent);
+}
+
+.workout-head__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.exercise {
+  padding: 16px;
+}
+
+.exercise__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.exercise__titles {
+  flex: 1;
+  min-width: 0;
+}
+
+.exercise__name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.exercise__last {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.sets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sets__head,
+.set {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr) var(--tap);
+  align-items: center;
+  gap: 8px;
+}
+
+.sets--time .sets__head,
+.sets--time .set {
+  grid-template-columns: 28px minmax(0, 1fr) var(--tap);
+}
+
+.sets__head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.set__no {
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.input--set {
+  padding: 0 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.input--set::placeholder {
+  color: #5b636e;
+}
+
+.set__check {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.1s ease, transform 0.08s ease;
+}
+
+.set__check svg {
+  width: 26px;
+  height: 26px;
+}
+
+.set__check:active {
+  transform: scale(0.94);
+}
+
+.set--done .set__check {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.set--done .set__no {
+  color: var(--accent);
+}
+
+.set--done .input--set {
+  border-color: rgba(180, 240, 60, 0.35);
+  background: var(--accent-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Pausentimer (über der Tab-Leiste)
+   -------------------------------------------------------------------------- */
+
+:root {
+  --rest-timer-h: 84px;
+}
+
+.rest-timer {
+  position: fixed;
+  left: calc(var(--safe-left) + 10px);
+  right: calc(var(--safe-right) + 10px);
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 8px);
+  z-index: 25;
+  max-width: 620px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid rgba(180, 240, 60, 0.4);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.rest-timer__progress {
+  height: 4px;
+  background: var(--border);
+}
+
+.rest-timer__progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.25s linear;
+}
+
+.rest-timer__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 14px;
+}
+
+.rest-timer__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rest-timer__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.rest-timer__time {
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rest-timer__btn {
+  flex: none;
+  min-width: var(--tap);
+  height: var(--tap);
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.rest-timer__btn:active {
+  transform: scale(0.96);
+}
+
+.rest-timer__btn--skip {
+  padding: 0 14px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.rest-timer--done {
+  background: var(--accent);
+  border-color: var(--accent);
+  cursor: pointer;
+  animation: rest-done 0.5s ease-in-out 3;
+}
+
+.rest-timer--done .rest-timer__label,
+.rest-timer--done .rest-timer__time {
+  color: var(--accent-ink);
+}
+
+.rest-timer--done .rest-timer__btn,
+.rest-timer--done .rest-timer__progress {
+  display: none;
+}
+
+.rest-timer--done .rest-timer__row {
+  min-height: calc(var(--tap) + 16px);
+}
+
+@keyframes rest-done {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* Platz schaffen, solange der Timer sichtbar ist */
+body.has-rest-timer .view {
+  padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--rest-timer-h) + 24px);
+}
+
+body.has-rest-timer .toast {
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--rest-timer-h) + 16px);
+}
+
+body.has-rest-timer .action-bar {
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom) + var(--rest-timer-h));
+}
+
+/* --------------------------------------------------------------------------
+   Gespeichertes Training
+   -------------------------------------------------------------------------- */
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.summary__item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.summary__value {
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.done-list__item {
+  padding: 12px 0;
+}
+
+.done-list__item:first-child {
+  padding-top: 4px;
+}
+
+.done-list__item:last-child {
+  padding-bottom: 0;
+}
+
+.done-list__item + .done-list__item {
+  border-top: 1px solid var(--border);
+}
+
+.done-list__name {
+  font-weight: 650;
+}
+
+.done-list__sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.done-list__sets li {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.done-list__no {
+  margin-right: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.template-form .btn {
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Vorlage bearbeiten
+   -------------------------------------------------------------------------- */
+
+.tpl-row + .tpl-row {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.tpl-row__head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.tpl-row__head .icon-btn {
+  margin: -8px 0;
+}
+
+.tpl-row__head .icon-btn:last-child {
+  margin-right: -12px;
+}
+
+.tpl-row__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tpl-row__name {
+  font-weight: 650;
+}
+
+.tpl-row__sub {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.tpl-row--missing .tpl-row__name {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: var(--tap) 1fr var(--tap);
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.stepper__btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.stepper__btn:disabled {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+.stepper__value {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.stepper__value strong {
+  color: var(--text);
+  font-size: 19px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
     scroll-behavior: auto !important;
   }
 }

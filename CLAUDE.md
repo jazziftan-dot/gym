@@ -30,35 +30,46 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
   css/styles.css      alle Styles, Farben/Masse als CSS-Variablen in :root
   icons/              icon.svg (Favicon) + PNGs (180, 192, 512, maskable 512)
   js/
-    app.js            Einstieg: Hash-Router, Tab-Leiste, Start von DB und Service Worker
+    app.js            Einstieg: Hash-Router, Tab-Leiste, Zurück-Knopf, Start von DB und Service Worker
     config.js         LOCALE, BACKUP_REMINDER_DAYS, DAY_MS
     db.js             IndexedDB: Migrationen, get/put/remove, Settings, exportAll/importAll
     backup.js         Backup-Datei erstellen/teilen/einlesen, Erinnerungslogik
     pwa.js            Service-Worker-Registrierung, Update-Hinweis, Installationsstatus
     nutrition.js      Bedarfsrechnung (rein, ohne Browser): calculateTargets, ACTIVITY_LEVELS, GOALS, SEXES
     profile.js        Profil lesen/speichern, Eingaben prüfen (validateProfileInput), targetsForProfile
-    format.js         Datum, relative Tage, Zahlen und Spannen im Schweizer Format
-    ui.js             esc(), showToast(), placeholder(), targetsHtml()
+    exercises.js      Übungsbibliothek: Standardübungen, Muskelgruppen, eigene Übungen, Suche
+    workouts.js       Trainings: laufendes Training, letzte Werte, Kennzahlen, Abschluss, Vorlagen
+    timer.js          Pausentimer (Ton über Web Audio, Wake Lock)
+    format.js         Datum, Uhr/Dauer, Zahlen und Spannen im Schweizer Format, parseNumber
+    ui.js             esc(), showToast(), placeholder(), targetsHtml(), Formular-Bausteine
     icons.js          Linien-Icons (SVG-Strings)
     views/            eine Datei pro Tab: home, training, verlauf, rezepte, einstellungen
                       + profil.js (Willkommens-Bildschirm und «Profil bearbeiten»)
+                      + training-aktiv/-auswahl/-einheit/-vorlage.js (Unterseiten von Training)
+                      + uebungen.js (Übungsbibliothek)
 CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Website
 ```
 
 ## Architektur
 
-- **Routing:** Hash-Router (`#/home`, `#/training`, `#/verlauf`, `#/rezepte`, `#/einstellungen`, `#/profil`). Routen stehen in `ROUTES` in `app.js`; `tab: false` = ohne eigenen Tab, `parent` = welcher Tab hervorgehoben wird. Unbekannte Routen → Home.
+- **Routing:** Hash-Router `#/<route>/<params…>?<query>` (z. B. `#/training/vorlage/t_…`). Routen stehen in `ROUTES` in `app.js`; `tab: false` = ohne eigenen Tab, `parent` = welcher Tab hervorgehoben wird. Unbekannte Routen → Home.
 - **Erster Start:** Solange kein Profil gespeichert ist, zeigt `renderRoute()` für jede Route den Willkommens-Bildschirm (`views/profil.js`) ohne Tab-Leiste. Dort kann man auch direkt ein Backup importieren (neues iPhone).
 - **Profil und Bedarf:** Profil als Setting `profile` = `{ sex, birthYear, heightCm, weightKg, activity, goal, updatedAt }`. Gespeichert wird der Jahrgang statt des Alters (Alter stimmt so jedes Jahr). Berechnung in `nutrition.js`:
   - Kalorien: Grundumsatz nach Mifflin-St Jeor × Aktivitätsfaktor (1.2–1.9) × Zielfaktor (Fett abbauen 0.85, halten 1.0, aufbauen 1.1), angezeigt als Spanne ±100 kcal, auf 50 gerundet.
   - Protein 1.6–2.0 g/kg, Wasser 35 ml/kg – jeweils mit Bezugsgewicht (bei BMI über 30 das Gewicht bei BMI 30). Fett 25–30 % der Kalorien, Kohlenhydrate = Rest.
   - Bedarf immer mit `targetsForProfile(profile)` berechnen, nie Zahlen fest in den Code schreiben.
-- **Ansichten:** Jede Datei in `js/views/` exportiert `async function render(root, ctx)`. `root` ist ein neues, noch nicht eingehängtes `<div class="page">` → Elemente immer über `root.querySelector(...)` suchen, nie über `document.getElementById`. `ctx` bietet `navigate(id)`, `refresh()` und `updateBackupBadge()`.
+- **Ansichten:** Jede Datei in `js/views/` exportiert `async function render(root, ctx, { params, query })`. `root` ist ein neues, noch nicht eingehängtes `<div class="page">` → Elemente immer über `root.querySelector(...)` suchen, nie über `document.getElementById`. `ctx` bietet `navigate(pfad)`, `refresh()`, `updateBadges()` (Punkte an den Tabs), `setTitle(text)` und `setBack(pfad | null)` (Zurück-Knopf in der Kopfzeile).
 - **Datenbank:** `MIGRATIONS` in `db.js`; `DB_VERSION = MIGRATIONS.length`. Neue Stores nur über eine **neue Migration am Ende** anlegen, bestehende nie ändern.
   - Jeder Store braucht einen `keyPath` (In-line-Keys) – sonst funktioniert der Import nicht.
   - Nur JSON-taugliche Werte speichern (Datum als ISO-String `YYYY-MM-DD` bzw. Zeitstempel in ms, keine `Date`-Objekte, keine Blobs).
   - Ändert eine Migration die Form bestehender Datensätze, muss `importAll` ältere Backups (`schemaVersion` kleiner) entsprechend umwandeln.
   - Der Store `settings` (`{ key, value }`) zählt nicht als Nutzerdaten. Neue Stores mit Nutzerdaten zählen automatisch für die Backup-Erinnerung.
+- **Training:**
+  - Standardübungen stehen in `BUILTIN_EXERCISES` (`exercises.js`, feste ids – nie umbenennen, sonst passen alte Trainings nicht mehr). Im Store `exercises` liegen nur eigene Übungen (`u_…`), geänderte Standardübungen und Lösch-Markierungen (`{ id, deleted: true }`). Immer über `listExercises()` / `getExercise()` lesen.
+  - Übungstypen: `gewicht` (kg × Wdh.), `koerpergewicht` (Wdh., optional +kg), `zeit` (Sekunden).
+  - Laufendes Training = Setting `activeWorkout`, wird bei jeder Eingabe gespeichert. Beim Beenden landen nur abgehakte Sätze im Store `workouts` (Index `startedAt` und `exerciseIds` multiEntry → «letztes Mal»). Ende = spätestens 20 min nach dem letzten Satz.
+  - Vorlagen im Store `templates`: `{ id, name, exercises: [{ exerciseId, sets }] }`.
+  - Pausentimer (`timer.js`): Restzeit immer aus dem Endzeitpunkt berechnen. iOS kann in Web-Apps nicht vibrieren → Ton; `primeAudio()` muss im Tipp-Ereignis laufen. Einstellung im Setting `restTimerSec`.
 - **Backup:** Import-Ablauf für alle Stellen: `importBackupInteractive(ctx)` in `backup.js`. `exportAll()` liest alle Stores aus: `{ app: 'gym', schemaVersion, exportedAt, stores: { name: [...] } }`. `importAll()` ersetzt alles in **einer** Transaktion (bei Fehlern bleibt alles unverändert). Backups aus neueren Versionen werden abgelehnt. Auf dem iPhone läuft der Export über das Teilen-Menü (`navigator.share` mit Datei, Datei wird vorab erstellt, weil iOS das Teilen nur direkt nach dem Tippen erlaubt), sonst als Download.
 - **Service Worker:** Cache-first mit fester Dateiliste (`ASSETS`) und versioniertem Cache-Namen `gym-<VERSION>`. Neue Version → Toast «Neue Version verfügbar» → «Aktualisieren» lädt neu. Die Version wird in Einstellungen → App angezeigt.
 
@@ -87,5 +98,6 @@ Dann http://localhost:8000 öffnen. Service Worker funktionieren auf `localhost`
 ## Stand
 
 - Fertig: Grundgerüst, Tab-Navigation, PWA (Manifest, Service Worker, Icons), IndexedDB-Grundlage, Backup-Export/-Import mit 14-Tage-Erinnerung, Update-Hinweis, Profil mit Willkommens-Bildschirm und Bedarfsrechnung (Tagesziele auf Home, Profil in Einstellungen).
-- Platzhalter: Training, Verlauf, Rezepte, Tagesübersicht auf Home. Noch keine Stores für Nutzerdaten.
+- Fertig: Training (DB v2: `exercises`, `workouts`, `templates`) – Übungsbibliothek mit eigenen Übungen, Training mit Vorausfüllung vom letzten Mal, Abhaken, Pausentimer, Abschluss mit Dauer und Volumen, Vorlagen. Banner «Training läuft» auf Home.
+- Platzhalter: Verlauf, Rezepte, Tagesübersicht auf Home. Liegestütze (täglich) noch nicht erfasst.
 - Idee für später: Gewichtsverlauf erfassen und das Profilgewicht daraus aktualisieren.

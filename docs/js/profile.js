@@ -5,6 +5,7 @@
 // Statt des Alters wird der Jahrgang gespeichert, damit das Alter jedes Jahr von selbst stimmt.
 
 import { getSetting, setSetting } from './db.js';
+import { parseNumber } from './format.js';
 import { ACTIVITY_LEVELS, GOALS, SEXES, calculateTargets } from './nutrition.js';
 
 export const LIMITS = {
@@ -30,12 +31,7 @@ export function targetsForProfile(profile, now = new Date()) {
   return calculateTargets({ ...profile, age: profileAge(profile, now) });
 }
 
-/** «82,5», «82.5», « 82 » → Zahl; leer oder ungültig → NaN */
-export function parseNumber(value) {
-  const text = String(value ?? '').trim().replace(',', '.');
-  if (!/^\d+(\.\d+)?$/.test(text)) return Number.NaN;
-  return Number(text);
-}
+export { parseNumber };
 
 /**
  * Prüft die Eingaben aus dem Formular.

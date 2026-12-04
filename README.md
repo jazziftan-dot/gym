@@ -48,7 +48,20 @@ Ab dann ist jede Änderung, die auf `main` landet, nach 1–2 Minuten online.
 
 Ist eine neue Version online, erscheint in der App unten **«Neue Version verfügbar»** → auf **Aktualisieren** tippen. Kommt der Hinweis nicht: App im App-Umschalter ganz nach oben wegwischen und neu öffnen. Die aktuelle Version steht unter **Einstellungen → App → Version**.
 
-## 4. Backup
+## 4. Training
+
+- **Training starten:** Übungen antippen (die Nummern zeigen die Reihenfolge), dann **Training starten**. Über die Suche findest du Übungen nach Name oder Muskelgruppe, z. B. «Rücken» oder «Curl».
+- **Sätze erfassen:** Pro Satz Gewicht in kg und Wiederholungen eintragen, dann mit einem Tipp auf den Haken abhaken. Trägst du im ersten Satz etwas ein, übernehmen die folgenden Sätze den Wert automatisch. Bei Körpergewicht-Übungen (z. B. Klimmzüge) ist «+kg» ein optionales Zusatzgewicht, bei «Auf Zeit» (z. B. Plank) erfasst du Sekunden.
+- **Werte vom letzten Mal** sind beim nächsten Training schon eingetragen. Darüber steht, was du letztes Mal geschafft hast.
+- **Pausentimer:** Startet beim Abhaken eines Satzes. Oben im Training auf **Pausentimer** tippen, um zwischen 60, 90, 120, 180 Sekunden und «aus» zu wechseln. Mit −15/+15 anpassen, mit **Weiter** überspringen.
+- **Training beenden:** Gespeichert werden Datum, Dauer, Gesamtvolumen (Gewicht × Wiederholungen) und alle abgehakten Sätze. Nicht abgehakte Sätze zählen nicht.
+- **Vorlagen:** Nach dem Training unter «Als Vorlage speichern» einen Namen eingeben (z. B. «Oberkörper Zug»). Vorlagen startest du in der Training-Übersicht mit einem Tipp; unter **Bearbeiten** änderst du Name, Übungen, Reihenfolge und Satzanzahl.
+- **Übungen verwalten:** Über 40 Standardübungen sind dabei. Eigene Übungen hinzufügen, bearbeiten oder löschen unter **Training → Übungen verwalten**. Gelöschte Standardübungen lassen sich dort wiederherstellen.
+- Ein laufendes Training geht nicht verloren, wenn du die App schliesst – es wird bei jeder Eingabe gespeichert. Am Training-Tab leuchtet dann ein grüner Punkt.
+
+> **Hinweis zum Pausentimer auf dem iPhone:** iPhone-Web-Apps können **nicht vibrieren** – am Ende der Pause gibt es darum einen **Ton** (Lautlos-Schalter beachten). Der Ton kommt nur, solange die App offen ist. Während der Pause bleibt der Bildschirm deshalb eingeschaltet.
+
+## 5. Backup
 
 - **Einstellungen → Backup exportieren:** erstellt eine Datei `gym-backup-JJJJ-MM-TT.json` mit allen Daten. Im Teilen-Menü **«In Dateien sichern»** wählen und z. B. in iCloud Drive ablegen.
 - **Einstellungen → Backup importieren:** stellt alle Daten aus so einer Datei wieder her. Achtung: Die aktuellen Daten werden dabei ersetzt.

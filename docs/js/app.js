@@ -1,7 +1,7 @@
 // Einstiegspunkt: Tab-Navigation (Hash-Router), Start der Datenbank und des Service Workers
 
 import { ensureFirstUse, getBackupStatus } from './backup.js';
-import { openDB } from './db.js';
+import { getSetting, openDB } from './db.js';
 import { icons } from './icons.js';
 import { getProfile } from './profile.js';
 import { registerServiceWorker, requestPersistentStorage } from './pwa.js';
@@ -11,6 +11,7 @@ import * as verlauf from './views/verlauf.js';
 import * as rezepte from './views/rezepte.js';
 import * as einstellungen from './views/einstellungen.js';
 import * as profil from './views/profil.js';
+import * as uebungen from './views/uebungen.js';
 
 const ROUTES = [
   { id: 'home', label: 'Home', icon: icons.home, view: home },
@@ -20,6 +21,7 @@ const ROUTES = [
   { id: 'einstellungen', label: 'Einstellungen', icon: icons.settings, view: einstellungen },
   // Ohne eigenen Tab; parent bestimmt, welcher Tab hervorgehoben wird
   { id: 'profil', label: 'Profil', view: profil, tab: false, parent: 'einstellungen' },
+  { id: 'uebungen', label: 'Übungen', view: uebungen, tab: false, parent: 'training' },
 ];
 const DEFAULT_ROUTE = 'home';
 
@@ -28,31 +30,43 @@ const ONBOARDING = { id: 'willkommen', label: 'Willkommen', view: profil };
 
 const $view = document.getElementById('view');
 const $title = document.getElementById('view-title');
+const $back = document.getElementById('view-back');
 const $tabbar = document.getElementById('tabbar');
 
-/** Wird an jede Ansicht übergeben */
+/**
+ * Wird an jede Ansicht übergeben.
+ * navigate('training/vorlage/abc') wechselt zu #/training/vorlage/abc.
+ * setTitle/setBack gibt es pro Darstellung (siehe renderRoute).
+ */
 const ctx = {
-  navigate: (id) => {
-    const hash = `#/${id}`;
+  navigate: (path) => {
+    const hash = `#/${path}`;
     if (window.location.hash === hash) renderRoute(); // gleicher Hash löst kein hashchange aus
     else window.location.hash = hash;
   },
   refresh: async () => {
     await renderRoute();
-    await updateBackupBadge();
+    await updateBadges();
   },
-  updateBackupBadge: () => updateBackupBadge(),
+  updateBadges: () => updateBadges(),
 };
 
-function currentRouteId() {
-  const id = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-  return ROUTES.some((route) => route.id === id) ? id : DEFAULT_ROUTE;
+/** #/training/vorlage/abc?neu=1 → { id: 'training', params: ['vorlage', 'abc'], query } */
+function parseHash() {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [path, queryString = ''] = raw.split('?');
+  const [id = '', ...params] = path.split('/').filter(Boolean).map(decodeURIComponent);
+  return { id, params, query: new URLSearchParams(queryString) };
 }
 
 function renderTabbar() {
   $tabbar.innerHTML = ROUTES.filter((route) => route.tab !== false).map(
     (route) => `<a class="tab" href="#/${route.id}" data-route="${route.id}">${route.icon}<span>${route.label}</span></a>`,
   ).join('');
+
+  $back.addEventListener('click', () => {
+    if ($back.dataset.target) ctx.navigate($back.dataset.target);
+  });
 
   // Erneutes Tippen auf den aktiven Tab scrollt nach oben (wie bei iOS-Apps)
   $tabbar.addEventListener('click', (event) => {
@@ -71,12 +85,14 @@ async function renderRoute() {
   const hasProfile = Boolean(await getProfile());
   if (token !== renderCounter) return;
 
-  const route = hasProfile ? ROUTES.find((r) => r.id === currentRouteId()) : ONBOARDING;
+  const { id, params, query } = parseHash();
+  const known = ROUTES.find((r) => r.id === id);
+  const route = !hasProfile ? ONBOARDING : (known ?? ROUTES.find((r) => r.id === DEFAULT_ROUTE));
   const activeTab = route.parent ?? route.id;
 
   $tabbar.hidden = !hasProfile;
-  $title.textContent = route.label;
-  document.title = `${route.label} · Gym`;
+  setTitle(route.label);
+  setBack(null);
   for (const tab of $tabbar.querySelectorAll('.tab')) {
     if (tab.dataset.route === activeTab) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
@@ -86,8 +102,14 @@ async function renderRoute() {
   // damit schnelles Tab-Wechseln keine alten Inhalte einblendet.
   const page = document.createElement('div');
   page.className = 'page';
+  const isCurrent = () => token === renderCounter;
+  const viewCtx = {
+    ...ctx,
+    setTitle: (text) => isCurrent() && setTitle(text),
+    setBack: (target) => isCurrent() && setBack(target),
+  };
   try {
-    await route.view.render(page, ctx);
+    await route.view.render(page, viewCtx, { params: known ? params : [], query });
   } catch (err) {
     console.error(err);
     page.innerHTML = `<section class="card"><h2 class="card__title">Fehler</h2><p class="card__text">Diese Ansicht konnte nicht geladen werden.</p></section>`;
@@ -98,18 +120,34 @@ async function renderRoute() {
   window.scrollTo(0, 0);
 }
 
-async function updateBackupBadge() {
+function setTitle(text) {
+  $title.textContent = text;
+  document.title = `${text} · Gym`;
+}
+
+/** Zurück-Knopf über dem Titel; target = Pfad wie bei navigate, null = ausblenden */
+function setBack(target) {
+  $back.hidden = !target;
+  $back.dataset.target = target ?? '';
+}
+
+/** Punkte an den Tabs: Backup fällig (Einstellungen), Training läuft (Training) */
+async function updateBadges() {
   try {
-    const { due } = await getBackupStatus();
-    const tab = $tabbar.querySelector('[data-route="einstellungen"]');
-    tab.classList.toggle('tab--alert', due);
-    tab.setAttribute('aria-label', due ? 'Einstellungen – Backup fällig' : 'Einstellungen');
+    const [{ due }, activeWorkout] = await Promise.all([getBackupStatus(), getSetting('activeWorkout')]);
+    const settingsTab = $tabbar.querySelector('[data-route="einstellungen"]');
+    settingsTab.classList.toggle('tab--alert', due);
+    settingsTab.setAttribute('aria-label', due ? 'Einstellungen – Backup fällig' : 'Einstellungen');
+    const trainingTab = $tabbar.querySelector('[data-route="training"]');
+    trainingTab.classList.toggle('tab--live', Boolean(activeWorkout));
+    trainingTab.setAttribute('aria-label', activeWorkout ? 'Training – läuft gerade' : 'Training');
   } catch (err) {
-    console.warn('Backup-Status nicht verfügbar:', err);
+    console.warn('Status für die Tabs nicht verfügbar:', err);
   }
 }
 
 async function init() {
+  $back.innerHTML = `${icons.chevronLeft}<span class="visually-hidden">Zurück</span>`;
   renderTabbar();
   window.addEventListener('hashchange', renderRoute);
 
@@ -124,11 +162,11 @@ async function init() {
 
   requestPersistentStorage();
   await renderRoute();
-  await updateBackupBadge();
+  await updateBadges();
 
   // Tage vergehen, während die App im Hintergrund liegt
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') updateBackupBadge();
+    if (document.visibilityState === 'visible') updateBadges();
   });
 
   registerServiceWorker();

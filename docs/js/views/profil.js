@@ -4,11 +4,12 @@ import { importBackupInteractive } from '../backup.js';
 import { icons } from '../icons.js';
 import { ACTIVITY_LEVELS, GOALS, SEXES, calculateTargets } from '../nutrition.js';
 import { getProfile, profileAge, saveProfile, validateProfileInput } from '../profile.js';
-import { esc, showToast, targetsHtml } from '../ui.js';
+import { choiceGroup, numberField, renderErrors, showToast, targetsHtml } from '../ui.js';
 
 export async function render(root, ctx) {
   const existing = await getProfile();
   const onboarding = !existing;
+  if (!onboarding) ctx.setBack('einstellungen');
   const values = existing
     ? {
         sex: existing.sex,
@@ -107,52 +108,4 @@ export async function render(root, ctx) {
 
   root.querySelector('[data-action="cancel"]')?.addEventListener('click', () => ctx.navigate('einstellungen'));
   root.querySelector('[data-action="import"]')?.addEventListener('click', () => importBackupInteractive(ctx));
-}
-
-function numberField({ name, label, unit, value = '', inputmode }) {
-  const id = `field-${name}`;
-  return `
-    <div class="field" data-field="${name}">
-      <label class="field__label" for="${id}">${esc(label)}</label>
-      <div class="input-wrap">
-        <input class="input" id="${id}" name="${name}" type="text" inputmode="${inputmode}"
-          ${inputmode === 'numeric' ? 'pattern="[0-9]*"' : ''} autocomplete="off" enterkeyhint="next"
-          value="${esc(value)}" aria-describedby="${id}-error">
-        <span class="input-wrap__unit">${esc(unit)}</span>
-      </div>
-      <p class="field__error" id="${id}-error" hidden></p>
-    </div>`;
-}
-
-function choiceGroup({ name, legend, options, value, columns = 1, hideLegend = false }) {
-  return `
-    <fieldset class="field choices ${columns === 2 ? 'choices--2' : ''}" data-field="${name}">
-      <legend class="field__label ${hideLegend ? 'visually-hidden' : ''}">${esc(legend)}</legend>
-      <div class="choices__list">
-        ${options
-          .map(
-            (option) => `
-          <label class="choice">
-            <input class="choice__input visually-hidden" type="radio" name="${name}" value="${option.id}" ${option.id === value ? 'checked' : ''}>
-            <span class="choice__body">
-              <span class="choice__title">${esc(option.label)}</span>
-              ${option.hint ? `<span class="choice__hint">${esc(option.hint)}</span>` : ''}
-            </span>
-          </label>`,
-          )
-          .join('')}
-      </div>
-      <p class="field__error" hidden></p>
-    </fieldset>`;
-}
-
-function renderErrors(form, errors) {
-  for (const field of form.querySelectorAll('[data-field]')) {
-    const message = errors[field.dataset.field];
-    const errorEl = field.querySelector('.field__error');
-    field.classList.toggle('field--invalid', Boolean(message));
-    errorEl.textContent = message ?? '';
-    errorEl.hidden = !message;
-    field.querySelector('.input')?.setAttribute('aria-invalid', message ? 'true' : 'false');
-  }
 }

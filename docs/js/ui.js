@@ -71,3 +71,70 @@ export function targetsHtml(targets) {
       <div><dt>Wasser</dt><dd>ca. ${formatNumber(targets.waterL, 1)} l</dd></div>
     </dl>`;
 }
+
+// --- Formular-Bausteine -------------------------------------------------------
+
+/** Zahlenfeld mit Einheit rechts (inputmode: 'numeric' oder 'decimal') */
+export function numberField({ name, label, unit, value = '', inputmode }) {
+  const id = `field-${name}`;
+  return `
+    <div class="field" data-field="${name}">
+      <label class="field__label" for="${id}">${esc(label)}</label>
+      <div class="input-wrap">
+        <input class="input" id="${id}" name="${name}" type="text" inputmode="${inputmode}"
+          ${inputmode === 'numeric' ? 'pattern="[0-9]*"' : ''} autocomplete="off" enterkeyhint="next"
+          value="${esc(value)}" aria-describedby="${id}-error">
+        <span class="input-wrap__unit">${esc(unit)}</span>
+      </div>
+      <p class="field__error" id="${id}-error" hidden></p>
+    </div>`;
+}
+
+/** Einzeiliges Textfeld */
+export function textField({ name, label, value = '', placeholder = '', maxlength = 60 }) {
+  const id = `field-${name}`;
+  return `
+    <div class="field" data-field="${name}">
+      <label class="field__label" for="${id}">${esc(label)}</label>
+      <input class="input input--text" id="${id}" name="${name}" type="text" autocomplete="off" autocapitalize="sentences"
+        enterkeyhint="done" maxlength="${maxlength}" placeholder="${esc(placeholder)}" value="${esc(value)}"
+        aria-describedby="${id}-error">
+      <p class="field__error" id="${id}-error" hidden></p>
+    </div>`;
+}
+
+/** Auswahl als grosse Karten (Radio-Buttons). options: [{ id, label, hint? }] */
+export function choiceGroup({ name, legend, options, value, columns = 1, hideLegend = false }) {
+  return `
+    <fieldset class="field choices ${columns === 2 ? 'choices--2' : ''}" data-field="${name}">
+      <legend class="field__label ${hideLegend ? 'visually-hidden' : ''}">${esc(legend)}</legend>
+      <div class="choices__list">
+        ${options
+          .map(
+            (option) => `
+          <label class="choice">
+            <input class="choice__input visually-hidden" type="radio" name="${name}" value="${esc(option.id)}" ${option.id === value ? 'checked' : ''}>
+            <span class="choice__body">
+              <span class="choice__title">${esc(option.label)}</span>
+              ${option.hint ? `<span class="choice__hint">${esc(option.hint)}</span>` : ''}
+            </span>
+          </label>`,
+          )
+          .join('')}
+      </div>
+      <p class="field__error" hidden></p>
+    </fieldset>`;
+}
+
+/** Fehlermeldungen { feldname: text } an die Felder (data-field) schreiben */
+export function renderErrors(form, errors) {
+  for (const field of form.querySelectorAll('[data-field]')) {
+    const message = errors[field.dataset.field];
+    const errorEl = field.querySelector('.field__error');
+    if (!errorEl) continue;
+    field.classList.toggle('field--invalid', Boolean(message));
+    errorEl.textContent = message ?? '';
+    errorEl.hidden = !message;
+    field.querySelector('.input')?.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+}

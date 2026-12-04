@@ -5,11 +5,13 @@ import { findGoal } from '../nutrition.js';
 import { getProfile, targetsForProfile } from '../profile.js';
 import { isIOSBrowserTab } from '../pwa.js';
 import { esc, placeholder, targetsHtml } from '../ui.js';
+import { getActiveWorkout } from '../workouts.js';
 
 export async function render(root, ctx) {
-  const [backup, profile] = await Promise.all([getBackupStatus(), getProfile()]);
+  const [backup, profile, activeWorkout] = await Promise.all([getBackupStatus(), getProfile(), getActiveWorkout()]);
 
   root.innerHTML = `
+    ${activeWorkout ? workoutBanner(activeWorkout) : ''}
     ${backup.due ? backupBanner(backup.lastBackupAt) : ''}
     ${isIOSBrowserTab() ? installBanner() : ''}
     <section class="card">
@@ -24,10 +26,26 @@ export async function render(root, ctx) {
       icon: icons.home,
       title: 'Deine Tagesübersicht',
       text: 'Hier siehst du bald, wie viel du heute schon geschafft hast.',
-      items: ['Gegessene Kalorien und Protein von heute', 'Liegestütze von heute', 'Nächstes Training'],
+      items: ['Gegessene Kalorien und Protein von heute', 'Liegestütze von heute', 'Trainings dieser Woche'],
     })}`;
 
   root.querySelector('[data-action="backup"]')?.addEventListener('click', () => ctx.navigate('einstellungen'));
+}
+
+function workoutBanner(workout) {
+  const done = workout.exercises.reduce((sum, e) => sum + e.sets.filter((s) => s.done).length, 0);
+  const title = workout.name === 'Training' ? 'Training läuft' : `«${workout.name}» läuft`;
+  return `
+    <section class="banner banner--info">
+      <div class="banner__body">
+        <span class="banner__icon">${icons.dumbbell}</span>
+        <div>
+          <p class="banner__title">${esc(title)}</p>
+          <p class="banner__text">${done} ${done === 1 ? 'Satz' : 'Sätze'} abgehakt. Weiter geht’s!</p>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--block" href="#/training">${icons.play}<span>Weiter trainieren</span></a>
+    </section>`;
 }
 
 function backupBanner(lastBackupAt) {

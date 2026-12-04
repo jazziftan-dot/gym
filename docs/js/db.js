@@ -13,6 +13,16 @@ const MIGRATIONS = [
   (db) => {
     db.createObjectStore('settings', { keyPath: 'key' });
   },
+  // v2: Training
+  (db) => {
+    // Eigene Übungen sowie Änderungen/Löschungen von Standardübungen (siehe exercises.js)
+    db.createObjectStore('exercises', { keyPath: 'id' });
+    // Abgeschlossene Trainings. id = w_<startedAt>_<zufall> → nach id sortiert = nach Zeit sortiert
+    const workouts = db.createObjectStore('workouts', { keyPath: 'id' });
+    workouts.createIndex('startedAt', 'startedAt');
+    workouts.createIndex('exerciseIds', 'exerciseIds', { multiEntry: true });
+    db.createObjectStore('templates', { keyPath: 'id' });
+  },
 ];
 
 export const DB_VERSION = MIGRATIONS.length;
@@ -53,14 +63,14 @@ export function openDB() {
   return dbPromise;
 }
 
-function requestToPromise(request) {
+export function requestToPromise(request) {
   return new Promise((resolve, reject) => {
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
 }
 
-function transactionDone(tx) {
+export function transactionDone(tx) {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);

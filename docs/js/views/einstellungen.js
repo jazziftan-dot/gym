@@ -51,7 +51,7 @@ export async function render(root, ctx) {
       if (saved) {
         showToast('Backup erstellt.');
         showStatus($status, await getBackupStatus());
-        ctx.updateBackupBadge();
+        ctx.updateBadges();
       }
     } catch (err) {
       console.error(err);

@@ -1,0 +1,1264 @@
+{
+  "hinweis": "Rezepte der App. Neue Rezepte am Ende der Liste anfügen. Aufbau und Regeln: README, Abschnitt «Rezepte».",
+  "version": 1,
+  "rezepte": [
+    {
+      "id": "overnight-oats-skyr-beeren",
+      "name": "Overnight Oats mit Skyr und Beeren",
+      "kategorie": "Frühstück",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 50, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 200, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 100, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 10, "einheit": "g", "name": "Chiasamen"},
+        {"menge": 100, "einheit": "g", "name": "Beerenmischung (TK)"},
+        {"menge": 5, "einheit": "g", "name": "Honig"},
+        {"name": "Zimt"}
+      ],
+      "schritte": [
+        "Haferflocken, Chiasamen und Zimt in einem Glas oder einer Dose mischen.",
+        "Skyr und Milch dazugeben und gut verrühren.",
+        "Zugedeckt über Nacht (mindestens 4 Stunden) im Kühlschrank quellen lassen.",
+        "Beeren darauf verteilen und mit Honig beträufeln. Gefrorene Beeren am Vorabend direkt darauf geben – sie tauen über Nacht auf."
+      ],
+      "tipp": "Hält im Kühlschrank 2 Tage – gut zum Vorbereiten für zwei Morgen.",
+      "proPortion": {"kcal": 470, "protein": 35, "kohlenhydrate": 54, "fett": 10}
+    },
+    {
+      "id": "protein-porridge-banane",
+      "name": "Protein-Porridge mit Banane und Zimt",
+      "kategorie": "Frühstück",
+      "zeitMin": 10,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 60, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 250, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 25, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Banane"},
+        {"menge": 10, "einheit": "g", "name": "Baumnüsse"},
+        {"name": "Zimt"}
+      ],
+      "schritte": [
+        "Haferflocken mit der Milch in einer kleinen Pfanne aufkochen und bei kleiner Hitze 3–4 Minuten unter Rühren köcheln, bis ein cremiger Brei entsteht.",
+        "Pfanne vom Herd nehmen, kurz abkühlen lassen und das Proteinpulver einrühren. Nicht mitkochen, sonst wird es klumpig.",
+        "Banane in Scheiben schneiden, Baumnüsse grob hacken.",
+        "Porridge in eine Schale geben, mit Banane und Baumnüssen belegen und mit Zimt bestreuen."
+      ],
+      "tipp": "Wird das Porridge zu dick, einen Schluck Milch dazugeben.",
+      "proPortion": {"kcal": 580, "protein": 38, "kohlenhydrate": 61, "fett": 18}
+    },
+    {
+      "id": "ruehrei-spinat-huettenkaese",
+      "name": "Rührei mit Spinat und Hüttenkäse",
+      "kategorie": "Frühstück",
+      "zeitMin": 10,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 3, "einheit": "Stück", "name": "Eier"},
+        {"menge": 50, "einheit": "g", "name": "Hüttenkäse"},
+        {"menge": 80, "einheit": "g", "name": "Blattspinat (frisch)"},
+        {"menge": 60, "einheit": "g", "name": "Vollkornbrot"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"name": "Schnittlauch"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Eier in einer Schüssel verquirlen und mit Salz und Pfeffer würzen.",
+        "Öl in einer beschichteten Bratpfanne erhitzen und den Spinat darin zusammenfallen lassen.",
+        "Eier dazugiessen und bei mittlerer Hitze unter Rühren stocken lassen. Kurz vor Schluss den Hüttenkäse unterheben.",
+        "Mit Schnittlauch bestreuen und mit dem Vollkornbrot servieren."
+      ],
+      "proPortion": {"kcal": 460, "protein": 33, "kohlenhydrate": 26, "fett": 23}
+    },
+    {
+      "id": "quark-bowl-beeren-nuesse",
+      "name": "Quark-Bowl mit Beeren und Baumnüssen",
+      "kategorie": "Frühstück",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 250, "einheit": "g", "name": "Magerquark"},
+        {"menge": 30, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 100, "einheit": "g", "name": "Beerenmischung (TK)"},
+        {"menge": 15, "einheit": "g", "name": "Baumnüsse"},
+        {"menge": 20, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 5, "einheit": "g", "name": "Honig"}
+      ],
+      "schritte": [
+        "Magerquark mit der Milch glatt rühren – so wird er schön cremig.",
+        "In eine Schale geben und die Beeren darauf verteilen (TK-Beeren kurz antauen lassen).",
+        "Baumnüsse grob hacken, mit den Haferflocken darüberstreuen und mit Honig beträufeln."
+      ],
+      "proPortion": {"kcal": 420, "protein": 37, "kohlenhydrate": 36, "fett": 13}
+    },
+    {
+      "id": "protein-pancakes-beeren",
+      "name": "Protein-Pancakes mit Beeren",
+      "kategorie": "Frühstück",
+      "zeitMin": 20,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 50, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Banane"},
+        {"menge": 2, "einheit": "Stück", "name": "Eier"},
+        {"menge": 100, "einheit": "g", "name": "Magerquark"},
+        {"menge": 3, "einheit": "g", "name": "Backpulver"},
+        {"menge": 5, "einheit": "ml", "name": "Rapsöl"},
+        {"menge": 100, "einheit": "g", "name": "Beerenmischung (TK)"},
+        {"name": "Zimt"}
+      ],
+      "schritte": [
+        "Haferflocken im Mixer fein mahlen.",
+        "Banane, Eier, Magerquark, Backpulver und Zimt dazugeben und zu einem glatten Teig mixen. 5 Minuten quellen lassen.",
+        "Wenig Öl in einer beschichteten Bratpfanne erhitzen. Pro Pancake einen Klecks Teig (etwa 8 cm Durchmesser) hineingeben und bei mittlerer Hitze 2 Minuten backen, bis sich Bläschen zeigen. Wenden und 1 Minute fertig backen.",
+        "Beeren kurz in einer kleinen Pfanne erwärmen oder roh zu den Pancakes servieren."
+      ],
+      "tipp": "Ergibt etwa 6 kleine Pancakes. Bei mittlerer Hitze backen, sonst werden sie aussen dunkel und innen nicht gar.",
+      "proPortion": {"kcal": 540, "protein": 33, "kohlenhydrate": 54, "fett": 18}
+    },
+    {
+      "id": "vollkornbrot-huettenkaese-avocado-ei",
+      "name": "Vollkornbrot mit Hüttenkäse, Avocado und Ei",
+      "kategorie": "Frühstück",
+      "zeitMin": 12,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 80, "einheit": "g", "name": "Vollkornbrot"},
+        {"menge": 100, "einheit": "g", "name": "Hüttenkäse"},
+        {"menge": 2, "einheit": "Stück", "name": "Eier"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Avocado"},
+        {"menge": 80, "einheit": "g", "name": "Cherrytomaten"},
+        {"name": "Chiliflocken"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Eier in kochendem Wasser 8 Minuten kochen, kalt abschrecken und schälen.",
+        "Brot toasten. Avocadohälfte mit einer Gabel zerdrücken und mit Salz und Pfeffer würzen.",
+        "Brot mit Avocado bestreichen und den Hüttenkäse darauf verteilen.",
+        "Eier in Scheiben schneiden und darauflegen. Cherrytomaten halbieren und dazu servieren, mit Chiliflocken bestreuen."
+      ],
+      "tipp": "Die zweite Avocadohälfte mit Stein und etwas Zitronensaft in Folie wickeln – so bleibt sie 1–2 Tage grün.",
+      "proPortion": {"kcal": 570, "protein": 34, "kohlenhydrate": 38, "fett": 29}
+    },
+    {
+      "id": "omelette-schinken-peperoni",
+      "name": "Omelette mit Schinken und Peperoni",
+      "kategorie": "Frühstück",
+      "zeitMin": 15,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 3, "einheit": "Stück", "name": "Eier"},
+        {"menge": 60, "einheit": "g", "name": "Hinterschinken"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 15, "einheit": "g", "name": "Parmesan (gerieben)"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 50, "einheit": "g", "name": "Vollkornbrot"},
+        {"name": "Schnittlauch"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Peperoni in feine Streifen, Schinken in Würfel schneiden.",
+        "Eier mit Parmesan, Salz und Pfeffer verquirlen.",
+        "Öl in einer beschichteten Bratpfanne erhitzen, Peperoni 3 Minuten andünsten und den Schinken kurz mitbraten.",
+        "Eier darübergiessen, Deckel auflegen und bei kleiner Hitze 4–5 Minuten stocken lassen.",
+        "Mit Schnittlauch bestreuen, zusammenklappen und mit dem Brot servieren."
+      ],
+      "proPortion": {"kcal": 510, "protein": 41, "kohlenhydrate": 25, "fett": 26}
+    },
+    {
+      "id": "protein-birchermueesli",
+      "name": "Protein-Birchermüesli",
+      "kategorie": "Frühstück",
+      "zeitMin": 10,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 50, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 100, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 200, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 1, "einheit": "Stück", "name": "Apfel"},
+        {"menge": 10, "einheit": "ml", "name": "Zitronensaft"},
+        {"menge": 10, "einheit": "g", "name": "Baumnüsse"},
+        {"menge": 50, "einheit": "g", "name": "Beerenmischung (TK)"},
+        {"name": "Zimt"}
+      ],
+      "schritte": [
+        "Haferflocken mit der Milch mischen und mindestens 10 Minuten quellen lassen (oder über Nacht im Kühlschrank).",
+        "Apfel mit der Schale an der Bircherraffel reiben und sofort mit dem Zitronensaft mischen.",
+        "Skyr und Apfel unter die Haferflocken rühren und mit Zimt abschmecken.",
+        "Mit Beeren und gehackten Baumnüssen garnieren."
+      ],
+      "tipp": "Mit einer Bircherraffel geht das Reiben am schnellsten – gibt es bei Migros und Coop.",
+      "proPortion": {"kcal": 540, "protein": 35, "kohlenhydrate": 65, "fett": 13}
+    },
+    {
+      "id": "chia-pudding-mango",
+      "name": "Chia-Pudding mit Mango",
+      "kategorie": "Frühstück",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 25, "einheit": "g", "name": "Chiasamen"},
+        {"menge": 200, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 20, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"},
+        {"menge": 100, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 100, "einheit": "g", "name": "Mango (TK, Würfel)"}
+      ],
+      "schritte": [
+        "Milch und Proteinpulver in einem Glas klumpenfrei verrühren oder in einem Shaker kurz schütteln.",
+        "Chiasamen einrühren, 5 Minuten stehen lassen und nochmals umrühren – so gibt es keine Klumpen.",
+        "Zugedeckt über Nacht, mindestens aber 2 Stunden, im Kühlschrank quellen lassen.",
+        "Skyr darauf verteilen und mit den Mangowürfeln belegen."
+      ],
+      "tipp": "TK-Mango am Vorabend direkt aufs Glas geben, dann ist sie am Morgen aufgetaut.",
+      "proPortion": {"kcal": 430, "protein": 38, "kohlenhydrate": 30, "fett": 14}
+    },
+    {
+      "id": "fruehstuecks-wrap-ei-truten",
+      "name": "Frühstücks-Wrap mit Ei und Trutenbrust",
+      "kategorie": "Frühstück",
+      "zeitMin": 10,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 1, "einheit": "Stück", "name": "Vollkorn-Tortillas"},
+        {"menge": 2, "einheit": "Stück", "name": "Eier"},
+        {"menge": 50, "einheit": "g", "name": "Trutenbrust-Aufschnitt"},
+        {"menge": 50, "einheit": "g", "name": "Hüttenkäse"},
+        {"menge": 30, "einheit": "g", "name": "Blattspinat (frisch)"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Tomaten"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Eier verquirlen, würzen und in einer beschichteten Bratpfanne zu Rührei stocken lassen.",
+        "Tortilla ohne Fett in einer Bratpfanne kurz erwärmen.",
+        "Tortilla mit Hüttenkäse bestreichen. Spinat, Trutenbrust, Tomatenscheiben und Rührei darauflegen.",
+        "Seiten einschlagen, satt aufrollen und halbieren."
+      ],
+      "tipp": "In Alufolie gewickelt gut zum Mitnehmen.",
+      "proPortion": {"kcal": 440, "protein": 36, "kohlenhydrate": 33, "fett": 17}
+    },
+    {
+      "id": "poulet-curry-kokos-reis",
+      "name": "Poulet-Curry mit Kokosmilch und Reis",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 30,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 300, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 1, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 150, "einheit": "g", "name": "Broccoli"},
+        {"menge": 20, "einheit": "g", "name": "Rote Currypaste"},
+        {"menge": 200, "einheit": "ml", "name": "Kokosmilch light"},
+        {"menge": 100, "einheit": "ml", "name": "Wasser"},
+        {"menge": 5, "einheit": "ml", "name": "Rapsöl"},
+        {"menge": 120, "einheit": "g", "name": "Basmatireis"},
+        {"name": "Koriander oder Petersilie"},
+        {"name": "Salz"}
+      ],
+      "schritte": [
+        "Reis nach Packungsangabe kochen.",
+        "Poulet in mundgerechte Stücke schneiden. Zwiebel fein hacken, Peperoni in Streifen schneiden und den Broccoli in kleine Röschen teilen.",
+        "Öl in einer grossen Bratpfanne erhitzen und das Poulet rundum 3–4 Minuten anbraten. Herausnehmen.",
+        "Zwiebel und Currypaste in derselben Pfanne 1 Minute andünsten. Peperoni und Broccoli dazugeben, Kokosmilch und Wasser dazugiessen und 5 Minuten köcheln.",
+        "Poulet zurück in die Pfanne geben und 3 Minuten fertig garen. Mit Salz abschmecken, mit Kräutern bestreuen und mit dem Reis servieren."
+      ],
+      "tipp": "Rote Currypaste ist recht scharf – beim ersten Mal lieber mit der Hälfte beginnen.",
+      "proPortion": {"kcal": 540, "protein": 45, "kohlenhydrate": 59, "fett": 13}
+    },
+    {
+      "id": "lachs-ofenkartoffeln-broccoli",
+      "name": "Lachs mit Ofenkartoffeln und Broccoli",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 40,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 150, "einheit": "g", "name": "Lachsfilet (ohne Haut)"},
+        {"menge": 250, "einheit": "g", "name": "Kartoffeln (festkochend)"},
+        {"menge": 200, "einheit": "g", "name": "Broccoli"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 10, "einheit": "ml", "name": "Zitronensaft"},
+        {"name": "Rosmarin"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Ofen auf 220 °C vorheizen (Umluft 200 °C).",
+        "Kartoffeln waschen, in Schnitze schneiden und mit der Hälfte des Öls, Salz und Rosmarin mischen. Auf einem Blech mit Backpapier 15 Minuten backen.",
+        "Lachs mit Salz und Pfeffer würzen und zusammen mit dem Broccoli zu den Kartoffeln aufs Blech legen. Broccoli mit dem restlichen Öl beträufeln.",
+        "Alles weitere 12–15 Minuten backen, bis der Lachs innen gerade nicht mehr glasig ist. Mit Zitronensaft beträufeln."
+      ],
+      "proPortion": {"kcal": 600, "protein": 41, "kohlenhydrate": 47, "fett": 25}
+    },
+    {
+      "id": "vollkornspaghetti-bolognese",
+      "name": "Vollkornspaghetti Bolognese",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 35,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 250, "einheit": "g", "name": "Rindshackfleisch (mager)"},
+        {"menge": 160, "einheit": "g", "name": "Vollkornspaghetti"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 80, "einheit": "g", "name": "Rüebli"},
+        {"menge": 1, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 400, "einheit": "g", "name": "Gehackte Tomaten (Dose)"},
+        {"menge": 15, "einheit": "g", "name": "Tomatenpüree"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 20, "einheit": "g", "name": "Parmesan (gerieben)"},
+        {"name": "Oregano"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Zwiebel, Knoblauch und Rüebli fein hacken.",
+        "Öl in einer Pfanne erhitzen und das Hackfleisch darin krümelig anbraten. Gemüse dazugeben und 3 Minuten mitdünsten.",
+        "Tomatenpüree kurz mitrösten. Gehackte Tomaten dazugeben, mit Oregano, Salz und Pfeffer würzen und zugedeckt 15–20 Minuten köcheln.",
+        "Inzwischen die Spaghetti in Salzwasser al dente kochen.",
+        "Spaghetti abtropfen, mit der Sauce anrichten und mit Parmesan bestreuen."
+      ],
+      "tipp": "Die Sauce lässt sich gut in doppelter Menge kochen und portionenweise einfrieren.",
+      "proPortion": {"kcal": 600, "protein": 44, "kohlenhydrate": 65, "fett": 15}
+    },
+    {
+      "id": "quinoa-bowl-poulet-feta",
+      "name": "Mediterrane Quinoa-Bowl mit Poulet und Feta",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 25,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 150, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 60, "einheit": "g", "name": "Quinoa"},
+        {"menge": 100, "einheit": "g", "name": "Gurke"},
+        {"menge": 100, "einheit": "g", "name": "Cherrytomaten"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 30, "einheit": "g", "name": "Feta"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 10, "einheit": "ml", "name": "Zitronensaft"},
+        {"name": "Paprikapulver und Oregano"},
+        {"name": "Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Quinoa in einem Sieb gut spülen und in der doppelten Menge Salzwasser 15 Minuten köcheln, dann zugedeckt quellen lassen.",
+        "Poulet mit Paprika, Salz und Pfeffer würzen und in einer beschichteten Bratpfanne mit wenig Öl pro Seite 5–6 Minuten braten. Kurz ruhen lassen und in Streifen schneiden.",
+        "Gurke, Cherrytomaten und Peperoni klein schneiden.",
+        "Restliches Öl mit Zitronensaft, Oregano, Salz und Pfeffer verrühren.",
+        "Quinoa, Gemüse und Poulet in einer Schale anrichten, Feta darüberbröseln, mit der Sauce beträufeln und mit Petersilie bestreuen."
+      ],
+      "proPortion": {"kcal": 550, "protein": 51, "kohlenhydrate": 45, "fett": 17}
+    },
+    {
+      "id": "knuspriger-tofu-gemuese-reis",
+      "name": "Knuspriger Tofu mit Gemüse und Reis",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 30,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 400, "einheit": "g", "name": "Tofu nature"},
+        {"menge": 10, "einheit": "g", "name": "Maizena (Maisstärke)"},
+        {"menge": 200, "einheit": "g", "name": "Broccoli"},
+        {"menge": 1, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 150, "einheit": "g", "name": "Kefen"},
+        {"menge": 15, "einheit": "g", "name": "Ingwer (frisch)"},
+        {"menge": 2, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 30, "einheit": "ml", "name": "Sojasauce"},
+        {"menge": 10, "einheit": "ml", "name": "Sesamöl"},
+        {"menge": 120, "einheit": "g", "name": "Basmatireis"}
+      ],
+      "schritte": [
+        "Reis nach Packungsangabe kochen.",
+        "Tofu mit Küchenpapier gut trocken tupfen, in Würfel schneiden und in der Maizena wenden.",
+        "Die Hälfte des Öls in einer grossen Bratpfanne erhitzen und den Tofu darin rundum 8–10 Minuten knusprig braten. Herausnehmen.",
+        "Broccoli in Röschen, Peperoni in Streifen schneiden. Ingwer und Knoblauch fein hacken.",
+        "Restliches Öl erhitzen, Broccoli, Peperoni und Kefen 4–5 Minuten unter Rühren braten. Ingwer und Knoblauch 1 Minute mitbraten.",
+        "Tofu und Sojasauce dazugeben, kurz mischen und mit dem Reis servieren."
+      ],
+      "tipp": "Je trockener der Tofu, desto knuspriger wird er. Am besten 10 Minuten zwischen Küchenpapier mit einem Brett beschweren.",
+      "proPortion": {"kcal": 640, "protein": 40, "kohlenhydrate": 68, "fett": 21}
+    },
+    {
+      "id": "linsenpasta-crevetten-zucchetti",
+      "name": "Linsenpasta mit Crevetten und Zucchetti",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 20,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 80, "einheit": "g", "name": "Teigwaren aus roten Linsen"},
+        {"menge": 150, "einheit": "g", "name": "Crevetten (roh, geschält, TK)"},
+        {"menge": 150, "einheit": "g", "name": "Zucchetti"},
+        {"menge": 100, "einheit": "g", "name": "Cherrytomaten"},
+        {"menge": 1, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 10, "einheit": "g", "name": "Parmesan (gerieben)"},
+        {"name": "Chiliflocken"},
+        {"name": "Petersilie"},
+        {"name": "Salz"}
+      ],
+      "schritte": [
+        "Linsenpasta in Salzwasser nach Packungsangabe kochen (meist 6–8 Minuten). Etwas Kochwasser beiseitestellen.",
+        "Zucchetti in Halbmonde schneiden, Cherrytomaten halbieren, Knoblauch fein hacken.",
+        "Öl in einer Bratpfanne erhitzen und die Crevetten pro Seite 2 Minuten braten, bis sie rosa sind. Herausnehmen.",
+        "Zucchetti 4 Minuten anbraten. Knoblauch, Tomaten und Chili 1 Minute mitbraten.",
+        "Pasta, Crevetten und einen Schluck Kochwasser dazugeben und mischen. Mit Parmesan und Petersilie servieren."
+      ],
+      "tipp": "TK-Crevetten über Nacht im Kühlschrank auftauen – oder im Beutel 15 Minuten in kaltes Wasser legen.",
+      "proPortion": {"kcal": 510, "protein": 51, "kohlenhydrate": 47, "fett": 11}
+    },
+    {
+      "id": "trutengeschnetzeltes-champignons",
+      "name": "Trutengeschnetzeltes mit Champignons und Vollkornreis",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 40,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 300, "einheit": "g", "name": "Trutenbrust"},
+        {"menge": 250, "einheit": "g", "name": "Champignons"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 100, "einheit": "ml", "name": "Gemüsebouillon"},
+        {"menge": 150, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 10, "einheit": "g", "name": "Maizena (Maisstärke)"},
+        {"menge": 5, "einheit": "ml", "name": "Rapsöl"},
+        {"menge": 120, "einheit": "g", "name": "Vollkornreis"},
+        {"name": "Paprikapulver"},
+        {"name": "Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Vollkornreis nach Packungsangabe kochen (etwa 30 Minuten).",
+        "Trutenbrust in feine Streifen schneiden, Champignons in Scheiben, Zwiebel fein hacken.",
+        "Öl in einer grossen Bratpfanne stark erhitzen. Fleisch portionenweise 2 Minuten anbraten, mit Salz und Paprika würzen und herausnehmen.",
+        "Zwiebel und Champignons in derselben Pfanne 5 Minuten braten und die Bouillon dazugiessen.",
+        "Maizena mit der kalten Milch glatt rühren, dazugeben und unter Rühren aufkochen, bis die Sauce bindet.",
+        "Fleisch zurück in die Sauce geben und nur noch heiss werden lassen – nicht kochen, sonst wird es zäh. Mit Petersilie bestreuen und mit dem Reis servieren."
+      ],
+      "proPortion": {"kcal": 500, "protein": 47, "kohlenhydrate": 55, "fett": 8}
+    },
+    {
+      "id": "poulet-fajita-wraps",
+      "name": "Poulet-Fajita-Wraps mit Skyr-Dip",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 25,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 300, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 2, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 1, "einheit": "Stück", "name": "Rote Zwiebel"},
+        {"menge": 4, "einheit": "Stück", "name": "Vollkorn-Tortillas"},
+        {"menge": 100, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 10, "einheit": "ml", "name": "Zitronensaft"},
+        {"menge": 10, "einheit": "ml", "name": "Rapsöl"},
+        {"menge": 60, "einheit": "g", "name": "Blattsalat"},
+        {"name": "Paprikapulver und Kreuzkümmel"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Poulet in dünne Streifen schneiden und mit Paprika, Kreuzkümmel, Salz und der Hälfte des Öls mischen.",
+        "Peperoni und Zwiebel in Streifen schneiden.",
+        "Restliches Öl in einer grossen Bratpfanne stark erhitzen. Poulet 4–5 Minuten braten und herausnehmen. Gemüse 4 Minuten bissfest braten und das Poulet wieder dazugeben.",
+        "Skyr mit Zitronensaft, Salz und Pfeffer verrühren.",
+        "Tortillas kurz ohne Fett erwärmen, mit dem Skyr-Dip bestreichen, mit Salat und der Pouletfüllung belegen und aufrollen."
+      ],
+      "proPortion": {"kcal": 660, "protein": 54, "kohlenhydrate": 71, "fett": 16}
+    },
+    {
+      "id": "kabeljau-tomaten-oliven",
+      "name": "Kabeljau aus dem Ofen mit Tomaten und Oliven",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 35,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 180, "einheit": "g", "name": "Kabeljaufilet"},
+        {"menge": 250, "einheit": "g", "name": "Kartoffeln (festkochend)"},
+        {"menge": 150, "einheit": "g", "name": "Cherrytomaten"},
+        {"menge": 20, "einheit": "g", "name": "Schwarze Oliven (entsteint)"},
+        {"menge": 150, "einheit": "g", "name": "Grüne Bohnen"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 10, "einheit": "ml", "name": "Zitronensaft"},
+        {"name": "Oregano oder Thymian"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Ofen auf 200 °C vorheizen. Kartoffeln in Salzwasser etwa 20 Minuten weich kochen.",
+        "Cherrytomaten halbieren und mit Oliven, Oregano und der Hälfte des Öls in eine Gratinform geben.",
+        "Fisch trocken tupfen, mit Salz und Pfeffer würzen, auf die Tomaten legen und mit dem restlichen Öl und dem Zitronensaft beträufeln. 15–18 Minuten im Ofen garen.",
+        "Bohnen in Salzwasser 8 Minuten knackig kochen.",
+        "Fisch mit Tomaten, Kartoffeln und Bohnen anrichten."
+      ],
+      "tipp": "Statt Kabeljau passt auch Seelachs oder Zander – ideal mit MSC- oder ASC-Label.",
+      "proPortion": {"kcal": 480, "protein": 42, "kohlenhydrate": 53, "fett": 10}
+    },
+    {
+      "id": "rote-linsen-dal-spinat",
+      "name": "Rote-Linsen-Dal mit Spinat und Skyr",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 30,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 150, "einheit": "g", "name": "Rote Linsen"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 2, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 15, "einheit": "g", "name": "Ingwer (frisch)"},
+        {"menge": 400, "einheit": "g", "name": "Gehackte Tomaten (Dose)"},
+        {"menge": 200, "einheit": "ml", "name": "Kokosmilch light"},
+        {"menge": 300, "einheit": "ml", "name": "Wasser"},
+        {"menge": 150, "einheit": "g", "name": "Blattspinat (frisch)"},
+        {"menge": 80, "einheit": "g", "name": "Basmatireis"},
+        {"menge": 150, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 5, "einheit": "ml", "name": "Rapsöl"},
+        {"name": "Currypulver und Kreuzkümmel"},
+        {"name": "Salz"}
+      ],
+      "schritte": [
+        "Zwiebel, Knoblauch und Ingwer fein hacken. Linsen in einem Sieb spülen.",
+        "Öl in einer Pfanne erhitzen und die Zwiebel 3 Minuten andünsten. Knoblauch, Ingwer, Curry und Kreuzkümmel 1 Minute mitdünsten.",
+        "Linsen, Tomaten, Kokosmilch und Wasser dazugeben und offen 15–20 Minuten köcheln, bis die Linsen weich sind. Ab und zu umrühren.",
+        "Inzwischen den Reis nach Packungsangabe kochen.",
+        "Spinat unter das Dal rühren, zusammenfallen lassen und mit Salz abschmecken.",
+        "Mit dem Reis anrichten und je einen Klecks Skyr daraufgeben."
+      ],
+      "tipp": "Vegetarisch. Das Dal hält im Kühlschrank 3 Tage und schmeckt aufgewärmt noch besser.",
+      "proPortion": {"kcal": 630, "protein": 36, "kohlenhydrate": 87, "fett": 12}
+    },
+    {
+      "id": "poulet-suesskartoffel-pommes",
+      "name": "Poulet mit Süsskartoffel-Pommes und Kräuterdip",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 35,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 150, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 250, "einheit": "g", "name": "Süsskartoffeln"},
+        {"menge": 10, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 50, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 80, "einheit": "g", "name": "Blattsalat"},
+        {"menge": 100, "einheit": "g", "name": "Gurke"},
+        {"menge": 5, "einheit": "ml", "name": "Aceto balsamico"},
+        {"name": "Paprikapulver"},
+        {"name": "Schnittlauch oder Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Ofen auf 220 °C vorheizen. Süsskartoffeln schälen und in Stängel schneiden.",
+        "Mit der Hälfte des Öls, Paprika und Salz mischen, nebeneinander auf einem Blech mit Backpapier verteilen und 25 Minuten backen. Nach der Hälfte wenden.",
+        "Poulet würzen und mit dem restlichen Öl in einer Bratpfanne pro Seite 5–6 Minuten braten.",
+        "Skyr mit gehackten Kräutern, Salz und Pfeffer verrühren.",
+        "Salat und Gurke mit Balsamico anmachen und alles zusammen servieren."
+      ],
+      "proPortion": {"kcal": 520, "protein": 46, "kohlenhydrate": 51, "fett": 12}
+    },
+    {
+      "id": "thon-kichererbsen-salat",
+      "name": "Thon-Kichererbsen-Salat",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 10,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 120, "einheit": "g", "name": "Thon in Wasser (abgetropft)"},
+        {"menge": 150, "einheit": "g", "name": "Kichererbsen (Dose, abgetropft)"},
+        {"menge": 100, "einheit": "g", "name": "Gurke"},
+        {"menge": 100, "einheit": "g", "name": "Cherrytomaten"},
+        {"menge": 0.25, "einheit": "Stück", "name": "Rote Zwiebel"},
+        {"menge": 30, "einheit": "g", "name": "Feta"},
+        {"menge": 10, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 10, "einheit": "ml", "name": "Zitronensaft"},
+        {"name": "Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Kichererbsen in einem Sieb abspülen und gut abtropfen lassen.",
+        "Gurke würfeln, Cherrytomaten halbieren und die Zwiebel in feine Ringe schneiden.",
+        "Öl, Zitronensaft, Salz und Pfeffer in einer Schüssel verrühren.",
+        "Kichererbsen, Gemüse, Thon und gehackte Petersilie dazugeben, mischen und den Feta darüberbröseln."
+      ],
+      "tipp": "Kein Kochen nötig. Ohne Feta hält der Salat bis zum nächsten Tag – ideal fürs Büro.",
+      "proPortion": {"kcal": 520, "protein": 48, "kohlenhydrate": 30, "fett": 21}
+    },
+    {
+      "id": "gefuellte-peperoni-hackfleisch-bulgur",
+      "name": "Gefüllte Peperoni mit Hackfleisch und Bulgur",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 50,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 4, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 250, "einheit": "g", "name": "Rindshackfleisch (mager)"},
+        {"menge": 60, "einheit": "g", "name": "Bulgur"},
+        {"menge": 120, "einheit": "ml", "name": "Wasser"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 1, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 200, "einheit": "g", "name": "Passata"},
+        {"menge": 60, "einheit": "g", "name": "Mozzarella light"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"name": "Paprikapulver und Oregano"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Ofen auf 200 °C vorheizen. Bulgur mit dem kochenden Wasser übergiessen und zugedeckt 10 Minuten quellen lassen.",
+        "Peperoni längs halbieren, Kerne entfernen und mit der Öffnung nach oben in eine Gratinform legen.",
+        "Zwiebel und Knoblauch fein hacken. Öl erhitzen, Hackfleisch mit der Zwiebel krümelig anbraten und den Knoblauch kurz mitbraten. Mit Paprika, Oregano, Salz und Pfeffer würzen.",
+        "Bulgur und die Hälfte der Passata unter das Fleisch mischen und in die Peperonihälften füllen.",
+        "Restliche Passata rund um die Peperoni in die Form geben. Mozzarella zerzupfen und darauf verteilen.",
+        "Mit Alufolie zugedeckt 20 Minuten backen, dann offen weitere 10 Minuten."
+      ],
+      "proPortion": {"kcal": 500, "protein": 41, "kohlenhydrate": 46, "fett": 14}
+    },
+    {
+      "id": "vollkornpasta-thon-tomaten",
+      "name": "Vollkornpasta mit Thon-Tomaten-Sauce",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 20,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 160, "einheit": "g", "name": "Vollkorn-Penne"},
+        {"menge": 240, "einheit": "g", "name": "Thon in Wasser (abgetropft)"},
+        {"menge": 400, "einheit": "g", "name": "Gehackte Tomaten (Dose)"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 2, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 20, "einheit": "g", "name": "Kapern"},
+        {"menge": 10, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 20, "einheit": "g", "name": "Parmesan (gerieben)"},
+        {"name": "Oregano"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Penne in Salzwasser al dente kochen.",
+        "Zwiebel und Knoblauch fein hacken und im Öl 3 Minuten andünsten.",
+        "Tomaten, Kapern und Oregano dazugeben und 10 Minuten köcheln.",
+        "Thon zerzupfen, unter die Sauce mischen und nur noch kurz erwärmen. Mit Salz und Pfeffer abschmecken.",
+        "Pasta abtropfen, mit der Sauce mischen und mit Parmesan bestreuen."
+      ],
+      "tipp": "Schnell, günstig und mit Zutaten aus dem Vorrat.",
+      "proPortion": {"kcal": 560, "protein": 48, "kohlenhydrate": 61, "fett": 11}
+    },
+    {
+      "id": "asiatische-nudelsuppe-poulet",
+      "name": "Asiatische Nudelsuppe mit Poulet und Ei",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 25,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 250, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 100, "einheit": "g", "name": "Reisnudeln"},
+        {"menge": 1000, "einheit": "ml", "name": "Gemüsebouillon"},
+        {"menge": 150, "einheit": "g", "name": "Pak Choi"},
+        {"menge": 100, "einheit": "g", "name": "Champignons"},
+        {"menge": 2, "einheit": "Stück", "name": "Eier"},
+        {"menge": 30, "einheit": "ml", "name": "Sojasauce"},
+        {"menge": 15, "einheit": "g", "name": "Ingwer (frisch)"},
+        {"menge": 30, "einheit": "g", "name": "Frühlingszwiebeln"},
+        {"name": "Chili (frisch oder Flocken)"}
+      ],
+      "schritte": [
+        "Eier in kochendem Wasser 7 Minuten kochen, kalt abschrecken, schälen und halbieren.",
+        "Bouillon mit dem in Scheiben geschnittenen Ingwer aufkochen.",
+        "Poulet in dünne Scheiben schneiden, in die Bouillon geben und 5 Minuten leise köcheln.",
+        "Champignons in Scheiben und Pak Choi in Streifen schneiden und 2–3 Minuten mitkochen. Mit Sojasauce abschmecken.",
+        "Reisnudeln nach Packungsangabe zubereiten und auf zwei Schalen verteilen.",
+        "Suppe darüberschöpfen und mit Ei, Frühlingszwiebeln und Chili servieren."
+      ],
+      "proPortion": {"kcal": 450, "protein": 44, "kohlenhydrate": 47, "fett": 8}
+    },
+    {
+      "id": "shakshuka-feta",
+      "name": "Shakshuka mit Feta",
+      "kategorie": "Mittag/Abend",
+      "zeitMin": 25,
+      "portionen": 2,
+      "zutaten": [
+        {"menge": 6, "einheit": "Stück", "name": "Eier"},
+        {"menge": 400, "einheit": "g", "name": "Gehackte Tomaten (Dose)"},
+        {"menge": 1, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 2, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 40, "einheit": "g", "name": "Feta"},
+        {"menge": 5, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 100, "einheit": "g", "name": "Vollkornbrot"},
+        {"name": "Kreuzkümmel und Paprikapulver"},
+        {"name": "Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Zwiebel und Peperoni in feine Streifen schneiden, Knoblauch hacken.",
+        "Öl in einer Bratpfanne mit Deckel erhitzen. Zwiebel und Peperoni 5 Minuten weich dünsten. Knoblauch, Kreuzkümmel und Paprika 1 Minute mitdünsten.",
+        "Tomaten dazugeben, salzen und 8–10 Minuten köcheln, bis die Sauce etwas eindickt.",
+        "Mit einem Löffel 6 Mulden formen und die Eier hineinschlagen. Zudecken und bei kleiner Hitze 6–8 Minuten garen, bis das Eiweiss fest ist.",
+        "Feta darüberbröseln, mit Petersilie bestreuen und mit dem Brot servieren."
+      ],
+      "tipp": "Vegetarisch. Direkt aus der Pfanne servieren.",
+      "proPortion": {"kcal": 490, "protein": 31, "kohlenhydrate": 36, "fett": 22}
+    },
+    {
+      "id": "knaeckebrot-huettenkaese-gurke",
+      "name": "Knäckebrot mit Hüttenkäse und Gurke",
+      "kategorie": "Snack",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 2, "einheit": "Stück", "name": "Vollkorn-Knäckebrot"},
+        {"menge": 150, "einheit": "g", "name": "Hüttenkäse"},
+        {"menge": 80, "einheit": "g", "name": "Gurke"},
+        {"menge": 80, "einheit": "g", "name": "Cherrytomaten"},
+        {"name": "Schnittlauch"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Gurke in Scheiben schneiden, Cherrytomaten halbieren.",
+        "Knäckebrot mit Hüttenkäse bestreichen und mit Gurke und Tomaten belegen.",
+        "Mit Schnittlauch, Salz und Pfeffer bestreuen."
+      ],
+      "proPortion": {"kcal": 260, "protein": 22, "kohlenhydrate": 23, "fett": 7}
+    },
+    {
+      "id": "skyr-beeren-kuerbiskerne",
+      "name": "Skyr mit Beeren und Kürbiskernen",
+      "kategorie": "Snack",
+      "zeitMin": 3,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 200, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 100, "einheit": "g", "name": "Beerenmischung (TK)"},
+        {"menge": 10, "einheit": "g", "name": "Kürbiskerne"},
+        {"menge": 5, "einheit": "g", "name": "Honig"}
+      ],
+      "schritte": [
+        "Skyr in eine Schale geben.",
+        "Beeren darauf verteilen. TK-Beeren am Vorabend in den Kühlschrank stellen oder kurz antauen lassen.",
+        "Mit Kürbiskernen bestreuen und mit Honig beträufeln."
+      ],
+      "proPortion": {"kcal": 240, "protein": 26, "kohlenhydrate": 20, "fett": 6}
+    },
+    {
+      "id": "buendnerfleisch-roellchen",
+      "name": "Bündnerfleisch-Röllchen mit Hüttenkäse",
+      "kategorie": "Snack",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 40, "einheit": "g", "name": "Bündnerfleisch"},
+        {"menge": 80, "einheit": "g", "name": "Hüttenkäse"},
+        {"menge": 20, "einheit": "g", "name": "Rucola"},
+        {"menge": 1, "einheit": "Stück", "name": "Vollkorn-Knäckebrot"},
+        {"name": "Pfeffer"}
+      ],
+      "schritte": [
+        "Bündnerfleisch-Tranchen auslegen. Auf jede Tranche etwas Hüttenkäse und ein paar Blätter Rucola geben.",
+        "Aufrollen und mit Pfeffer würzen.",
+        "Mit dem Knäckebrot servieren."
+      ],
+      "proPortion": {"kcal": 200, "protein": 27, "kohlenhydrate": 10, "fett": 5}
+    },
+    {
+      "id": "edamame-hummus-gemuesesticks",
+      "name": "Edamame-Hummus mit Gemüsesticks",
+      "kategorie": "Snack",
+      "zeitMin": 15,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 200, "einheit": "g", "name": "Edamame (TK, ohne Schote)"},
+        {"menge": 240, "einheit": "g", "name": "Kichererbsen (Dose, abgetropft)"},
+        {"menge": 30, "einheit": "g", "name": "Tahini (Sesammus)"},
+        {"menge": 30, "einheit": "ml", "name": "Zitronensaft"},
+        {"menge": 1, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 10, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 60, "einheit": "ml", "name": "Wasser"},
+        {"name": "Kreuzkümmel"},
+        {"name": "Salz"},
+        {"menge": 200, "einheit": "g", "name": "Rüebli"},
+        {"menge": 200, "einheit": "g", "name": "Gurke"},
+        {"menge": 1, "einheit": "Stück", "name": "Peperoni (rot)"}
+      ],
+      "schritte": [
+        "Edamame in kochendem Salzwasser 4 Minuten kochen und kalt abschrecken.",
+        "Edamame, abgespülte Kichererbsen, Tahini, Zitronensaft, Knoblauch, Öl und Kreuzkümmel im Mixer pürieren. Nach und nach kaltes Wasser dazugeben, bis der Hummus cremig ist. Mit Salz abschmecken.",
+        "Rüebli, Gurke und Peperoni in Stängel schneiden und zum Hummus servieren."
+      ],
+      "tipp": "Hält im Kühlschrank in einer verschlossenen Dose 4 Tage.",
+      "proPortion": {"kcal": 240, "protein": 13, "kohlenhydrate": 19, "fett": 11}
+    },
+    {
+      "id": "protein-energy-balls",
+      "name": "Protein-Energy-Balls mit Schokolade",
+      "kategorie": "Snack",
+      "zeitMin": 15,
+      "portionen": 6,
+      "zutaten": [
+        {"menge": 100, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 100, "einheit": "g", "name": "Datteln (entsteint)"},
+        {"menge": 60, "einheit": "g", "name": "Proteinpulver (Whey, Schokolade)"},
+        {"menge": 60, "einheit": "g", "name": "Erdnussbutter (100 % Erdnüsse)"},
+        {"menge": 15, "einheit": "g", "name": "Kakaopulver (ungesüsst)"},
+        {"menge": 50, "einheit": "ml", "name": "Milch (teilentrahmt)"}
+      ],
+      "schritte": [
+        "Datteln 10 Minuten in warmem Wasser einweichen, dann gut abtropfen lassen.",
+        "Haferflocken im Mixer grob mahlen. Datteln, Proteinpulver, Erdnussbutter und Kakao dazugeben und mixen.",
+        "Nach und nach Milch dazugeben, bis eine formbare Masse entsteht.",
+        "Mit feuchten Händen 12 Kugeln formen und mindestens 30 Minuten kühl stellen."
+      ],
+      "tipp": "1 Portion = 2 Kugeln. In einer Dose halten sie im Kühlschrank 1 Woche, eingefroren 2 Monate.",
+      "proPortion": {"kcal": 220, "protein": 13, "kohlenhydrate": 23, "fett": 7}
+    },
+    {
+      "id": "edamame-chili-zitrone",
+      "name": "Edamame mit Chili und Zitrone",
+      "kategorie": "Snack",
+      "zeitMin": 8,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 150, "einheit": "g", "name": "Edamame (TK, ohne Schote)"},
+        {"menge": 5, "einheit": "ml", "name": "Zitronensaft"},
+        {"name": "Chiliflocken"},
+        {"name": "Meersalz"}
+      ],
+      "schritte": [
+        "Edamame in kochendem Salzwasser 4–5 Minuten kochen und abtropfen lassen.",
+        "Noch warm mit Zitronensaft, Chiliflocken und etwas Meersalz mischen."
+      ],
+      "proPortion": {"kcal": 180, "protein": 18, "kohlenhydrate": 6, "fett": 8}
+    },
+    {
+      "id": "kraeuterquark-gemuesesticks",
+      "name": "Kräuterquark mit Gemüsesticks",
+      "kategorie": "Snack",
+      "zeitMin": 10,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 200, "einheit": "g", "name": "Magerquark"},
+        {"menge": 30, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 1, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"name": "Schnittlauch und Petersilie"},
+        {"menge": 100, "einheit": "g", "name": "Rüebli"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 100, "einheit": "g", "name": "Gurke"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Quark mit der Milch glatt rühren.",
+        "Kräuter fein schneiden, Knoblauch pressen und beides unter den Quark mischen. Mit Salz und Pfeffer würzen.",
+        "Gemüse in Stängel schneiden und zum Dip servieren."
+      ],
+      "proPortion": {"kcal": 230, "protein": 28, "kohlenhydrate": 24, "fett": 2}
+    },
+    {
+      "id": "schoko-proteinpudding-himbeeren",
+      "name": "Schoko-Proteinpudding mit Himbeeren",
+      "kategorie": "Snack",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 200, "einheit": "g", "name": "Magerquark"},
+        {"menge": 15, "einheit": "g", "name": "Proteinpulver (Whey, Schokolade)"},
+        {"menge": 10, "einheit": "g", "name": "Kakaopulver (ungesüsst)"},
+        {"menge": 50, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 50, "einheit": "g", "name": "Himbeeren (TK)"}
+      ],
+      "schritte": [
+        "Quark, Proteinpulver, Kakao und Milch mit dem Schwingbesen glatt rühren.",
+        "In ein Glas füllen und mit den Himbeeren belegen."
+      ],
+      "tipp": "Schmeckt am besten 15 Minuten gekühlt. Wer es süsser mag, rührt 5 g Honig dazu.",
+      "proPortion": {"kcal": 270, "protein": 39, "kohlenhydrate": 15, "fett": 4}
+    },
+    {
+      "id": "vanille-bananen-shake",
+      "name": "Vanille-Bananen-Shake",
+      "kategorie": "Shake",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 300, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 30, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"},
+        {"menge": 1, "einheit": "Stück", "name": "Banane"},
+        {"name": "Zimt"},
+        {"name": "Eiswürfel"}
+      ],
+      "schritte": [
+        "Alle Zutaten in den Mixer geben.",
+        "30 Sekunden mixen, bis der Shake schaumig ist."
+      ],
+      "tipp": "Mit einer gefrorenen Banane (in Stücken eingefroren) wird der Shake besonders cremig.",
+      "proPortion": {"kcal": 400, "protein": 34, "kohlenhydrate": 40, "fett": 9}
+    },
+    {
+      "id": "beeren-skyr-shake",
+      "name": "Beeren-Skyr-Shake",
+      "kategorie": "Shake",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 250, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 150, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 150, "einheit": "g", "name": "Beerenmischung (TK)"},
+        {"menge": 15, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"},
+        {"menge": 5, "einheit": "g", "name": "Honig"}
+      ],
+      "schritte": [
+        "Alle Zutaten im Mixer 30–40 Sekunden fein pürieren.",
+        "Ist der Shake zu dick, mit etwas Wasser oder Milch verdünnen."
+      ],
+      "proPortion": {"kcal": 370, "protein": 38, "kohlenhydrate": 34, "fett": 8}
+    },
+    {
+      "id": "schoko-erdnussbutter-shake",
+      "name": "Schoko-Erdnussbutter-Shake",
+      "kategorie": "Shake",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 300, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 30, "einheit": "g", "name": "Proteinpulver (Whey, Schokolade)"},
+        {"menge": 15, "einheit": "g", "name": "Erdnussbutter (100 % Erdnüsse)"},
+        {"menge": 5, "einheit": "g", "name": "Kakaopulver (ungesüsst)"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Banane"},
+        {"name": "Eiswürfel"}
+      ],
+      "schritte": [
+        "Alle Zutaten in den Mixer geben.",
+        "30 Sekunden mixen, bis alles glatt ist."
+      ],
+      "tipp": "Gut nach dem Training – oder als Dessert-Ersatz am Abend.",
+      "proPortion": {"kcal": 450, "protein": 37, "kohlenhydrate": 31, "fett": 17}
+    },
+    {
+      "id": "gruener-shake-spinat-mango",
+      "name": "Grüner Shake mit Spinat und Mango",
+      "kategorie": "Shake",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 200, "einheit": "ml", "name": "Wasser"},
+        {"menge": 150, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 50, "einheit": "g", "name": "Blattspinat (frisch)"},
+        {"menge": 100, "einheit": "g", "name": "Mango (TK, Würfel)"},
+        {"menge": 0.5, "einheit": "Stück", "name": "Banane"},
+        {"menge": 20, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"}
+      ],
+      "schritte": [
+        "Spinat waschen.",
+        "Alle Zutaten im Mixer 45 Sekunden pürieren, bis keine Spinatstückchen mehr zu sehen sind."
+      ],
+      "tipp": "Den Spinat schmeckt man kaum – Mango und Banane geben die Süsse.",
+      "proPortion": {"kcal": 300, "protein": 34, "kohlenhydrate": 34, "fett": 2}
+    },
+    {
+      "id": "eiskaffee-protein-shake",
+      "name": "Eiskaffee-Protein-Shake",
+      "kategorie": "Shake",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 150, "einheit": "ml", "name": "Kaffee oder Espresso (kalt)"},
+        {"menge": 200, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 30, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"},
+        {"menge": 100, "einheit": "g", "name": "Skyr nature"},
+        {"name": "Eiswürfel"}
+      ],
+      "schritte": [
+        "Kaffee oder Espresso abkühlen lassen – am einfachsten am Vorabend zubereiten und kühl stellen.",
+        "Mit Milch, Proteinpulver, Skyr und Eiswürfeln 30 Sekunden mixen."
+      ],
+      "tipp": "Ideal am Morgen vor dem Training.",
+      "proPortion": {"kcal": 290, "protein": 41, "kohlenhydrate": 16, "fett": 7}
+    },
+    {
+      "id": "apfel-zimt-hafer-shake",
+      "name": "Apfel-Zimt-Hafer-Shake",
+      "kategorie": "Shake",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 250, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 1, "einheit": "Stück", "name": "Apfel"},
+        {"menge": 30, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 25, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"},
+        {"name": "Zimt"}
+      ],
+      "schritte": [
+        "Apfel entkernen und grob würfeln.",
+        "Mit allen anderen Zutaten 45 Sekunden fein mixen."
+      ],
+      "tipp": "Sättigt dank Haferflocken lange – passt auch als schnelles Frühstück.",
+      "proPortion": {"kcal": 430, "protein": 32, "kohlenhydrate": 49, "fett": 10}
+    },
+    {
+      "id": "mango-lassi-skyr",
+      "name": "Mango-Lassi mit Skyr",
+      "kategorie": "Shake",
+      "zeitMin": 5,
+      "portionen": 1,
+      "zutaten": [
+        {"menge": 200, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 150, "einheit": "g", "name": "Mango (TK, Würfel)"},
+        {"menge": 150, "einheit": "ml", "name": "Milch (teilentrahmt)"},
+        {"menge": 15, "einheit": "g", "name": "Proteinpulver (Whey, Vanille)"},
+        {"name": "Kardamom (gemahlen)"}
+      ],
+      "schritte": [
+        "Alle Zutaten im Mixer glatt pürieren.",
+        "In ein Glas giessen und mit einer Prise Kardamom bestreuen."
+      ],
+      "proPortion": {"kcal": 360, "protein": 39, "kohlenhydrate": 37, "fett": 5}
+    },
+    {
+      "id": "chili-con-carne-vollkornreis",
+      "name": "Chili con Carne mit Vollkornreis",
+      "kategorie": "Meal Prep",
+      "zeitMin": 50,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 500, "einheit": "g", "name": "Rindshackfleisch (mager)"},
+        {"menge": 2, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 2, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 2, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 500, "einheit": "g", "name": "Kidneybohnen (Dose, abgetropft)"},
+        {"menge": 800, "einheit": "g", "name": "Gehackte Tomaten (Dose)"},
+        {"menge": 140, "einheit": "g", "name": "Mais (Dose, abgetropft)"},
+        {"menge": 30, "einheit": "g", "name": "Tomatenpüree"},
+        {"menge": 10, "einheit": "ml", "name": "Rapsöl"},
+        {"menge": 200, "einheit": "g", "name": "Vollkornreis"},
+        {"name": "Kreuzkümmel, Paprikapulver, Chili"},
+        {"name": "Salz"}
+      ],
+      "schritte": [
+        "Zwiebeln und Knoblauch fein hacken, Peperoni würfeln.",
+        "Öl in einer grossen Pfanne erhitzen und das Hackfleisch darin krümelig anbraten. Zwiebeln und Knoblauch 3 Minuten mitdünsten.",
+        "Tomatenpüree und Gewürze dazugeben und 1 Minute mitrösten.",
+        "Peperoni, Tomaten, abgespülte Kidneybohnen und Mais dazugeben. Zugedeckt 25–30 Minuten köcheln, ab und zu umrühren. Mit Salz abschmecken.",
+        "Inzwischen den Vollkornreis nach Packungsangabe kochen.",
+        "Chili und Reis auf 4 Dosen verteilen und abkühlen lassen, bevor die Deckel draufkommen."
+      ],
+      "tipp": "Hält im Kühlschrank 4 Tage, eingefroren 3 Monate. Schmeckt aufgewärmt am zweiten Tag noch besser.",
+      "proPortion": {"kcal": 620, "protein": 45, "kohlenhydrate": 74, "fett": 13}
+    },
+    {
+      "id": "poulet-reis-broccoli-boxen",
+      "name": "Poulet-Reis-Broccoli-Boxen mit Zitronen-Skyr",
+      "kategorie": "Meal Prep",
+      "zeitMin": 35,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 600, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 240, "einheit": "g", "name": "Basmatireis"},
+        {"menge": 600, "einheit": "g", "name": "Broccoli"},
+        {"menge": 20, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 200, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 20, "einheit": "ml", "name": "Zitronensaft"},
+        {"name": "Paprikapulver und Knoblauchpulver"},
+        {"name": "Schnittlauch oder Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Ofen auf 200 °C vorheizen. Reis nach Packungsangabe kochen.",
+        "Poulet mit der Hälfte des Öls, Paprika, Knoblauchpulver, Salz und Pfeffer einreiben. Auf einem Blech 20–22 Minuten backen, bis es innen nicht mehr rosa ist.",
+        "Broccoli in Röschen teilen, mit dem restlichen Öl und Salz mischen und für die letzten 12 Minuten mit aufs Blech geben.",
+        "Skyr mit Zitronensaft, gehackten Kräutern, Salz und Pfeffer verrühren und in 4 kleine Döschen füllen.",
+        "Poulet in Scheiben schneiden und mit Reis und Broccoli auf 4 Dosen verteilen."
+      ],
+      "tipp": "Hält im Kühlschrank 3–4 Tage. Den Skyr-Dip erst nach dem Aufwärmen dazugeben.",
+      "proPortion": {"kcal": 490, "protein": 50, "kohlenhydrate": 53, "fett": 7}
+    },
+    {
+      "id": "hackbaellchen-tomatensauce-pasta",
+      "name": "Hackbällchen in Tomatensauce mit Vollkornpasta",
+      "kategorie": "Meal Prep",
+      "zeitMin": 45,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 500, "einheit": "g", "name": "Rindshackfleisch (mager)"},
+        {"menge": 1, "einheit": "Stück", "name": "Eier"},
+        {"menge": 30, "einheit": "g", "name": "Haferflocken"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 2, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 700, "einheit": "g", "name": "Passata"},
+        {"menge": 10, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 280, "einheit": "g", "name": "Vollkornteigwaren (z. B. Penne)"},
+        {"menge": 40, "einheit": "g", "name": "Parmesan (gerieben)"},
+        {"name": "Oregano oder Basilikum"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Zwiebel und Knoblauch fein hacken. Die Hälfte davon mit Hackfleisch, Ei, Haferflocken, Salz und Pfeffer gut verkneten.",
+        "Mit nassen Händen etwa 20 Bällchen formen.",
+        "Öl in einer grossen Pfanne erhitzen und die Bällchen rundum 5 Minuten anbraten. Herausnehmen.",
+        "Restliche Zwiebel und Knoblauch in derselben Pfanne andünsten. Passata und Oregano dazugeben und salzen.",
+        "Bällchen in die Sauce legen und zugedeckt 15 Minuten leise köcheln.",
+        "Inzwischen die Teigwaren al dente kochen. Alles auf 4 Dosen verteilen und mit Parmesan bestreuen."
+      ],
+      "tipp": "Hält im Kühlschrank 4 Tage. Bällchen mit Sauce lassen sich auch gut einfrieren.",
+      "proPortion": {"kcal": 590, "protein": 44, "kohlenhydrate": 59, "fett": 17}
+    },
+    {
+      "id": "linsen-gemuese-eintopf-tofu",
+      "name": "Linsen-Gemüse-Eintopf mit knusprigem Tofu",
+      "kategorie": "Meal Prep",
+      "zeitMin": 40,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 250, "einheit": "g", "name": "Rote Linsen"},
+        {"menge": 300, "einheit": "g", "name": "Tofu nature"},
+        {"menge": 200, "einheit": "g", "name": "Rüebli"},
+        {"menge": 150, "einheit": "g", "name": "Lauch"},
+        {"menge": 300, "einheit": "g", "name": "Kartoffeln (festkochend)"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 400, "einheit": "g", "name": "Gehackte Tomaten (Dose)"},
+        {"menge": 1200, "einheit": "ml", "name": "Gemüsebouillon"},
+        {"menge": 10, "einheit": "ml", "name": "Rapsöl"},
+        {"name": "Paprikapulver und Majoran"},
+        {"name": "Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Zwiebel hacken, Rüebli und Kartoffeln in kleine Würfel, Lauch in Ringe schneiden. Tofu in Würfel schneiden.",
+        "Die Hälfte des Öls in einer beschichteten Bratpfanne erhitzen und den Tofu rundum 8 Minuten knusprig braten. Beiseitestellen.",
+        "Restliches Öl in einer grossen Pfanne erhitzen und Zwiebel und Gemüse 5 Minuten andünsten.",
+        "Gespülte Linsen, Tomaten, Bouillon und Gewürze dazugeben und 20 Minuten köcheln, bis Linsen und Kartoffeln weich sind.",
+        "Abschmecken, auf 4 Dosen verteilen und mit Petersilie bestreuen."
+      ],
+      "tipp": "Vegan. Den Tofu separat aufbewahren und erst nach dem Aufwärmen darauf geben, dann bleibt er knusprig. Hält 4 Tage im Kühlschrank.",
+      "proPortion": {"kcal": 470, "protein": 31, "kohlenhydrate": 57, "fett": 10}
+    },
+    {
+      "id": "egg-muffins-schinken-gemuese",
+      "name": "Egg Muffins mit Schinken und Gemüse",
+      "kategorie": "Meal Prep",
+      "zeitMin": 30,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 10, "einheit": "Stück", "name": "Eier"},
+        {"menge": 100, "einheit": "g", "name": "Hüttenkäse"},
+        {"menge": 150, "einheit": "g", "name": "Hinterschinken"},
+        {"menge": 1, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 100, "einheit": "g", "name": "Blattspinat (frisch)"},
+        {"menge": 50, "einheit": "g", "name": "Frühlingszwiebeln"},
+        {"menge": 40, "einheit": "g", "name": "Parmesan (gerieben)"},
+        {"menge": 5, "einheit": "ml", "name": "Rapsöl"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Ofen auf 180 °C vorheizen. Ein Muffinblech mit 12 Mulden mit wenig Öl einfetten oder Papierförmchen hineinsetzen.",
+        "Schinken, Peperoni und Frühlingszwiebeln klein schneiden, Spinat grob hacken und alles auf die Mulden verteilen.",
+        "Eier mit Hüttenkäse, Parmesan, Salz und Pfeffer verquirlen und über das Gemüse giessen.",
+        "20–22 Minuten backen, bis die Muffins fest sind. Kurz abkühlen lassen und aus der Form lösen."
+      ],
+      "tipp": "1 Portion = 3 Muffins. Halten im Kühlschrank 4 Tage – kalt essen oder 30 Sekunden in der Mikrowelle aufwärmen. Dazu passt eine Scheibe Vollkornbrot.",
+      "proPortion": {"kcal": 310, "protein": 31, "kohlenhydrate": 5, "fett": 18}
+    },
+    {
+      "id": "ofen-poulet-suesskartoffeln-kichererbsen",
+      "name": "Ofen-Poulet mit Süsskartoffeln und Kichererbsen",
+      "kategorie": "Meal Prep",
+      "zeitMin": 45,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 600, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 600, "einheit": "g", "name": "Süsskartoffeln"},
+        {"menge": 240, "einheit": "g", "name": "Kichererbsen (Dose, abgetropft)"},
+        {"menge": 2, "einheit": "Stück", "name": "Rote Zwiebel"},
+        {"menge": 300, "einheit": "g", "name": "Zucchetti"},
+        {"menge": 20, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 200, "einheit": "g", "name": "Skyr nature"},
+        {"menge": 1, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"name": "Paprikapulver und Kreuzkümmel"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Ofen auf 220 °C vorheizen. Süsskartoffeln in 2 cm grosse Würfel, Zwiebeln in Schnitze und Zucchetti in dicke Scheiben schneiden.",
+        "Süsskartoffeln, Zwiebeln und abgetropfte Kichererbsen mit der Hälfte des Öls und den Gewürzen auf einem Blech mischen und 15 Minuten backen.",
+        "Poulet in grosse Würfel schneiden und mit dem restlichen Öl, Paprika und Salz mischen. Mit den Zucchetti aufs Blech geben und weitere 18–20 Minuten backen.",
+        "Skyr mit gepresstem Knoblauch, Salz und Pfeffer verrühren.",
+        "Alles auf 4 Dosen verteilen und den Dip separat abfüllen."
+      ],
+      "tipp": "Hält 4 Tage im Kühlschrank. Schmeckt auch kalt als Salat.",
+      "proPortion": {"kcal": 470, "protein": 49, "kohlenhydrate": 43, "fett": 9}
+    },
+    {
+      "id": "quinoa-salat-edamame-feta-ei",
+      "name": "Quinoa-Salat mit Edamame, Feta und Ei",
+      "kategorie": "Meal Prep",
+      "zeitMin": 30,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 200, "einheit": "g", "name": "Quinoa"},
+        {"menge": 200, "einheit": "g", "name": "Edamame (TK, ohne Schote)"},
+        {"menge": 240, "einheit": "g", "name": "Kichererbsen (Dose, abgetropft)"},
+        {"menge": 4, "einheit": "Stück", "name": "Eier"},
+        {"menge": 150, "einheit": "g", "name": "Feta"},
+        {"menge": 400, "einheit": "g", "name": "Gurke"},
+        {"menge": 300, "einheit": "g", "name": "Cherrytomaten"},
+        {"menge": 1, "einheit": "Stück", "name": "Peperoni (rot)"},
+        {"menge": 30, "einheit": "ml", "name": "Olivenöl"},
+        {"menge": 40, "einheit": "ml", "name": "Zitronensaft"},
+        {"name": "Petersilie und Minze"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Quinoa spülen und in der doppelten Menge Salzwasser 15 Minuten köcheln. Zugedeckt quellen und abkühlen lassen.",
+        "Eier 9 Minuten hart kochen, abschrecken, schälen und vierteln. Edamame 4 Minuten kochen und kalt abschrecken.",
+        "Gurke und Peperoni würfeln, Cherrytomaten halbieren und die Kräuter hacken.",
+        "Öl, Zitronensaft, Salz und Pfeffer verrühren.",
+        "Quinoa, Edamame, abgespülte Kichererbsen, Gemüse und Kräuter mit der Sauce mischen. Auf 4 Dosen verteilen und Feta und Eier darauf geben."
+      ],
+      "tipp": "Vegetarisch. Hält 3–4 Tage im Kühlschrank. Gurke und Tomaten bleiben knackiger, wenn die Sauce erst am Tag selbst dazukommt.",
+      "proPortion": {"kcal": 590, "protein": 32, "kohlenhydrate": 48, "fett": 27}
+    },
+    {
+      "id": "teriyaki-poulet-reis-gemuese",
+      "name": "Teriyaki-Poulet mit Reis und Gemüse",
+      "kategorie": "Meal Prep",
+      "zeitMin": 35,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 600, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 60, "einheit": "ml", "name": "Sojasauce"},
+        {"menge": 20, "einheit": "g", "name": "Honig"},
+        {"menge": 15, "einheit": "g", "name": "Ingwer (frisch)"},
+        {"menge": 2, "einheit": "Stück", "name": "Knoblauchzehen"},
+        {"menge": 10, "einheit": "g", "name": "Maizena (Maisstärke)"},
+        {"menge": 100, "einheit": "ml", "name": "Wasser"},
+        {"menge": 10, "einheit": "ml", "name": "Sesamöl"},
+        {"menge": 240, "einheit": "g", "name": "Basmatireis"},
+        {"menge": 400, "einheit": "g", "name": "Broccoli"},
+        {"menge": 200, "einheit": "g", "name": "Rüebli"},
+        {"menge": 10, "einheit": "g", "name": "Sesam"}
+      ],
+      "schritte": [
+        "Reis nach Packungsangabe kochen.",
+        "Für die Sauce Sojasauce, Honig, geriebenen Ingwer, gepressten Knoblauch, Maizena und Wasser verrühren.",
+        "Poulet in Würfel schneiden. Öl in einer grossen Bratpfanne erhitzen und das Poulet 5–6 Minuten rundum braten.",
+        "Broccoli in Röschen und Rüebli in dünne Scheiben schneiden und in wenig Salzwasser 4 Minuten bissfest garen.",
+        "Sauce zum Poulet giessen und unter Rühren aufkochen, bis sie glänzt und bindet.",
+        "Reis, Gemüse und Poulet auf 4 Dosen verteilen und mit Sesam bestreuen."
+      ],
+      "tipp": "Hält im Kühlschrank 4 Tage.",
+      "proPortion": {"kcal": 500, "protein": 45, "kohlenhydrate": 61, "fett": 6}
+    },
+    {
+      "id": "poulet-gemuese-suppe-hoernli",
+      "name": "Poulet-Gemüse-Suppe mit Hörnli",
+      "kategorie": "Meal Prep",
+      "zeitMin": 40,
+      "portionen": 4,
+      "zutaten": [
+        {"menge": 500, "einheit": "g", "name": "Pouletbrust"},
+        {"menge": 1500, "einheit": "ml", "name": "Gemüsebouillon"},
+        {"menge": 300, "einheit": "g", "name": "Rüebli"},
+        {"menge": 200, "einheit": "g", "name": "Lauch"},
+        {"menge": 150, "einheit": "g", "name": "Knollensellerie"},
+        {"menge": 1, "einheit": "Stück", "name": "Zwiebel"},
+        {"menge": 160, "einheit": "g", "name": "Vollkorn-Hörnli"},
+        {"menge": 10, "einheit": "ml", "name": "Rapsöl"},
+        {"name": "Petersilie"},
+        {"name": "Salz und Pfeffer"}
+      ],
+      "schritte": [
+        "Zwiebel hacken, Rüebli und Sellerie würfeln, Lauch in Ringe schneiden.",
+        "Öl in einer grossen Pfanne erhitzen und das Gemüse 5 Minuten andünsten.",
+        "Bouillon dazugiessen und aufkochen. Pouletbrüste ganz hineinlegen und 15 Minuten leise köcheln.",
+        "Poulet herausnehmen, mit zwei Gabeln zerzupfen und zurück in die Suppe geben.",
+        "Hörnli dazugeben und nach Packungsangabe weich kochen. Mit Salz, Pfeffer und Petersilie abschmecken."
+      ],
+      "tipp": "Die Hörnli saugen beim Stehen Flüssigkeit auf – beim Aufwärmen einen Schluck Wasser dazugeben. Hält 4 Tage im Kühlschrank, eingefroren 3 Monate.",
+      "proPortion": {"kcal": 370, "protein": 38, "kohlenhydrate": 37, "fett": 6}
+    }
+  ]
+}

@@ -3,10 +3,13 @@
 // Bei JEDER Änderung an einer Datei der App:
 //   1. VERSION erhöhen (sonst bekommt das iPhone die neue Version nicht)
 //   2. neue Dateien in ASSETS eintragen
+// Ausnahme: Dateien in data/ (z. B. rezepte.json) – die holt der Service Worker bei jedem
+// Öffnen im Hintergrund neu (siehe DATA_PATH). Neue Rezepte brauchen darum keine neue VERSION.
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 const CACHE_PREFIX = 'gym-'; // Präfix, weil sich alle GitHub-Pages-Projekte die Domain teilen
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
+const DATA_PATH = '/data/';
 
 const ASSETS = [
   './',
@@ -28,6 +31,8 @@ const ASSETS = [
   'js/tracking.js',
   'js/pushups.js',
   'js/body.js',
+  'js/recipes.js',
+  'js/recipe-store.js',
   'js/timer.js',
   'js/ui.js',
   'js/workouts.js',
@@ -43,6 +48,7 @@ const ASSETS = [
   'js/views/home-liegestuetze.js',
   'js/views/home-koerper.js',
   'js/views/rezepte.js',
+  'js/views/rezepte-detail.js',
   'js/views/einstellungen.js',
   'js/views/profil.js',
   'icons/icon.svg',
@@ -50,6 +56,7 @@ const ASSETS = [
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
+  'data/rezepte.json',
 ];
 
 self.addEventListener('install', (event) => {
@@ -76,7 +83,12 @@ self.addEventListener('activate', (event) => {
 // Cache zuerst: schnell und auch ohne Empfang im Gym
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.includes(DATA_PATH)) {
+    event.respondWith(staleWhileRevalidate(event));
+    return;
+  }
 
   event.respondWith(
     (async () => {
@@ -91,6 +103,20 @@ self.addEventListener('fetch', (event) => {
     })(),
   );
 });
+
+// Daten: sofort aus dem Cache, gleichzeitig im Hintergrund neu laden – beim nächsten Öffnen aktuell.
+// Ohne Cache-Eintrag (oder offline beim ersten Mal) direkt aus dem Netz.
+async function staleWhileRevalidate(event) {
+  const cache = await caches.open(CACHE);
+  const cached = await cache.match(event.request, { ignoreSearch: true });
+  const network = fetch(event.request, { cache: 'no-cache' }).then(async (response) => {
+    if (response.ok) await cache.put(event.request, response.clone());
+    return response;
+  });
+  if (!cached) return network;
+  event.waitUntil(network.catch(() => {}));
+  return cached;
+}
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();

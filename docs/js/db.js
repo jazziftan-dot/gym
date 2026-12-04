@@ -28,6 +28,10 @@ const MIGRATIONS = [
     db.createObjectStore('pushups', { keyPath: 'date' });
     db.createObjectStore('body', { keyPath: 'date' });
   },
+  // v4: Lieblingsrezepte { id (Rezept-id aus data/rezepte.json), addedAt }
+  (db) => {
+    db.createObjectStore('recipeFavorites', { keyPath: 'id' });
+  },
 ];
 
 export const DB_VERSION = MIGRATIONS.length;

@@ -103,10 +103,15 @@ async function renderRoute() {
   const page = document.createElement('div');
   page.className = 'page';
   const isCurrent = () => token === renderCounter;
+  let scrollY = 0;
   const viewCtx = {
     ...ctx,
     setTitle: (text) => isCurrent() && setTitle(text),
     setBack: (target) => isCurrent() && setBack(target),
+    // Nach dem Einsetzen dorthin scrollen statt nach oben (z. B. zurück zur Rezeptliste)
+    setScroll: (y) => {
+      scrollY = y;
+    },
   };
   try {
     await route.view.render(page, viewCtx, { params: known ? params : [], query });
@@ -117,7 +122,7 @@ async function renderRoute() {
   if (token !== renderCounter) return;
 
   $view.replaceChildren(page);
-  window.scrollTo(0, 0);
+  window.scrollTo(0, scrollY);
 }
 
 function setTitle(text) {

@@ -109,7 +109,76 @@ Leichtere Aufwärmsätze zählen nicht. Den Vorschlag übernimmst du im Training
 
 **Druck und Zug:** Die Wochenansicht vergleicht Druckübungen (Brust, Schultern, Trizeps – z. B. Bankdrücken, Schulterdrücken, Liegestütze) mit Zugübungen (Rücken, Bizeps, Face Pulls). Beine und Bauch zählen nicht mit. Machst du in einer Woche mindestens 4 Druck-Sätze mehr als Zug-Sätze **und** mehr als anderthalbmal so viele, erscheint eine Warnung. Zu viel Druck und zu wenig Zug fördert eine nach vorne gezogene Schulterhaltung.
 
-## 7. Backup
+## 7. Rezepte
+
+50 proteinreiche Rezepte in fünf Kategorien: Frühstück, Mittag/Abend, Snack, Shake und Meal Prep. Hauptmahlzeiten haben mindestens 30 g Protein pro Portion. Alle Zutaten gibt es bei Migros oder Coop.
+
+- **Suche:** nach Rezeptname oder Zutat, z. B. «Poulet», «Linsen» oder «Skyr». Umlaute muss man nicht tippen: «muesli» findet auch «Müesli».
+- **Kategorien:** die Knöpfe unter der Suche (zur Seite wischen für mehr). **Favoriten** zeigt nur deine markierten Rezepte.
+- **Filter und Sortierung:** aufklappen und wählen:
+  - Zeit: bis 10, 20, 30 oder 45 min
+  - Protein: ab 20, 30 oder 40 g pro Portion
+  - Kalorien: bis 300, 450 oder 600 kcal pro Portion
+  - Sortieren nach Kategorie, Zeit, Protein, Kalorien (wenigste oder meiste zuerst) oder Name
+
+  Wie viele Filter aktiv sind, steht in der Zeile «Filter und Sortierung». Suche und Filter bleiben erhalten, solange die App offen ist.
+- **Favoriten:** auf den Stern neben einem Rezept tippen oder im Rezept auf **Als Favorit merken**. Versehentlich entfernt? Im Hinweis unten **Rückgängig** tippen. Favoriten sind im Backup enthalten.
+- **Rezept öffnen:** zeigt die Nährwerte **pro Portion** (kcal, Protein, Kohlenhydrate, Fett) und wie viel Prozent deines Tagesbedarfs eine Portion deckt. Darunter die Zutaten und die Zubereitung Schritt für Schritt.
+- **Portionenrechner:** über den Zutaten mit − und + die Portionen wählen (1–20). Die Mengen werden umgerechnet und sinnvoll gerundet (z. B. ½ Zwiebel). Die Nährwerte bleiben pro Portion. **Zurück auf … Portionen** stellt die Originalmengen wieder her.
+
+Die Nährwerte sind aus Nährwerttabellen berechnet und auf ganze Gramm bzw. 10 kcal gerundet. Je nach Produkt (z. B. Magerquark oder Halbfettquark) weichen sie etwas ab.
+
+### Rezepte hinzufügen
+
+Alle Rezepte stehen in der Datei [`docs/data/rezepte.json`](docs/data/rezepte.json). Neues Rezept auf github.com hinzufügen:
+
+1. Die Datei öffnen → oben rechts auf den **Stift** (Bearbeiten).
+2. Ganz unten nach dem letzten Rezept (nach seiner schliessenden `}`) ein **Komma** setzen und das neue Rezept einfügen. Die Datei endet danach weiterhin mit `]` und `}`.
+3. **Commit changes** → auf `main` speichern. Nach 1–2 Minuten ist die Datei online.
+
+Vorlage:
+
+```json
+{
+  "id": "skyr-apfel-baumnuesse",
+  "name": "Skyr mit Apfel und Baumnüssen",
+  "kategorie": "Snack",
+  "zeitMin": 5,
+  "portionen": 1,
+  "zutaten": [
+    {"menge": 200, "einheit": "g", "name": "Skyr nature"},
+    {"menge": 1, "einheit": "Stück", "name": "Apfel", "hinweis": "gewürfelt"},
+    {"menge": 10, "einheit": "g", "name": "Baumnüsse"},
+    {"name": "Zimt"}
+  ],
+  "schritte": [
+    "Apfel waschen, entkernen und in kleine Würfel schneiden.",
+    "Skyr in eine Schale geben, Apfel und grob gehackte Baumnüsse darauf verteilen und mit Zimt bestäuben."
+  ],
+  "tipp": "Statt Apfel passt auch eine Birne.",
+  "proPortion": {"kcal": 270, "protein": 24, "kohlenhydrate": 30, "fett": 7}
+}
+```
+
+| Feld | Regel |
+|---|---|
+| `id` | eindeutig, nur Kleinbuchstaben, Ziffern und Bindestriche, keine Umlaute (`ue` statt `ü`). **Später nie ändern** – die Favoriten merken sich die id. |
+| `name` | Name, wie er in der App steht |
+| `kategorie` | genau eine von: `Frühstück`, `Mittag/Abend`, `Snack`, `Shake`, `Meal Prep` |
+| `zeitMin` | gesamte Zubereitungszeit in Minuten (inkl. Kochen und Backen) |
+| `portionen` | für wie viele Portionen die Mengen gelten (ganze Zahl) |
+| `zutaten` | `menge` als Zahl (Dezimalpunkt, z. B. `0.5`), `einheit` ist `g`, `ml` oder `Stück`. Ohne `menge` und `einheit` = nach Belieben (z. B. Salz). `hinweis` ist optional (z. B. «gewürfelt»). |
+| `schritte` | Liste der Arbeitsschritte, jeder in Anführungszeichen |
+| `tipp` | optional |
+| `proPortion` | Nährwerte **pro Portion**: `kcal`, `protein`, `kohlenhydrate`, `fett` (in g) |
+
+Regeln für neue Rezepte: gesund, viel Protein (Hauptmahlzeiten mindestens 30 g pro Portion), Zutaten aus Migros oder Coop, **keine Randen (Rote Bete)**. Texte mit «ss» statt «ß».
+
+**Wann erscheint das Rezept?** Eine neue App-Version ist dafür nicht nötig. Sobald du den Tab **Rezepte** öffnest, holt die App die Datei im Hintergrund neu – angezeigt wird sie ab dem nächsten Start. Also: Rezepte einmal öffnen, die App im App-Umschalter nach oben wegwischen, neu öffnen – dann ist das neue Rezept da.
+
+**Fehler in der Datei?** Ist ein Rezept unvollständig (z. B. Kategorie falsch geschrieben), zeigt die App alle anderen Rezepte an und unten einen Hinweis, was bei welchem Rezept fehlt. Ist die ganze Datei kaputt (meist ein fehlendes oder überzähliges Komma), erscheint auf der Rezepte-Seite eine Fehlermeldung. Dann die letzte Änderung auf GitHub prüfen.
+
+## 8. Backup
 
 - **Einstellungen → Backup exportieren:** erstellt eine Datei `gym-backup-JJJJ-MM-TT.json` mit allen Daten. Im Teilen-Menü **«In Dateien sichern»** wählen und z. B. in iCloud Drive ablegen.
 - **Einstellungen → Backup importieren:** stellt alle Daten aus so einer Datei wieder her. Achtung: Die aktuellen Daten werden dabei ersetzt.

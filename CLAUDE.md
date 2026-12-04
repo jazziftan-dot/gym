@@ -28,6 +28,7 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
   sw.js               Service Worker (Cache, Offline, Updates)
   .nojekyll           GitHub Pages ohne Jekyll ausliefern
   css/styles.css      alle Styles, Farben/Masse als CSS-Variablen in :root
+  data/rezepte.json   alle Rezepte (Daten, keine Logik) – erweitern ohne neue VERSION
   icons/              icon.svg (Favicon) + PNGs (180, 192, 512, maskable 512)
   js/
     app.js            Einstieg: Hash-Router, Tab-Leiste, Zurück-Knopf, Start von DB und Service Worker
@@ -45,6 +46,9 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
                       gleitender Schnitt, Gewichtstrend, Eingaben prüfen
     pushups.js        Liegestütze speichern: Runden eintragen/löschen, Tagesziel
     body.js           Gewicht und Bauchumfang speichern (ein Datensatz pro Tag)
+    recipes.js        Rezepte (rein, ohne Browser): Datei prüfen (parseRecipeFile/normalizeRecipe), Kategorien,
+                      Suche, Filter, Sortierung, Portionen umrechnen (scaleAmount, formatQuantity), Anteil am Bedarf
+    recipe-store.js   rezepte.json laden (einmal pro App-Start), Favoriten speichern
     chart.js          Liniendiagramm als SVG (Fadenkreuz, Tooltip, Tastatur, optional Trendlinie, kompakt)
     timer.js          Pausentimer (Ton über Web Audio, Wake Lock)
     format.js         Datum, Uhr/Dauer, Zahlen und Spannen im Schweizer Format, parseNumber
@@ -52,6 +56,7 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
                       (numberField, dateField, choiceGroup, renderErrors)
     icons.js          Linien-Icons (SVG-Strings)
     views/            eine Datei pro Tab: home, training, verlauf, rezepte, einstellungen
+                      + rezepte-detail.js (ein Rezept mit Portionenrechner)
                       + profil.js (Willkommens-Bildschirm und «Profil bearbeiten»)
                       + training-aktiv/-auswahl/-einheit/-vorlage.js (Unterseiten von Training)
                       + uebungen.js (Übungsbibliothek)
@@ -68,7 +73,7 @@ CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Webs
   - Kalorien: Grundumsatz nach Mifflin-St Jeor × Aktivitätsfaktor (1.2–1.9) × Zielfaktor (Fett abbauen 0.85, halten 1.0, aufbauen 1.1), angezeigt als Spanne ±100 kcal, auf 50 gerundet.
   - Protein 1.6–2.0 g/kg, Wasser 35 ml/kg – jeweils mit Bezugsgewicht (bei BMI über 30 das Gewicht bei BMI 30). Fett 25–30 % der Kalorien, Kohlenhydrate = Rest.
   - Bedarf immer mit `targetsForProfile(profile)` berechnen, nie Zahlen fest in den Code schreiben.
-- **Ansichten:** Jede Datei in `js/views/` exportiert `async function render(root, ctx, { params, query })`. `root` ist ein neues, noch nicht eingehängtes `<div class="page">` → Elemente immer über `root.querySelector(...)` suchen, nie über `document.getElementById`. `ctx` bietet `navigate(pfad)`, `refresh()`, `updateBadges()` (Punkte an den Tabs), `setTitle(text)` und `setBack(pfad | null)` (Zurück-Knopf in der Kopfzeile).
+- **Ansichten:** Jede Datei in `js/views/` exportiert `async function render(root, ctx, { params, query })`. `root` ist ein neues, noch nicht eingehängtes `<div class="page">` → Elemente immer über `root.querySelector(...)` suchen, nie über `document.getElementById`. `ctx` bietet `navigate(pfad)`, `refresh()`, `updateBadges()` (Punkte an den Tabs), `setTitle(text)`, `setBack(pfad | null)` (Zurück-Knopf in der Kopfzeile) und `setScroll(y)` (Scroll-Position nach dem Einhängen, Standard 0 – z. B. Rezeptliste nach «Zurück»).
 - **Datenbank:** `MIGRATIONS` in `db.js`; `DB_VERSION = MIGRATIONS.length`. Neue Stores nur über eine **neue Migration am Ende** anlegen, bestehende nie ändern.
   - Jeder Store braucht einen `keyPath` (In-line-Keys) – sonst funktioniert der Import nicht.
   - Nur JSON-taugliche Werte speichern (Datum als ISO-String `YYYY-MM-DD` bzw. Zeitstempel in ms, keine `Date`-Objekte, keine Blobs).
@@ -94,15 +99,22 @@ CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Webs
   - Serie (`pushupStreak`): Tage hintereinander mit Runden ≥ `goal.rounds`. Ist heute noch nicht geschafft, zählt die Serie bis gestern. Max-Test «diese Woche» = Montag bis heute.
   - Körper: `{ date, weightKg?, waistCm?, updatedAt }`, ein neuer Wert am selben Tag ersetzt den alten. Gleitender Schnitt = alle Messungen der letzten 7 Kalendertage. Trend = Ø Tage 0–6 minus Ø Tage 7–13 (`null`, solange eines leer ist). Weicht der Ø (sonst die letzte Messung) ≥ 1 kg vom Profilgewicht ab, bietet Home «Profil auf X kg setzen» an.
   - Diagramm mit `trend`: Messwerte als graue Punkte, Trend als Linie, Legende, keine Wertbeschriftung (die Zahlen stehen im Kopf darüber und im Tooltip). Ohne Trend: Beschriftung am letzten Punkt und am Höchstwert; fällt die Linie zum letzten Punkt, steht sie darunter.
+- **Rezepte:** Daten in `docs/data/rezepte.json` (`{ hinweis, version: 1, rezepte: [...] }`), deutsche Feldnamen, damit sie von Hand erweiterbar sind (Aufbau mit Vorlage im README, Abschnitt «Rezepte hinzufügen»):
+  - `{ id, name, kategorie, zeitMin, portionen, zutaten: [{ menge?, einheit?, name, hinweis? }], schritte: [Text], tipp?, proPortion: { kcal, protein, kohlenhydrate, fett } }`. Zutat ohne `menge` = nach Belieben. Einheiten nur `g`, `ml`, `Stück`. Kategorien (`kategorie` = Label): Frühstück, Mittag/Abend, Snack, Shake, Meal Prep.
+  - `normalizeRecipe()` prüft jedes Rezept und bringt es in die interne englische Form (`category` = id, `timeMin`, `servings`, `ingredients: [{ name, amount, unit, note }]`, `perServing: { kcal, protein, carbs, fat }`). Fehlerhafte Rezepte werden einzeln übersprungen und in der Liste als Hinweis gemeldet, der Rest bleibt nutzbar.
+  - **ids nie ändern** – Favoriten (DB v4, Store `recipeFavorites`, `{ id, addedAt }`) verweisen darauf. Ein Favorit ohne passendes Rezept wird einfach ignoriert.
+  - **Inhaltliche Regeln (verbindlich):** gesund, proteinreich – Hauptmahlzeiten (Frühstück, Mittag/Abend, Meal Prep) mindestens 30 g Protein pro Portion; Zutaten aus Migros oder Coop; **keine Randen (Rote Bete), in keinem Rezept**; Nährwerte realistisch, pro Portion, aus Nährwerttabellen berechnet (kcal auf 10, Makros auf ganze g gerundet; kcal ≈ 4 × Protein + 4 × KH + 9 × Fett).
+  - Portionenrechner: Faktor = gewählte ÷ Original-Portionen (1–20). Gerundet wird in `scaleAmount`: Stück auf ¼ (unter 3) bzw. ½, g/ml auf 0,5 / 1 / 5 / 10 je nach Grösse; Anzeige mit ¼ ½ ¾, ab 1000 ml als l bzw. ab 1000 g als kg. Nährwerte bleiben pro Portion. Gewählte Portionen, Suche, Filter und Scroll-Position bleiben als Modulzustand erhalten, solange die App offen ist.
+  - Anteil am Tagesbedarf: Portion ÷ Mitte der Spanne aus `targetsForProfile()`.
 - **Backup:** Import-Ablauf für alle Stellen: `importBackupInteractive(ctx)` in `backup.js`. `exportAll()` liest alle Stores aus: `{ app: 'gym', schemaVersion, exportedAt, stores: { name: [...] } }`. `importAll()` ersetzt alles in **einer** Transaktion (bei Fehlern bleibt alles unverändert). Backups aus neueren Versionen werden abgelehnt. Auf dem iPhone läuft der Export über das Teilen-Menü (`navigator.share` mit Datei, Datei wird vorab erstellt, weil iOS das Teilen nur direkt nach dem Tippen erlaubt), sonst als Download.
-- **Service Worker:** Cache-first mit fester Dateiliste (`ASSETS`) und versioniertem Cache-Namen `gym-<VERSION>`. Neue Version → Toast «Neue Version verfügbar» → «Aktualisieren» lädt neu. Die Version wird in Einstellungen → App angezeigt.
+- **Service Worker:** Cache-first mit fester Dateiliste (`ASSETS`) und versioniertem Cache-Namen `gym-<VERSION>`. Ausnahme `data/` (Rezepte): stale-while-revalidate – sofort aus dem Cache, im Hintergrund neu laden (`cache: 'no-cache'`). Neue Rezepte erscheinen so beim nächsten App-Start, ohne VERSION-Wechsel. Neue Version → Toast «Neue Version verfügbar» → «Aktualisieren» lädt neu. Die Version wird in Einstellungen → App angezeigt.
 
 ## Checkliste bei jeder Änderung
 
-1. **`VERSION` in `docs/sw.js` erhöhen** (z. B. 0.1.0 → 0.2.0). Ohne das bekommt das iPhone die Änderung nicht.
+1. **`VERSION` in `docs/sw.js` erhöhen** (z. B. 0.1.0 → 0.2.0). Ohne das bekommt das iPhone die Änderung nicht. Ausnahme: Änderungen nur in `docs/data/rezepte.json` brauchen keine neue VERSION.
 2. Jede neue Datei in `docs/` in `ASSETS` in `docs/sw.js` eintragen – sonst fehlt sie offline.
 3. Neue Daten: neue Migration in `db.js` (mit `keyPath`), JSON-taugliche Werte.
-4. Texte auf Deutsch, «ss» statt «ß», nur metrische Einheiten. Keine persönlichen Daten in Code oder Doku.
+4. Texte auf Deutsch, «ss» statt «ß», nur metrische Einheiten. Keine persönlichen Daten in Code oder Doku. Neue Rezepte: Regeln oben (≥ 30 g Protein bei Hauptmahlzeiten, Migros/Coop, keine Randen).
 5. Lokal testen (siehe unten), auch offline und in iPhone-Grösse (375–430 px breit).
 
 ## Lokal testen
@@ -125,4 +137,4 @@ Dann http://localhost:8000 öffnen. Service Worker funktionieren auf `localhost`
 - Fertig: Training (DB v2: `exercises`, `workouts`, `templates`) – Übungsbibliothek mit eigenen Übungen, Training mit Vorausfüllung vom letzten Mal, Abhaken, Pausentimer, Abschluss mit Dauer und Volumen, Vorlagen. Banner «Training läuft» auf Home.
 - Fertig: Verlauf – Woche (Sätze pro Muskelgruppe, Druck/Zug-Warnung), Kalender, Liste mit Details, Diagramm pro Übung (Gewicht, 1-RM, Volumen), persönliche Rekorde mit Meldung im Training, Progressions-Vorschlag (+2,5 kg / +1 kg) mit einstellbarem Wiederholungsziel.
 - Fertig: Home (DB v3: `pushups`, `body`) – Übersicht, Liegestütz-Tracker mit Runden, Rückgängig, Serie, wöchentlichem Max-Test (Diagramm), Nachtragen und einstellbarem Tagesziel; Körpergewicht mit gleitendem 7-Tage-Schnitt, Trend und Abgleich mit dem Profil; Bauchumfang (optional) mit Diagramm.
-- Platzhalter: Rezepte.
+- Fertig: Rezepte (DB v4: `recipeFavorites`) – 50 Rezepte in `data/rezepte.json`, Liste mit Suche (auch ohne Umlaute, in Zutaten), Kategorien, Filter (Zeit, Protein, kcal) und Sortierung, Favoriten mit Rückgängig, Rezept mit Nährwerten pro Portion, Anteil am Tagesbedarf und Portionenrechner; neue Rezepte ohne neue App-Version.

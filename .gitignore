@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+
+# Backups enthalten persönliche Daten – nie ins Repo
+gym-backup-*.json
+*.backup.json

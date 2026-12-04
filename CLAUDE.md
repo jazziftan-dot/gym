@@ -1,0 +1,81 @@
+# Gym – persönliche Fitness-PWA
+
+Persönliche Fitness-Web-App, die als PWA auf dem iPhone-Homescreen läuft und über GitHub Pages gehostet wird. Nur ein Nutzer, keine Konten, kein Server: Alle Daten liegen lokal im Browser.
+
+## Nutzer und Ziele
+
+- Hauptnutzer trainiert 2–3× pro Woche im Gym und macht täglich Liegestütze.
+- Ziele: stärkerer Rücken und Bizeps, Bauchfett reduzieren, insgesamt stärker werden, proteinreich essen.
+- **Keine persönlichen Daten (Name, Alter, Grösse, Gewicht, Ernährungszahlen) in Code, Doku oder Commits** – das Repo wird öffentlich.
+
+## Technikregeln (verbindlich)
+
+- Reines HTML, CSS und JavaScript (ES-Module), **kein Build-Schritt**, keine Frameworks, keine npm-Abhängigkeiten in der App. Läuft direkt auf GitHub Pages.
+- PWA: `manifest.json`, Service Worker (offline nutzbar), App-Icon, installierbar über «Zum Home-Bildschirm».
+- Daten lokal in **IndexedDB** (`docs/js/db.js`). Kein localStorage für Nutzerdaten.
+- Einstellungen: Export und Import **aller** Daten als JSON-Datei. Erinnerung, wenn das letzte Backup älter als 14 Tage ist (Banner auf Home + Punkt am Einstellungen-Tab).
+- Mobile-first fürs iPhone: grosse Buttons (min. 56 px hoch), einhändig im Gym bedienbar, nur Dark Mode, Safe-Area (Notch/Dynamic Island/Home-Indicator) beachten.
+- Sprache: Deutsch (Hochdeutsch). **Schweizer Schreibweise: «ss» statt «ß»**, Anführungszeichen «…». Datums-/Zahlenformat über `LOCALE = 'de-CH'` in `docs/js/config.js`.
+- Nur metrische Einheiten: kg, g, ml, l, cm, kcal.
+
+## Projektstruktur
+
+```
+docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner wird veröffentlicht)
+  index.html          App-Hülle: Kopfzeile, <main id="view">, Tab-Leiste
+  manifest.json       PWA-Manifest
+  sw.js               Service Worker (Cache, Offline, Updates)
+  .nojekyll           GitHub Pages ohne Jekyll ausliefern
+  css/styles.css      alle Styles, Farben/Masse als CSS-Variablen in :root
+  icons/              icon.svg (Favicon) + PNGs (180, 192, 512, maskable 512)
+  js/
+    app.js            Einstieg: Hash-Router, Tab-Leiste, Start von DB und Service Worker
+    config.js         LOCALE, BACKUP_REMINDER_DAYS, DAY_MS
+    db.js             IndexedDB: Migrationen, get/put/remove, Settings, exportAll/importAll
+    backup.js         Backup-Datei erstellen/teilen/einlesen, Erinnerungslogik
+    pwa.js            Service-Worker-Registrierung, Update-Hinweis, Installationsstatus
+    format.js         Datum/relative Tage
+    ui.js             esc(), showToast(), placeholder()
+    icons.js          Linien-Icons (SVG-Strings)
+    views/            eine Datei pro Tab: home, training, verlauf, rezepte, einstellungen
+CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Website
+```
+
+## Architektur
+
+- **Routing:** Hash-Router (`#/home`, `#/training`, `#/verlauf`, `#/rezepte`, `#/einstellungen`). Tabs sind in `ROUTES` in `app.js` definiert. Unbekannte Routen → Home.
+- **Ansichten:** Jede Datei in `js/views/` exportiert `async function render(root, ctx)`. `root` ist ein neues, noch nicht eingehängtes `<div class="page">` → Elemente immer über `root.querySelector(...)` suchen, nie über `document.getElementById`. `ctx` bietet `navigate(id)`, `refresh()` und `updateBackupBadge()`.
+- **Datenbank:** `MIGRATIONS` in `db.js`; `DB_VERSION = MIGRATIONS.length`. Neue Stores nur über eine **neue Migration am Ende** anlegen, bestehende nie ändern.
+  - Jeder Store braucht einen `keyPath` (In-line-Keys) – sonst funktioniert der Import nicht.
+  - Nur JSON-taugliche Werte speichern (Datum als ISO-String `YYYY-MM-DD` bzw. Zeitstempel in ms, keine `Date`-Objekte, keine Blobs).
+  - Ändert eine Migration die Form bestehender Datensätze, muss `importAll` ältere Backups (`schemaVersion` kleiner) entsprechend umwandeln.
+  - Der Store `settings` (`{ key, value }`) zählt nicht als Nutzerdaten. Neue Stores mit Nutzerdaten zählen automatisch für die Backup-Erinnerung.
+- **Backup:** `exportAll()` liest alle Stores aus: `{ app: 'gym', schemaVersion, exportedAt, stores: { name: [...] } }`. `importAll()` ersetzt alles in **einer** Transaktion (bei Fehlern bleibt alles unverändert). Backups aus neueren Versionen werden abgelehnt. Auf dem iPhone läuft der Export über das Teilen-Menü (`navigator.share` mit Datei, Datei wird vorab erstellt, weil iOS das Teilen nur direkt nach dem Tippen erlaubt), sonst als Download.
+- **Service Worker:** Cache-first mit fester Dateiliste (`ASSETS`) und versioniertem Cache-Namen `gym-<VERSION>`. Neue Version → Toast «Neue Version verfügbar» → «Aktualisieren» lädt neu. Die Version wird in Einstellungen → App angezeigt.
+
+## Checkliste bei jeder Änderung
+
+1. **`VERSION` in `docs/sw.js` erhöhen** (z. B. 0.1.0 → 0.2.0). Ohne das bekommt das iPhone die Änderung nicht.
+2. Jede neue Datei in `docs/` in `ASSETS` in `docs/sw.js` eintragen – sonst fehlt sie offline.
+3. Neue Daten: neue Migration in `db.js` (mit `keyPath`), JSON-taugliche Werte.
+4. Texte auf Deutsch, «ss» statt «ß», nur metrische Einheiten.
+5. Lokal testen (siehe unten), auch offline und in iPhone-Grösse (375–430 px breit).
+
+## Lokal testen
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Dann http://localhost:8000 öffnen. Service Worker funktionieren auf `localhost` auch ohne HTTPS. Im Browser «Offline» simulieren und neu laden, um den Offline-Betrieb zu prüfen.
+
+## Wichtige Eigenheiten
+
+- **Geteilte Domain:** Alle GitHub-Pages-Projekte eines Kontos laufen unter `jazziftan-dot.github.io`. IndexedDB, Caches und localStorage teilen sich diese Domain → DB-Name `gym` und Cache-Präfix `gym-` beibehalten, nie fremde Caches löschen.
+- **iOS-Speicher:** Die Homescreen-App hat einen eigenen Speicher, getrennt vom Safari-Tab. Wird die App vom Homescreen gelöscht, sind die Daten weg → darum das Backup.
+- **Eingabefelder** mindestens 16 px Schrift, sonst zoomt iOS beim Antippen hinein (in `styles.css` bereits global gesetzt). Für Zahlen `inputmode="decimal"` bzw. `inputmode="numeric"` verwenden.
+
+## Stand
+
+- Fertig: Grundgerüst, Tab-Navigation, PWA (Manifest, Service Worker, Icons), IndexedDB-Grundlage, Backup-Export/-Import mit 14-Tage-Erinnerung, Update-Hinweis.
+- Platzhalter: Home, Training, Verlauf, Rezepte. Noch keine Stores für Nutzerdaten.

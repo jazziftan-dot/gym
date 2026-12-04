@@ -1,0 +1,178 @@
+// IndexedDB: alle Daten der App liegen lokal im Browser.
+//
+// Neue Datenbereiche (Object Stores) kommen ausschliesslich über eine neue
+// Migration ans Ende von MIGRATIONS. Bestehende Migrationen nie ändern.
+// Regeln (wichtig für Export/Import):
+//   - Jeder Store hat einen keyPath (In-line-Keys), damit put(record) reicht.
+//   - Nur JSON-taugliche Werte speichern (Datum als ISO-String oder Zeitstempel in ms).
+
+const DB_NAME = 'gym';
+
+const MIGRATIONS = [
+  // v1: Grundgerüst
+  (db) => {
+    db.createObjectStore('settings', { keyPath: 'key' });
+  },
+];
+
+export const DB_VERSION = MIGRATIONS.length;
+
+/** Stores, die keine Nutzerdaten enthalten (zählen nicht für die Backup-Erinnerung) */
+const INTERNAL_STORES = ['settings'];
+
+let dbPromise;
+
+export function openDB() {
+  if (!dbPromise) {
+    dbPromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = (event) => {
+        const db = request.result;
+        for (let v = event.oldVersion; v < DB_VERSION; v++) {
+          MIGRATIONS[v](db, request.transaction);
+        }
+      };
+
+      request.onsuccess = () => {
+        const db = request.result;
+        // Eine neuere App-Version (anderer Tab) will die Datenbank aktualisieren
+        db.onversionchange = () => {
+          db.close();
+          window.location.reload();
+        };
+        resolve(db);
+      };
+
+      request.onerror = () => reject(request.error);
+    });
+    dbPromise.catch(() => {
+      dbPromise = undefined;
+    });
+  }
+  return dbPromise;
+}
+
+function requestToPromise(request) {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function transactionDone(tx) {
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error ?? new Error('Speichern abgebrochen.'));
+  });
+}
+
+// --- Einfache Zugriffe -------------------------------------------------------
+
+export async function get(storeName, key) {
+  const db = await openDB();
+  return requestToPromise(db.transaction(storeName).objectStore(storeName).get(key));
+}
+
+export async function getAll(storeName) {
+  const db = await openDB();
+  return requestToPromise(db.transaction(storeName).objectStore(storeName).getAll());
+}
+
+export async function put(storeName, value) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readwrite');
+  tx.objectStore(storeName).put(value);
+  await transactionDone(tx);
+}
+
+export async function remove(storeName, key) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readwrite');
+  tx.objectStore(storeName).delete(key);
+  await transactionDone(tx);
+}
+
+// --- Einstellungen (Schlüssel-Wert) ------------------------------------------
+
+export async function getSetting(key, fallback = null) {
+  const row = await get('settings', key);
+  return row ? row.value : fallback;
+}
+
+export function setSetting(key, value) {
+  return put('settings', { key, value });
+}
+
+// --- Ganze Datenbank ---------------------------------------------------------
+
+/** Anzahl Einträge in allen Stores mit Nutzerdaten */
+export async function countUserRecords() {
+  const db = await openDB();
+  const names = [...db.objectStoreNames].filter((name) => !INTERNAL_STORES.includes(name));
+  if (names.length === 0) return 0;
+  const tx = db.transaction(names);
+  const counts = await Promise.all(names.map((name) => requestToPromise(tx.objectStore(name).count())));
+  return counts.reduce((sum, n) => sum + n, 0);
+}
+
+/** Liest alle Stores aus – Grundlage für das JSON-Backup */
+export async function exportAll() {
+  const db = await openDB();
+  const names = [...db.objectStoreNames];
+  const tx = db.transaction(names);
+  const lists = await Promise.all(names.map((name) => requestToPromise(tx.objectStore(name).getAll())));
+  const stores = Object.fromEntries(names.map((name, i) => [name, lists[i]]));
+  return {
+    app: 'gym',
+    schemaVersion: DB_VERSION,
+    exportedAt: new Date().toISOString(),
+    stores,
+  };
+}
+
+/** Prüft, ob ein eingelesenes Objekt ein gültiges Backup ist. Wirft sonst einen Fehler. */
+export function validateBackup(backup) {
+  const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  if (!isObject(backup) || backup.app !== 'gym' || !isObject(backup.stores)) {
+    throw new Error('Das ist keine gültige Backup-Datei dieser App.');
+  }
+  if (!Number.isInteger(backup.schemaVersion) || backup.schemaVersion < 1) {
+    throw new Error('Die Backup-Datei ist beschädigt (Version fehlt).');
+  }
+  if (backup.schemaVersion > DB_VERSION) {
+    throw new Error('Das Backup stammt aus einer neueren App-Version. Bitte zuerst die App aktualisieren.');
+  }
+  for (const [name, records] of Object.entries(backup.stores)) {
+    if (!Array.isArray(records)) {
+      throw new Error(`Die Backup-Datei ist beschädigt (Bereich «${name}»).`);
+    }
+  }
+}
+
+/**
+ * Ersetzt ALLE Daten durch den Inhalt des Backups – in einer einzigen Transaktion:
+ * Entweder klappt alles, oder es bleibt alles beim Alten.
+ */
+export async function importAll(backup) {
+  validateBackup(backup);
+  const db = await openDB();
+  const names = [...db.objectStoreNames];
+  const tx = db.transaction(names, 'readwrite');
+  const done = transactionDone(tx);
+  try {
+    for (const name of names) {
+      const store = tx.objectStore(name);
+      store.clear();
+      for (const record of backup.stores[name] ?? []) {
+        store.put(record);
+      }
+    }
+  } catch (err) {
+    tx.abort();
+    done.catch(() => {});
+    throw new Error(`Das Backup konnte nicht eingespielt werden: ${err.message}`);
+  }
+  await done;
+}

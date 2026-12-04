@@ -1965,7 +1965,7 @@ a.cal__day:active {
   color: var(--text);
 }
 
-.chart {
+.chart__plot {
   position: relative;
 }
 
@@ -2062,8 +2062,30 @@ a.cal__day:active {
 }
 
 .chart__tooltip--below {
-  top: auto;
-  bottom: calc(100% * 40 / 210);
+  top: auto; /* bottom setzt chart.js passend zur Diagrammhöhe */
+}
+
+.chart__dot--raw {
+  fill: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.chart__legend {
+  margin-top: 6px;
+}
+
+.legend__key--dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.legend__key--line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .chart__tooltip strong {
@@ -2083,4 +2105,336 @@ a.cal__day:active {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Home: Übersicht, Liegestütze, Körpergewicht, Bauchumfang
+   -------------------------------------------------------------------------- */
+
+a.summary__item {
+  justify-content: space-between;
+  min-height: var(--tap);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.summary__item:active {
+  opacity: 0.7;
+}
+
+.summary__value svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 2px;
+  vertical-align: -2px;
+  color: var(--accent);
+}
+
+.summary__value small {
+  margin-left: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (max-width: 374px) {
+  .summary--3 .summary__item {
+    padding: 10px;
+  }
+
+  .summary--3 .summary__value {
+    font-size: 20px;
+  }
+}
+
+/* Runden von heute */
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.round {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 68px;
+  border: 1.5px dashed var(--border);
+  border-radius: 14px;
+  color: var(--text-muted);
+}
+
+.round--done {
+  border-style: solid;
+  border-color: rgba(180, 240, 60, 0.35);
+  background: var(--accent-soft);
+}
+
+.round--low {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+
+.round__reps {
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.round--done .round__reps {
+  color: var(--text);
+}
+
+.round__label {
+  font-size: 13px;
+}
+
+.rounds__total {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.round-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.round-form .field,
+.stack > .field,
+.field-row .field {
+  margin-top: 0;
+}
+
+.stepper--input:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.stepper__input,
+.stepper__input:focus {
+  min-height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.field--invalid .stepper {
+  border-color: var(--danger);
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.status-line svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.card__divider {
+  height: 1px;
+  margin: 20px 0 14px;
+  background: var(--border);
+}
+
+.card__subtitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tag--open {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+[data-ref="test-chart"]:not(:empty) {
+  margin: 4px 0 14px;
+}
+
+[data-ref="test-chart"]:not(:empty) + .card__text {
+  display: none;
+}
+
+/* Zahl mit Einheit und Knopf in einer Zeile */
+.inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.inline-form .field {
+  margin-top: 0;
+}
+
+.inline-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.notice__text {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* Detailseiten (Liegestütze, Körper) */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 10px;
+}
+
+.input--date {
+  display: block;
+  padding-right: 16px;
+  color: var(--text);
+  text-align: left;
+}
+
+.input--date::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  padding: 8px 0;
+}
+
+.list-row__main,
+.day__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.list-row__title,
+.day__title {
+  font-weight: 650;
+}
+
+.list-row__sub,
+.day__sub {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.list-row .icon-btn,
+.day__round .icon-btn {
+  margin: 0 -12px 0 0;
+}
+
+.day-list {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.day + .day {
+  border-top: 1px solid var(--border);
+}
+
+.day__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 16px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.day__head::-webkit-details-marker {
+  display: none;
+}
+
+.day__head:active {
+  background: var(--surface-2);
+}
+
+.day__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.day__badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.day__chevron {
+  display: flex;
+  color: var(--text-muted);
+}
+
+.day__chevron svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.15s ease;
+}
+
+.day[open] .day__chevron svg {
+  transform: rotate(90deg);
+}
+
+.day__rounds {
+  margin: 0;
+  padding: 0 16px 6px;
+  list-style: none;
+}
+
+.day__round {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--tap);
+  border-top: 1px solid var(--border);
+}
+
+.day__time {
+  margin-left: 4px;
+  font-size: 14px;
+  color: var(--text-muted);
 }

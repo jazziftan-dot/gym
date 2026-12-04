@@ -23,6 +23,11 @@ const MIGRATIONS = [
     workouts.createIndex('exerciseIds', 'exerciseIds', { multiEntry: true });
     db.createObjectStore('templates', { keyPath: 'id' });
   },
+  // v3: Liegestütze und Körpermasse – ein Datensatz pro Tag (date = «YYYY-MM-DD», siehe tracking.js)
+  (db) => {
+    db.createObjectStore('pushups', { keyPath: 'date' });
+    db.createObjectStore('body', { keyPath: 'date' });
+  },
 ];
 
 export const DB_VERSION = MIGRATIONS.length;
@@ -102,6 +107,36 @@ export async function remove(storeName, key) {
   const tx = db.transaction(storeName, 'readwrite');
   tx.objectStore(storeName).delete(key);
   await transactionDone(tx);
+}
+
+/**
+ * Datensatz lesen, ändern und zurückschreiben – in einer Transaktion, damit schnelle
+ * Doppel-Tipps nichts überschreiben. update(alt | undefined) gibt den neuen Datensatz
+ * zurück oder null (= löschen). Ergebnis: der neue Datensatz bzw. null.
+ */
+export async function updateRecord(storeName, key, update) {
+  const db = await openDB();
+  const tx = db.transaction(storeName, 'readwrite');
+  const store = tx.objectStore(storeName);
+  const done = transactionDone(tx);
+  let result = null;
+  let failure = null;
+  store.get(key).onsuccess = (event) => {
+    try {
+      result = update(event.target.result) ?? null;
+      if (result) store.put(result);
+      else store.delete(key);
+    } catch (err) {
+      failure = err;
+      tx.abort();
+    }
+  };
+  try {
+    await done;
+  } catch (err) {
+    throw failure ?? err;
+  }
+  return result;
 }
 
 // --- Einstellungen (Schlüssel-Wert) ------------------------------------------

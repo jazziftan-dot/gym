@@ -1,6 +1,6 @@
 # Gym – persönliche Fitness-App
 
-Web-App (PWA) für Training, Verlauf und Rezepte. Läuft auf dem iPhone wie eine normale App vom Home-Bildschirm, funktioniert offline und speichert alle Daten nur auf dem Gerät.
+Web-App (PWA) für Training, Liegestütze, Körpergewicht, Verlauf und Rezepte. Läuft auf dem iPhone wie eine normale App vom Home-Bildschirm, funktioniert offline und speichert alle Daten nur auf dem Gerät.
 
 Beim ersten Öffnen gibt man Geschlecht, Alter, Grösse, Gewicht, Aktivität und Ziel ein. Die App schätzt daraus den Tagesbedarf an Kalorien, Protein, Fett, Kohlenhydraten und Wasser. Diese Angaben bleiben auf dem Gerät – im Code stehen keine persönlichen Daten. So kann jede Person die App mit ihren eigenen Werten nutzen.
 
@@ -48,7 +48,30 @@ Ab dann ist jede Änderung, die auf `main` landet, nach 1–2 Minuten online.
 
 Ist eine neue Version online, erscheint in der App unten **«Neue Version verfügbar»** → auf **Aktualisieren** tippen. Kommt der Hinweis nicht: App im App-Umschalter ganz nach oben wegwischen und neu öffnen. Die aktuelle Version steht unter **Einstellungen → App → Version**.
 
-## 4. Training
+## 4. Home
+
+**Übersicht oben:** Trainings diese Woche (Montag bis Sonntag), deine aktuelle Liegestütz-Serie und der Gewichtstrend (Ø der letzten 7 Tage im Vergleich zu den 7 Tagen davor). Ein Tipp auf eine Kachel öffnet die passende Seite.
+
+**Liegestütze**
+
+- **Ziel:** 3 Runden à 15–20 Liegestütze pro Tag. Ändern unter **Verlauf** (in der Liegestütz-Karte) → **Tagesziel**.
+- **Runde eintragen:** Anzahl mit − und + einstellen (oder ins Feld tippen), dann **Runde 1 eintragen**. Die App schlägt die Anzahl deiner letzten Runde vor. Vertippt? Im Hinweis unten **Rückgängig** tippen.
+- **Serie:** zählt die Tage hintereinander, an denen du alle Runden geschafft hast. Solange heute noch Runden fehlen, zählt die Serie bis gestern – sie reisst erst, wenn ein Tag ohne geschafftes Ziel vorbei ist.
+- **Max-Test** (einmal pro Woche): so viele saubere Liegestütze wie möglich am Stück. Das Ergebnis erscheint im Diagramm und zählt auch als Runde des Tages. Fehlt der Test in der laufenden Woche (ab Montag), steht «Diese Woche offen».
+- Unter **Verlauf** siehst du alle Tage, kannst Runden löschen und vergessene Runden oder Tests für frühere Tage nachtragen.
+
+**Körpergewicht**
+
+- Gewicht in kg eintragen – am besten morgens nach dem Aufstehen. Ein zweiter Eintrag am selben Tag ersetzt den ersten.
+- Das Diagramm zeigt jede Messung als grauen Punkt und den **gleitenden 7-Tage-Durchschnitt** als grüne Linie. Das Gewicht schwankt täglich um 1–2 kg, die Linie zeigt den eigentlichen Trend.
+- Weicht der Durchschnitt 1 kg oder mehr vom Gewicht im Profil ab, bietet die App **«Profil auf … kg setzen»** an. So stimmen Kalorien- und Proteinbedarf wieder.
+
+**Bauchumfang (optional)**
+
+- In cm, mit eigenem Diagramm. Einmal pro Woche messen reicht: Messband auf Höhe des Bauchnabels, morgens, locker ausatmen.
+- Unter **Alle** trägst du Gewicht und Bauchumfang für frühere Tage nach oder löschst Einträge.
+
+## 5. Training
 
 - **Training starten:** Übungen antippen (die Nummern zeigen die Reihenfolge), dann **Training starten**. Über die Suche findest du Übungen nach Name oder Muskelgruppe, z. B. «Rücken» oder «Curl».
 - **Sätze erfassen:** Pro Satz Gewicht in kg und Wiederholungen eintragen, dann mit einem Tipp auf den Haken abhaken. Trägst du im ersten Satz etwas ein, übernehmen die folgenden Sätze den Wert automatisch. Bei Körpergewicht-Übungen (z. B. Klimmzüge) ist «+kg» ein optionales Zusatzgewicht, bei «Auf Zeit» (z. B. Plank) erfasst du Sekunden.
@@ -61,7 +84,7 @@ Ist eine neue Version online, erscheint in der App unten **«Neue Version verfü
 
 > **Hinweis zum Pausentimer auf dem iPhone:** iPhone-Web-Apps können **nicht vibrieren** – am Ende der Pause gibt es darum einen **Ton** (Lautlos-Schalter beachten). Der Ton kommt nur, solange die App offen ist. Während der Pause bleibt der Bildschirm deshalb eingeschaltet.
 
-## 5. Verlauf
+## 6. Verlauf
 
 Oben wählst du zwischen vier Ansichten:
 
@@ -86,7 +109,7 @@ Leichtere Aufwärmsätze zählen nicht. Den Vorschlag übernimmst du im Training
 
 **Druck und Zug:** Die Wochenansicht vergleicht Druckübungen (Brust, Schultern, Trizeps – z. B. Bankdrücken, Schulterdrücken, Liegestütze) mit Zugübungen (Rücken, Bizeps, Face Pulls). Beine und Bauch zählen nicht mit. Machst du in einer Woche mindestens 4 Druck-Sätze mehr als Zug-Sätze **und** mehr als anderthalbmal so viele, erscheint eine Warnung. Zu viel Druck und zu wenig Zug fördert eine nach vorne gezogene Schulterhaltung.
 
-## 6. Backup
+## 7. Backup
 
 - **Einstellungen → Backup exportieren:** erstellt eine Datei `gym-backup-JJJJ-MM-TT.json` mit allen Daten. Im Teilen-Menü **«In Dateien sichern»** wählen und z. B. in iCloud Drive ablegen.
 - **Einstellungen → Backup importieren:** stellt alle Daten aus so einer Datei wieder her. Achtung: Die aktuellen Daten werden dabei ersetzt.

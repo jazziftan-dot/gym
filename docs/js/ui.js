@@ -90,6 +90,18 @@ export function numberField({ name, label, unit, value = '', inputmode }) {
     </div>`;
 }
 
+/** Datumsfeld (Wert «YYYY-MM-DD»); max verhindert Tage in der Zukunft */
+export function dateField({ name, label, value = '', max = '' }) {
+  const id = `field-${name}`;
+  return `
+    <div class="field" data-field="${name}">
+      <label class="field__label" for="${id}">${esc(label)}</label>
+      <input class="input input--date" id="${id}" name="${name}" type="date" value="${esc(value)}" ${max ? `max="${esc(max)}"` : ''}
+        aria-describedby="${id}-error">
+      <p class="field__error" id="${id}-error" hidden></p>
+    </div>`;
+}
+
 /** Einzeiliges Textfeld */
 export function textField({ name, label, value = '', placeholder = '', maxlength = 60 }) {
   const id = `field-${name}`;

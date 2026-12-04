@@ -261,6 +261,13 @@ export async function listWorkouts() {
 }
 export const deleteWorkout = (id) => remove('workouts', id);
 
+/** Anzahl Trainings, die ab dem Zeitpunkt begonnen wurden */
+export async function countWorkoutsSince(ts) {
+  const db = await openDB();
+  const index = db.transaction('workouts').objectStore('workouts').index('startedAt');
+  return requestToPromise(index.count(IDBKeyRange.lowerBound(ts)));
+}
+
 export async function latestWorkout() {
   const db = await openDB();
   const request = db.transaction('workouts').objectStore('workouts').index('startedAt').openCursor(null, 'prev');

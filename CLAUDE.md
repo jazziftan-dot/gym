@@ -32,7 +32,7 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
   js/
     app.js            Einstieg: Hash-Router, Tab-Leiste, Zurück-Knopf, Start von DB und Service Worker
     config.js         LOCALE, BACKUP_REMINDER_DAYS, DAY_MS
-    db.js             IndexedDB: Migrationen, get/put/remove, Settings, exportAll/importAll
+    db.js             IndexedDB: Migrationen, get/put/remove, updateRecord, Settings, exportAll/importAll
     backup.js         Backup-Datei erstellen/teilen/einlesen, Erinnerungslogik
     pwa.js            Service-Worker-Registrierung, Update-Hinweis, Installationsstatus
     nutrition.js      Bedarfsrechnung (rein, ohne Browser): calculateTargets, ACTIVITY_LEVELS, GOALS, SEXES
@@ -41,16 +41,22 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
     workouts.js       Trainings: laufendes Training, letzte Werte, Kennzahlen, Abschluss, Vorlagen, Verlauf pro Übung
     stats.js          Auswertung (rein, ohne Browser): Epley-1-RM, Kennzahlen pro Einheit, Rekorde, Progression,
                       Druck/Zug, Wochen (ISO-KW) und Monatsraster
-    chart.js          Liniendiagramm als SVG (Fadenkreuz, Tooltip, Tastatur)
+    tracking.js       Liegestütze und Körpermasse (rein, ohne Browser): Tages-Schlüssel, Serie, Max-Tests,
+                      gleitender Schnitt, Gewichtstrend, Eingaben prüfen
+    pushups.js        Liegestütze speichern: Runden eintragen/löschen, Tagesziel
+    body.js           Gewicht und Bauchumfang speichern (ein Datensatz pro Tag)
+    chart.js          Liniendiagramm als SVG (Fadenkreuz, Tooltip, Tastatur, optional Trendlinie, kompakt)
     timer.js          Pausentimer (Ton über Web Audio, Wake Lock)
     format.js         Datum, Uhr/Dauer, Zahlen und Spannen im Schweizer Format, parseNumber
     ui.js             esc(), showToast(), placeholder(), targetsHtml(), safePath(), segmentLinks(), Formular-Bausteine
+                      (numberField, dateField, choiceGroup, renderErrors)
     icons.js          Linien-Icons (SVG-Strings)
     views/            eine Datei pro Tab: home, training, verlauf, rezepte, einstellungen
                       + profil.js (Willkommens-Bildschirm und «Profil bearbeiten»)
                       + training-aktiv/-auswahl/-einheit/-vorlage.js (Unterseiten von Training)
                       + uebungen.js (Übungsbibliothek)
                       + verlauf-uebung.js (Diagramm, Rekorde und Progression einer Übung)
+                      + home-liegestuetze.js, home-koerper.js (Unterseiten von Home)
 CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Website
 ```
 
@@ -82,6 +88,12 @@ CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Webs
   - Druck/Zug (`movementPattern`, `balanceStatus`): Brust, Schultern, Trizeps = Druck; Rücken, Bizeps = Zug; Beine, Bauch zählen nicht. Ausnahmen über `pattern` (Face Pulls und Reverse Butterfly = Zug, Rückenstrecker = keins). Warnung, wenn Druck − Zug ≥ 4 und Druck > 1,5 × Zug (Sätze pro Woche).
   - Wochen laufen Montag bis Sonntag (`startOfWeek`, ISO-KW). Tage immer mit `addDays` verschieben (sommerzeitsicher), nie ms addieren.
   - Diagramme: eine Reihe pro Diagramm, Farben aus `:root` (`--accent`, `--druck`, `--zug`), Werte im Text immer in Textfarbe, nie in der Reihenfarbe.
+- **Home:** Übersicht (Trainings diese Woche, Liegestütz-Serie, Gewichtstrend), Karten Liegestütze, Körpergewicht, Bauchumfang, Tagesbedarf. Unterseiten `#/home/liegestuetze` (`?alle=1`) und `#/home/koerper`. Jede Karte zeichnet sich nach einer Eingabe selbst neu (kein `ctx.refresh()`, sonst springt die Seite nach oben). Wechselt das Datum, während Home offen ist, lädt `checkDay()` neu.
+  - DB v3: Stores `pushups` und `body`, beide mit `keyPath: 'date'` (`YYYY-MM-DD`, lokale Zeit; Tage immer mit `addDaysKey`/`dayNumber` aus `tracking.js` rechnen). Änderungen an einem Tag immer über `updateRecord()` (lesen + schreiben in einer Transaktion → schnelle Doppel-Tipps gehen nicht verloren).
+  - Liegestütze: `{ date, rounds: [{ reps, at, test?, backfilled? }] }`. Der Max-Test ist eine Runde mit `test: true` (zählt fürs Tagesziel). `backfilled` = für einen früheren Tag nachgetragen, `at` ist dann keine echte Uhrzeit (Anzeige «nachgetragen»). Tagesziel im Setting `pushupGoal` = `{ rounds, min, max }`, Standard 3 × 15–20.
+  - Serie (`pushupStreak`): Tage hintereinander mit Runden ≥ `goal.rounds`. Ist heute noch nicht geschafft, zählt die Serie bis gestern. Max-Test «diese Woche» = Montag bis heute.
+  - Körper: `{ date, weightKg?, waistCm?, updatedAt }`, ein neuer Wert am selben Tag ersetzt den alten. Gleitender Schnitt = alle Messungen der letzten 7 Kalendertage. Trend = Ø Tage 0–6 minus Ø Tage 7–13 (`null`, solange eines leer ist). Weicht der Ø (sonst die letzte Messung) ≥ 1 kg vom Profilgewicht ab, bietet Home «Profil auf X kg setzen» an.
+  - Diagramm mit `trend`: Messwerte als graue Punkte, Trend als Linie, Legende, keine Wertbeschriftung (die Zahlen stehen im Kopf darüber und im Tooltip). Ohne Trend: Beschriftung am letzten Punkt und am Höchstwert; fällt die Linie zum letzten Punkt, steht sie darunter.
 - **Backup:** Import-Ablauf für alle Stellen: `importBackupInteractive(ctx)` in `backup.js`. `exportAll()` liest alle Stores aus: `{ app: 'gym', schemaVersion, exportedAt, stores: { name: [...] } }`. `importAll()` ersetzt alles in **einer** Transaktion (bei Fehlern bleibt alles unverändert). Backups aus neueren Versionen werden abgelehnt. Auf dem iPhone läuft der Export über das Teilen-Menü (`navigator.share` mit Datei, Datei wird vorab erstellt, weil iOS das Teilen nur direkt nach dem Tippen erlaubt), sonst als Download.
 - **Service Worker:** Cache-first mit fester Dateiliste (`ASSETS`) und versioniertem Cache-Namen `gym-<VERSION>`. Neue Version → Toast «Neue Version verfügbar» → «Aktualisieren» lädt neu. Die Version wird in Einstellungen → App angezeigt.
 
@@ -112,5 +124,5 @@ Dann http://localhost:8000 öffnen. Service Worker funktionieren auf `localhost`
 - Fertig: Grundgerüst, Tab-Navigation, PWA (Manifest, Service Worker, Icons), IndexedDB-Grundlage, Backup-Export/-Import mit 14-Tage-Erinnerung, Update-Hinweis, Profil mit Willkommens-Bildschirm und Bedarfsrechnung (Tagesziele auf Home, Profil in Einstellungen).
 - Fertig: Training (DB v2: `exercises`, `workouts`, `templates`) – Übungsbibliothek mit eigenen Übungen, Training mit Vorausfüllung vom letzten Mal, Abhaken, Pausentimer, Abschluss mit Dauer und Volumen, Vorlagen. Banner «Training läuft» auf Home.
 - Fertig: Verlauf – Woche (Sätze pro Muskelgruppe, Druck/Zug-Warnung), Kalender, Liste mit Details, Diagramm pro Übung (Gewicht, 1-RM, Volumen), persönliche Rekorde mit Meldung im Training, Progressions-Vorschlag (+2,5 kg / +1 kg) mit einstellbarem Wiederholungsziel.
-- Platzhalter: Rezepte, Tagesübersicht auf Home. Liegestütze (täglich) noch nicht separat erfasst (als Übung im Training möglich).
-- Idee für später: Gewichtsverlauf erfassen und das Profilgewicht daraus aktualisieren.
+- Fertig: Home (DB v3: `pushups`, `body`) – Übersicht, Liegestütz-Tracker mit Runden, Rückgängig, Serie, wöchentlichem Max-Test (Diagramm), Nachtragen und einstellbarem Tagesziel; Körpergewicht mit gleitendem 7-Tage-Schnitt, Trend und Abgleich mit dem Profil; Bauchumfang (optional) mit Diagramm.
+- Platzhalter: Rezepte.

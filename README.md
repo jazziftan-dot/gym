@@ -61,7 +61,32 @@ Ist eine neue Version online, erscheint in der App unten **«Neue Version verfü
 
 > **Hinweis zum Pausentimer auf dem iPhone:** iPhone-Web-Apps können **nicht vibrieren** – am Ende der Pause gibt es darum einen **Ton** (Lautlos-Schalter beachten). Der Ton kommt nur, solange die App offen ist. Während der Pause bleibt der Bildschirm deshalb eingeschaltet.
 
-## 5. Backup
+## 5. Verlauf
+
+Oben wählst du zwischen vier Ansichten:
+
+- **Woche:** Trainings, Sätze und Volumen der Woche (Montag bis Sonntag) und die Sätze pro Muskelgruppe. Mit den Pfeilen blätterst du zu früheren Wochen.
+- **Kalender:** Trainingstage sind grün markiert. Einen Tag antippen öffnet das Training.
+- **Liste:** alle Trainings nach Datum, das neueste zuerst. Antippen zeigt alle Übungen und Sätze. Dort kannst du ein Training auch löschen.
+- **Übungen:** jede Übung, die du schon trainiert hast, mit deinen Bestwerten. Antippen zeigt ein Diagramm über die Zeit:
+  - **Gewicht:** schwerstes Gewicht pro Training
+  - **1-RM:** geschätztes Maximalgewicht für eine einzige Wiederholung, nach der Epley-Formel: Gewicht × (1 + Wdh. ÷ 30). So lassen sich z. B. 60 kg × 10 und 65 kg × 6 vergleichen.
+  - **Volumen:** Gewicht × Wiederholungen aller Sätze eines Trainings
+
+  Diagramm antippen oder mit dem Finger darüberstreichen zeigt Wert und Datum.
+
+**Persönliche Rekorde:** Pro Übung merkt sich die App das schwerste Gewicht, das beste 1-RM und das grösste Volumen in einem Training. Bei Körpergewicht-Übungen zählen die meisten Wiederholungen und das Zusatzgewicht, bei Übungen auf Zeit die längste Zeit. Schaffst du im Training einen neuen Rekord, erscheint beim Abhaken eine Meldung und beim Satz ein Pokal. Nach dem Training steht noch einmal eine Übersicht. Beim allerersten Mal mit einer Übung gibt es noch keinen Rekord – es fehlt der Vergleich.
+
+**Mehr Gewicht (Progression):** Jede Übung mit Gewicht hat ein Wiederholungsziel, je nach Übung 6–15 (z. B. Kreuzheben 6, Bankdrücken 8, Curls 10, Seitheben 12). Hast du mit deinem Arbeitsgewicht – dem schwersten Gewicht des Trainings – in **allen** Sätzen das Ziel geschafft, schlägt die App beim nächsten Mal mehr Gewicht vor:
+
+- **+2,5 kg** bei grossen Übungen (z. B. Bankdrücken, Rudern, Kniebeugen)
+- **+1 kg** bei kleinen Übungen (z. B. Curls, Seitheben, Trizeps am Kabel)
+
+Leichtere Aufwärmsätze zählen nicht. Den Vorschlag übernimmst du im Training mit einem Tipp oder lehnst ihn ab. Ziel und Steigerung änderst du unter **Training → Übungen verwalten → Übung → Steigerung** (oder im Verlauf der Übung über **Ziel ändern**).
+
+**Druck und Zug:** Die Wochenansicht vergleicht Druckübungen (Brust, Schultern, Trizeps – z. B. Bankdrücken, Schulterdrücken, Liegestütze) mit Zugübungen (Rücken, Bizeps, Face Pulls). Beine und Bauch zählen nicht mit. Machst du in einer Woche mindestens 4 Druck-Sätze mehr als Zug-Sätze **und** mehr als anderthalbmal so viele, erscheint eine Warnung. Zu viel Druck und zu wenig Zug fördert eine nach vorne gezogene Schulterhaltung.
+
+## 6. Backup
 
 - **Einstellungen → Backup exportieren:** erstellt eine Datei `gym-backup-JJJJ-MM-TT.json` mit allen Daten. Im Teilen-Menü **«In Dateien sichern»** wählen und z. B. in iCloud Drive ablegen.
 - **Einstellungen → Backup importieren:** stellt alle Daten aus so einer Datei wieder her. Achtung: Die aktuellen Daten werden dabei ersetzt.

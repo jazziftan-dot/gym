@@ -25,6 +25,18 @@ export function formatRange({ min, max }, decimals = 0) {
   return min === max ? formatNumber(min, decimals) : `${formatNumber(min, decimals)}–${formatNumber(max, decimals)}`;
 }
 
+const amountFormat = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2 });
+
+/** 3450 → «3’450», 52.5 → «52.5» (höchstens 2 Nachkommastellen, mit Tausender-Trennzeichen) */
+export function formatAmount(value) {
+  return amountFormat.format(value);
+}
+
+/** Wert mit Einheit: «52.5 kg», «12 Wdh.», «60 s» */
+export function formatMetric(value, unit) {
+  return `${formatAmount(value)} ${unit}`;
+}
+
 /** 22.5 → «22.5», 20 → «20» (höchstens 2 Nachkommastellen, ohne Tausender-Trennzeichen) */
 export function formatDecimal(value) {
   return String(Math.round(value * 100) / 100);

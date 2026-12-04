@@ -16,10 +16,10 @@ let toastTimer;
  * Kurze Meldung über der Tab-Leiste.
  * duration: 0 = bleibt stehen, bis sie ersetzt oder per Button geschlossen wird.
  */
-export function showToast(message, { actionLabel, onAction, duration = 3000 } = {}) {
+export function showToast(message, { actionLabel, onAction, duration = 3000, icon = '' } = {}) {
   const el = document.getElementById('toast');
   clearTimeout(toastTimer);
-  el.innerHTML = `<span class="toast__text">${esc(message)}</span>`;
+  el.innerHTML = `${icon ? `<span class="toast__icon">${icon}</span>` : ''}<span class="toast__text">${esc(message)}</span>`;
   if (actionLabel) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -137,4 +137,17 @@ export function renderErrors(form, errors) {
     errorEl.hidden = !message;
     field.querySelector('.input')?.setAttribute('aria-invalid', message ? 'true' : 'false');
   }
+}
+
+/** Rücksprung-Pfad aus der Adresse prüfen: nur App-interne Pfade wie «verlauf/woche?w=2026-11-30» */
+export function safePath(value, fallback) {
+  return value && /^[a-z][\w/%.-]*(\?[\w=&%.-]*)?$/i.test(value) ? value : fallback;
+}
+
+/** Umschalter (Segmente) als Links: items [{ id, label, href }] */
+export function segmentLinks(items, current, label) {
+  return `
+    <nav class="segments" aria-label="${esc(label)}">
+      ${items.map((item) => `<a class="segment" href="${esc(item.href)}" ${item.id === current ? 'aria-current="page"' : ''}>${esc(item.label)}</a>`).join('')}
+    </nav>`;
 }

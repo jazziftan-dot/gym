@@ -8,6 +8,7 @@ import {
   EXERCISE_TYPES,
   getExercise,
   hiddenBuiltinIds,
+  INCREMENT_OPTIONS,
   listExercises,
   matchesSearch,
   MUSCLE_GROUPS,
@@ -17,7 +18,8 @@ import {
   validateExerciseInput,
 } from '../exercises.js';
 import { icons } from '../icons.js';
-import { choiceGroup, esc, renderErrors, showToast, textField } from '../ui.js';
+import { incrementOf, repTargetOf } from '../stats.js';
+import { choiceGroup, esc, numberField, renderErrors, safePath, showToast, textField } from '../ui.js';
 import { preselectExercise } from './training-auswahl.js';
 
 export async function render(root, ctx, { params, query }) {
@@ -94,7 +96,7 @@ function libraryRow(exercise) {
 
 async function renderForm(root, ctx, id, returnPath) {
   // Nur App-interne Rücksprünge zulassen
-  const back = returnPath && /^[a-z]+(\/[\w%.-]+)*$/i.test(returnPath) ? returnPath : 'uebungen';
+  const back = safePath(returnPath, 'uebungen');
   ctx.setBack(back);
 
   const exercise = id ? await getExercise(id) : null;
@@ -117,12 +119,27 @@ async function renderForm(root, ctx, id, returnPath) {
         ${choiceGroup({ name: 'type', legend: 'Erfassung', options: EXERCISE_TYPES, value: exercise?.type ?? 'gewicht' })}
         ${exercise?.builtin ? '<p class="hint">Standardübung. Bisherige Trainings behalten den alten Namen.</p>' : ''}
       </section>
+      <section class="card" data-ref="progression">
+        <h2 class="card__title">Steigerung</h2>
+        <p class="card__text">Schaffst du mit deinem Arbeitsgewicht in allen Sätzen das Wiederholungsziel, schlägt die App beim nächsten Mal mehr Gewicht vor.</p>
+        ${numberField({ name: 'repTarget', label: 'Wiederholungsziel pro Satz', unit: 'Wdh.', value: String(repTargetOf(exercise ?? {})), inputmode: 'numeric' })}
+        ${choiceGroup({ name: 'increment', legend: 'Dann mehr Gewicht', options: INCREMENT_OPTIONS, value: String(incrementOf(exercise ?? {})), columns: 2 })}
+      </section>
       <button type="submit" class="btn btn--primary btn--block">${icons.check}<span>Speichern</span></button>
       <button type="button" class="btn btn--secondary btn--block" data-action="cancel">Abbrechen</button>
       ${exercise ? `<button type="button" class="btn btn--ghost btn--danger btn--block" data-action="delete">${icons.trash}<span>Übung löschen</span></button>` : ''}
     </form>`;
 
   const form = root.querySelector('[data-ref="form"]');
+  // Steigerung gibt es nur bei Übungen mit Gewicht
+  const $progression = form.querySelector('[data-ref="progression"]');
+  const updateProgression = () => {
+    $progression.hidden = new FormData(form).get('type') !== 'gewicht';
+  };
+  updateProgression();
+  form.addEventListener('change', (event) => {
+    if (event.target.name === 'type') updateProgression();
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -131,6 +148,8 @@ async function renderForm(root, ctx, id, returnPath) {
       name: data.get('name'),
       group: data.get('group'),
       type: data.get('type'),
+      repTarget: data.get('repTarget'),
+      increment: data.get('increment'),
     });
     renderErrors(form, errors);
     if (!input) {

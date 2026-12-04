@@ -38,15 +38,19 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
     nutrition.js      Bedarfsrechnung (rein, ohne Browser): calculateTargets, ACTIVITY_LEVELS, GOALS, SEXES
     profile.js        Profil lesen/speichern, Eingaben prüfen (validateProfileInput), targetsForProfile
     exercises.js      Übungsbibliothek: Standardübungen, Muskelgruppen, eigene Übungen, Suche
-    workouts.js       Trainings: laufendes Training, letzte Werte, Kennzahlen, Abschluss, Vorlagen
+    workouts.js       Trainings: laufendes Training, letzte Werte, Kennzahlen, Abschluss, Vorlagen, Verlauf pro Übung
+    stats.js          Auswertung (rein, ohne Browser): Epley-1-RM, Kennzahlen pro Einheit, Rekorde, Progression,
+                      Druck/Zug, Wochen (ISO-KW) und Monatsraster
+    chart.js          Liniendiagramm als SVG (Fadenkreuz, Tooltip, Tastatur)
     timer.js          Pausentimer (Ton über Web Audio, Wake Lock)
     format.js         Datum, Uhr/Dauer, Zahlen und Spannen im Schweizer Format, parseNumber
-    ui.js             esc(), showToast(), placeholder(), targetsHtml(), Formular-Bausteine
+    ui.js             esc(), showToast(), placeholder(), targetsHtml(), safePath(), segmentLinks(), Formular-Bausteine
     icons.js          Linien-Icons (SVG-Strings)
     views/            eine Datei pro Tab: home, training, verlauf, rezepte, einstellungen
                       + profil.js (Willkommens-Bildschirm und «Profil bearbeiten»)
                       + training-aktiv/-auswahl/-einheit/-vorlage.js (Unterseiten von Training)
                       + uebungen.js (Übungsbibliothek)
+                      + verlauf-uebung.js (Diagramm, Rekorde und Progression einer Übung)
 CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Website
 ```
 
@@ -70,6 +74,14 @@ CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Webs
   - Laufendes Training = Setting `activeWorkout`, wird bei jeder Eingabe gespeichert. Beim Beenden landen nur abgehakte Sätze im Store `workouts` (Index `startedAt` und `exerciseIds` multiEntry → «letztes Mal»). Ende = spätestens 20 min nach dem letzten Satz.
   - Vorlagen im Store `templates`: `{ id, name, exercises: [{ exerciseId, sets }] }`.
   - Pausentimer (`timer.js`): Restzeit immer aus dem Endzeitpunkt berechnen. iOS kann in Web-Apps nicht vibrieren → Ton; `primeAudio()` muss im Tipp-Ereignis laufen. Einstellung im Setting `restTimerSec`.
+  - Übungen mit Gewicht haben `repTarget` (Wiederholungsziel, Standard 10) und `increment` (2.5 oder 1 kg, «klein» = 1). Ältere Datensätze ohne diese Felder bekommen die Standardwerte beim Lesen (`repTargetOf`, `incrementOf` in `stats.js`) – keine Migration nötig. Optional `pattern` (`'druck'`, `'zug'`, `null`) überschreibt die Zuordnung aus der Muskelgruppe.
+- **Verlauf:** Routen `#/verlauf/<woche|kalender|liste|uebungen>`, `#/verlauf/training/<id>?zurueck=<pfad>` (Details, gleiche Ansicht wie nach dem Beenden) und `#/verlauf/uebung/<id>`. Rücksprünge immer durch `safePath()` (nur App-interne Pfade). Alle Rechenregeln stehen in `stats.js` und sind ohne Browser testbar:
+  - 1-RM nach Epley: Gewicht × (1 + Wdh. ÷ 30), bei 1 Wdh. = Gewicht. Volumen = Σ Gewicht × Wdh.
+  - Rekorde (`RECORD_KINDS`): pro Satz (schwerstes Gewicht, 1-RM, meiste Wdh., längste Zeit) oder pro Training (Volumen, Wdh./Zeit gesamt). Immer aus allen gespeicherten Trainings berechnet, nichts zusätzlich gespeichert. Beim ersten Mal mit einer Übung gibt es keinen Rekord. Im laufenden Training (`liveRecords`) zählen auch frühere abgehakte Sätze desselben Trainings; der Satz bekommt `record` (Pokal) und es kommt ein Toast.
+  - Progression (`progressionSuggestion`): Arbeitsgewicht = schwerstes Gewicht der letzten Einheit. Haben alle Sätze mit diesem Gewicht `repTarget` erreicht → Vorschlag Arbeitsgewicht + `increment`. Leichtere Sätze (Aufwärmen) zählen nicht. Nur Art `gewicht`. Wird beim Start in `entry.suggestion` gespeichert, Antwort in `entry.suggestionState`.
+  - Druck/Zug (`movementPattern`, `balanceStatus`): Brust, Schultern, Trizeps = Druck; Rücken, Bizeps = Zug; Beine, Bauch zählen nicht. Ausnahmen über `pattern` (Face Pulls und Reverse Butterfly = Zug, Rückenstrecker = keins). Warnung, wenn Druck − Zug ≥ 4 und Druck > 1,5 × Zug (Sätze pro Woche).
+  - Wochen laufen Montag bis Sonntag (`startOfWeek`, ISO-KW). Tage immer mit `addDays` verschieben (sommerzeitsicher), nie ms addieren.
+  - Diagramme: eine Reihe pro Diagramm, Farben aus `:root` (`--accent`, `--druck`, `--zug`), Werte im Text immer in Textfarbe, nie in der Reihenfarbe.
 - **Backup:** Import-Ablauf für alle Stellen: `importBackupInteractive(ctx)` in `backup.js`. `exportAll()` liest alle Stores aus: `{ app: 'gym', schemaVersion, exportedAt, stores: { name: [...] } }`. `importAll()` ersetzt alles in **einer** Transaktion (bei Fehlern bleibt alles unverändert). Backups aus neueren Versionen werden abgelehnt. Auf dem iPhone läuft der Export über das Teilen-Menü (`navigator.share` mit Datei, Datei wird vorab erstellt, weil iOS das Teilen nur direkt nach dem Tippen erlaubt), sonst als Download.
 - **Service Worker:** Cache-first mit fester Dateiliste (`ASSETS`) und versioniertem Cache-Namen `gym-<VERSION>`. Neue Version → Toast «Neue Version verfügbar» → «Aktualisieren» lädt neu. Die Version wird in Einstellungen → App angezeigt.
 
@@ -99,5 +111,6 @@ Dann http://localhost:8000 öffnen. Service Worker funktionieren auf `localhost`
 
 - Fertig: Grundgerüst, Tab-Navigation, PWA (Manifest, Service Worker, Icons), IndexedDB-Grundlage, Backup-Export/-Import mit 14-Tage-Erinnerung, Update-Hinweis, Profil mit Willkommens-Bildschirm und Bedarfsrechnung (Tagesziele auf Home, Profil in Einstellungen).
 - Fertig: Training (DB v2: `exercises`, `workouts`, `templates`) – Übungsbibliothek mit eigenen Übungen, Training mit Vorausfüllung vom letzten Mal, Abhaken, Pausentimer, Abschluss mit Dauer und Volumen, Vorlagen. Banner «Training läuft» auf Home.
-- Platzhalter: Verlauf, Rezepte, Tagesübersicht auf Home. Liegestütze (täglich) noch nicht erfasst.
+- Fertig: Verlauf – Woche (Sätze pro Muskelgruppe, Druck/Zug-Warnung), Kalender, Liste mit Details, Diagramm pro Übung (Gewicht, 1-RM, Volumen), persönliche Rekorde mit Meldung im Training, Progressions-Vorschlag (+2,5 kg / +1 kg) mit einstellbarem Wiederholungsziel.
+- Platzhalter: Rezepte, Tagesübersicht auf Home. Liegestütze (täglich) noch nicht separat erfasst (als Übung im Training möglich).
 - Idee für später: Gewichtsverlauf erfassen und das Profilgewicht daraus aktualisieren.

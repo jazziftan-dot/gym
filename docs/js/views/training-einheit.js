@@ -1,9 +1,12 @@
-// Gespeichertes Training: Zusammenfassung, als Vorlage speichern, löschen
+// Gespeichertes Training: Zusammenfassung, Rekorde, Vorschläge, als Vorlage speichern, löschen
 //   #/training/einheit/<id>        (direkt nach dem Beenden mit ?neu=1)
+//   #/verlauf/training/<id>        (aus dem Verlauf, back = Rücksprung)
 
 import { LOCALE } from '../config.js';
-import { formatDuration, formatNumber, formatWeekdayDate } from '../format.js';
+import { listExercises } from '../exercises.js';
+import { formatDecimal, formatDuration, formatMetric, formatNumber, formatWeekdayDate } from '../format.js';
 import { icons } from '../icons.js';
+import { progressionSuggestion, recordsInWorkout } from '../stats.js';
 import { esc, renderErrors, showToast, textField } from '../ui.js';
 import {
   createTemplateFromWorkout,
@@ -11,27 +14,39 @@ import {
   describeSet,
   getTemplate,
   getWorkout,
+  listWorkouts,
   saveTemplate,
   templateExercisesFromWorkout,
 } from '../workouts.js';
 
 const timeFormat = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' });
 
-export async function renderWorkoutDetail(root, ctx, id, query) {
+export async function renderWorkoutDetail(root, ctx, id, query, { back = 'training' } = {}) {
   const justFinished = query.get('neu') === '1';
-  ctx.setBack('training');
+  ctx.setBack(back);
   const workout = id ? await getWorkout(id) : null;
   if (!workout) {
     root.innerHTML = `
       <section class="card">
         <h2 class="card__title">Training nicht gefunden</h2>
         <p class="card__text">Dieses Training gibt es nicht mehr.</p>
-        <a class="btn btn--primary btn--block" href="#/training">Zur Übersicht</a>
+        <a class="btn btn--primary btn--block" href="#/${esc(back)}">Zurück</a>
       </section>`;
     return;
   }
   ctx.setTitle(justFinished ? 'Gut gemacht!' : workout.name);
-  const template = workout.templateId ? await getTemplate(workout.templateId) : null;
+  const [template, allWorkouts, exercises] = await Promise.all([
+    workout.templateId ? getTemplate(workout.templateId) : null,
+    listWorkouts(),
+    listExercises(),
+  ]);
+  const records = recordsInWorkout(workout, allWorkouts);
+  const exercisesById = new Map(exercises.map((e) => [e.id, e]));
+  const suggestions = justFinished
+    ? workout.exercises
+        .map((entry) => ({ entry, suggestion: progressionSuggestion({ ...exercisesById.get(entry.exerciseId), type: entry.type }, entry.sets) }))
+        .filter((s) => s.suggestion)
+    : [];
 
   root.innerHTML = `
     ${justFinished ? `<section class="banner banner--info" role="status"><div class="banner__body"><span class="banner__icon">${icons.check}</span><div><p class="banner__title">Training gespeichert</p><p class="banner__text">Beim nächsten Mal sind deine Werte von heute schon eingetragen.</p></div></div></section>` : ''}
@@ -46,6 +61,9 @@ export async function renderWorkoutDetail(root, ctx, id, query) {
         <div class="summary__item"><span class="summary__value">${workout.totals.reps}</span><span class="summary__label">Wiederholungen</span></div>
       </div>
     </section>
+
+    ${records.length ? recordsCard(records) : ''}
+    ${suggestions.length ? suggestionsCard(suggestions) : ''}
 
     <section class="card">
       <h2 class="card__title">Übungen</h2>
@@ -88,7 +106,7 @@ export async function renderWorkoutDetail(root, ctx, id, query) {
       if (!window.confirm('Dieses Training löschen? Das kann nicht rückgängig gemacht werden.')) return;
       await deleteWorkout(workout.id);
       showToast('Training gelöscht.');
-      ctx.navigate('training');
+      ctx.navigate(back);
     }
   });
 }
@@ -122,7 +140,55 @@ function exerciseSummary(entry) {
   const lines = entry.sets.map((set, i) => `<li><span class="done-list__no">${i + 1}</span>${esc(describeSet(entry.type, set))}</li>`);
   return `
     <div class="done-list__item">
-      <p class="done-list__name">${esc(entry.name)}</p>
+      <a class="done-list__name" href="#/verlauf/uebung/${encodeURIComponent(entry.exerciseId)}">${esc(entry.name)}${icons.chevronRight}</a>
       <ol class="done-list__sets">${lines.join('')}</ol>
     </div>`;
+}
+
+function recordsCard(records) {
+  // Pro Übung ein Eintrag, darunter alle Rekordarten
+  const byExercise = new Map();
+  for (const r of records) {
+    if (!byExercise.has(r.exerciseId)) byExercise.set(r.exerciseId, { name: r.name, items: [] });
+    byExercise.get(r.exerciseId).items.push(r);
+  }
+  return `
+    <section class="card card--highlight">
+      <h2 class="card__title card__title--icon">${icons.trophy}<span>${records.length === 1 ? 'Neuer Rekord' : `${records.length} neue Rekorde`}</span></h2>
+      <ul class="record-list">
+        ${[...byExercise.values()]
+          .map(
+            ({ name, items }) => `
+          <li>
+            <span class="record-list__name">${esc(name)}</span>
+            ${items
+              .map(
+                (r) =>
+                  `<span class="record-list__value">${esc(r.kind.label)}: <strong>${formatMetric(r.value, r.kind.unit)}</strong>${r.previous > 0 ? ` (bisher ${formatMetric(r.previous, r.kind.unit)})` : ''}</span>`,
+              )
+              .join('')}
+          </li>`,
+          )
+          .join('')}
+      </ul>
+    </section>`;
+}
+
+function suggestionsCard(items) {
+  return `
+    <section class="card">
+      <h2 class="card__title card__title--icon">${icons.trendUp}<span>Nächstes Mal mehr Gewicht</span></h2>
+      <p class="card__text">Hier hast du in allen Sätzen dein Wiederholungsziel geschafft. Beim nächsten Training schlägt die App vor:</p>
+      <ul class="record-list">
+        ${items
+          .map(
+            ({ entry, suggestion }) => `
+          <li>
+            <span class="record-list__name">${esc(entry.name)}</span>
+            <span class="record-list__value">${formatDecimal(suggestion.fromKg)} kg → <strong>${formatDecimal(suggestion.weightKg)} kg</strong> (Ziel ${suggestion.repTarget} Wdh. geschafft)</span>
+          </li>`,
+          )
+          .join('')}
+      </ul>
+    </section>`;
 }

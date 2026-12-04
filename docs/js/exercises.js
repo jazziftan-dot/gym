@@ -2,12 +2,13 @@
 //
 // Die Standardübungen stehen hier im Code (neue kommen mit App-Updates automatisch dazu).
 // Im Store 'exercises' liegen nur:
-//   - eigene Übungen:                     { id: 'u_…', name, group, type, createdAt, updatedAt }
-//   - geänderte Standardübungen:          { id: <Standard-id>, name, group, type, updatedAt }
+//   - eigene Übungen:                     { id: 'u_…', name, group, type, repTarget?, increment?, createdAt, updatedAt }
+//   - geänderte Standardübungen:          { id: <Standard-id>, name, group, type, repTarget?, increment?, updatedAt }
 //   - gelöschte Standardübungen:          { id: <Standard-id>, deleted: true }
 // listExercises() führt beides zusammen.
 
 import { get, getAll, put, remove } from './db.js';
+import { DEFAULT_INCREMENT_KG, DEFAULT_REP_TARGET } from './stats.js';
 
 export const MUSCLE_GROUPS = [
   { id: 'brust', label: 'Brust' },
@@ -26,67 +27,79 @@ export const EXERCISE_TYPES = [
   { id: 'zeit', label: 'Auf Zeit', hint: 'Dauer in Sekunden, z. B. Plank' },
 ];
 
-const ex = (id, name, group, type = 'gewicht') => ({ id, name, group, type });
+// Optionen für Übungen mit Gewicht:
+//   reps  Wiederholungsziel (alle Arbeitssätze geschafft → mehr Gewicht vorschlagen), Standard 10
+//   small kleine Übung (z. B. Curls): +1 kg statt +2,5 kg
+//   pattern 'druck' | 'zug' | null, falls abweichend von der Muskelgruppe
+const ex = (id, name, group, type = 'gewicht', { reps, small, pattern } = {}) => ({
+  id,
+  name,
+  group,
+  type,
+  ...(type === 'gewicht' ? { repTarget: reps ?? DEFAULT_REP_TARGET, increment: small ? 1 : DEFAULT_INCREMENT_KG } : {}),
+  ...(pattern !== undefined ? { pattern } : {}),
+});
+const BW = 'koerpergewicht';
 
 export const BUILTIN_EXERCISES = [
   // Brust
-  ex('bankdruecken', 'Bankdrücken (Langhantel)', 'brust'),
+  ex('bankdruecken', 'Bankdrücken (Langhantel)', 'brust', 'gewicht', { reps: 8 }),
   ex('schraegbankdruecken-kh', 'Schrägbankdrücken (Kurzhantel)', 'brust'),
-  ex('butterfly', 'Butterfly (Maschine)', 'brust'),
-  ex('kabelzug-crossover', 'Kabelzug-Crossover', 'brust'),
-  ex('dips', 'Dips', 'brust', 'koerpergewicht'),
-  ex('liegestuetze', 'Liegestütze', 'brust', 'koerpergewicht'),
+  ex('butterfly', 'Butterfly (Maschine)', 'brust', 'gewicht', { reps: 12 }),
+  ex('kabelzug-crossover', 'Kabelzug-Crossover', 'brust', 'gewicht', { reps: 12, small: true }),
+  ex('dips', 'Dips', 'brust', BW),
+  ex('liegestuetze', 'Liegestütze', 'brust', BW),
 
   // Rücken
-  ex('klimmzuege', 'Klimmzüge (Obergriff)', 'ruecken', 'koerpergewicht'),
-  ex('chin-ups', 'Chin-ups (Untergriff)', 'ruecken', 'koerpergewicht'),
+  ex('klimmzuege', 'Klimmzüge (Obergriff)', 'ruecken', BW),
+  ex('chin-ups', 'Chin-ups (Untergriff)', 'ruecken', BW),
   ex('latzug-breit', 'Latzug (breit)', 'ruecken'),
   ex('latzug-eng', 'Latzug (eng, neutraler Griff)', 'ruecken'),
-  ex('langhantelrudern', 'Langhantelrudern', 'ruecken'),
+  ex('langhantelrudern', 'Langhantelrudern', 'ruecken', 'gewicht', { reps: 8 }),
   ex('kurzhantelrudern', 'Kurzhantelrudern (einarmig)', 'ruecken'),
   ex('kabelrudern', 'Kabelrudern (sitzend)', 'ruecken'),
-  ex('t-bar-rudern', 'T-Bar-Rudern', 'ruecken'),
+  ex('t-bar-rudern', 'T-Bar-Rudern', 'ruecken', 'gewicht', { reps: 8 }),
   ex('maschinenrudern', 'Rudern an der Maschine', 'ruecken'),
-  ex('kreuzheben', 'Kreuzheben', 'ruecken'),
-  ex('rueckenstrecker', 'Rückenstrecker (Hyperextensions)', 'ruecken', 'koerpergewicht'),
+  ex('kreuzheben', 'Kreuzheben', 'ruecken', 'gewicht', { reps: 6 }),
+  ex('rueckenstrecker', 'Rückenstrecker (Hyperextensions)', 'ruecken', BW, { pattern: null }),
 
   // Schultern
   ex('schulterdruecken-kh', 'Schulterdrücken (Kurzhantel)', 'schultern'),
-  ex('military-press', 'Military Press (Langhantel)', 'schultern'),
-  ex('seitheben', 'Seitheben (Kurzhantel)', 'schultern'),
-  ex('reverse-butterfly', 'Reverse Butterfly', 'schultern'),
-  ex('face-pulls', 'Face Pulls', 'schultern'),
+  ex('military-press', 'Military Press (Langhantel)', 'schultern', 'gewicht', { reps: 8 }),
+  ex('seitheben', 'Seitheben (Kurzhantel)', 'schultern', 'gewicht', { reps: 12, small: true }),
+  ex('reverse-butterfly', 'Reverse Butterfly', 'schultern', 'gewicht', { reps: 12, small: true, pattern: 'zug' }),
+  ex('face-pulls', 'Face Pulls', 'schultern', 'gewicht', { reps: 12, small: true, pattern: 'zug' }),
 
   // Bizeps
-  ex('langhantel-curls', 'Langhantel-Curls', 'bizeps'),
-  ex('kurzhantel-curls', 'Kurzhantel-Curls', 'bizeps'),
-  ex('hammer-curls', 'Hammer-Curls', 'bizeps'),
-  ex('sz-curls', 'SZ-Curls', 'bizeps'),
-  ex('scottcurls', 'Scottcurls (Preacher Curls)', 'bizeps'),
-  ex('konzentrationscurls', 'Konzentrationscurls', 'bizeps'),
-  ex('kabel-curls', 'Kabel-Curls', 'bizeps'),
+  ex('langhantel-curls', 'Langhantel-Curls', 'bizeps', 'gewicht', { small: true }),
+  ex('kurzhantel-curls', 'Kurzhantel-Curls', 'bizeps', 'gewicht', { small: true }),
+  ex('hammer-curls', 'Hammer-Curls', 'bizeps', 'gewicht', { small: true }),
+  ex('sz-curls', 'SZ-Curls', 'bizeps', 'gewicht', { small: true }),
+  ex('scottcurls', 'Scottcurls (Preacher Curls)', 'bizeps', 'gewicht', { reps: 12, small: true }),
+  ex('konzentrationscurls', 'Konzentrationscurls', 'bizeps', 'gewicht', { reps: 12, small: true }),
+  ex('kabel-curls', 'Kabel-Curls', 'bizeps', 'gewicht', { reps: 12, small: true }),
 
   // Trizeps
-  ex('trizepsdruecken-kabel', 'Trizepsdrücken am Kabel', 'trizeps'),
-  ex('french-press', 'French Press (SZ-Stange)', 'trizeps'),
-  ex('trizeps-ueberkopf', 'Überkopf-Trizepsstrecken', 'trizeps'),
-  ex('enges-bankdruecken', 'Enges Bankdrücken', 'trizeps'),
-  ex('bankdips', 'Bankdips', 'trizeps', 'koerpergewicht'),
+  ex('trizepsdruecken-kabel', 'Trizepsdrücken am Kabel', 'trizeps', 'gewicht', { reps: 12, small: true }),
+  ex('french-press', 'French Press (SZ-Stange)', 'trizeps', 'gewicht', { small: true }),
+  ex('trizeps-ueberkopf', 'Überkopf-Trizepsstrecken', 'trizeps', 'gewicht', { reps: 12, small: true }),
+  ex('enges-bankdruecken', 'Enges Bankdrücken', 'trizeps', 'gewicht', { reps: 8 }),
+  ex('bankdips', 'Bankdips', 'trizeps', BW),
 
   // Beine
-  ex('kniebeugen', 'Kniebeugen (Langhantel)', 'beine'),
+  ex('kniebeugen', 'Kniebeugen (Langhantel)', 'beine', 'gewicht', { reps: 8 }),
   ex('beinpresse', 'Beinpresse', 'beine'),
   ex('rumaenisches-kreuzheben', 'Rumänisches Kreuzheben', 'beine'),
-  ex('ausfallschritte', 'Ausfallschritte (Kurzhantel)', 'beine'),
-  ex('beinstrecker', 'Beinstrecker', 'beine'),
-  ex('beinbeuger', 'Beinbeuger', 'beine'),
-  ex('wadenheben', 'Wadenheben', 'beine'),
+  ex('ausfallschritte', 'Ausfallschritte (Kurzhantel)', 'beine', 'gewicht', { small: true }),
+  ex('beinstrecker', 'Beinstrecker', 'beine', 'gewicht', { reps: 12 }),
+  ex('beinbeuger', 'Beinbeuger', 'beine', 'gewicht', { reps: 12 }),
+  ex('wadenheben', 'Wadenheben', 'beine', 'gewicht', { reps: 15 }),
 
   // Bauch
-  ex('crunches', 'Crunches', 'bauch', 'koerpergewicht'),
-  ex('beinheben-haengend', 'Beinheben (hängend)', 'bauch', 'koerpergewicht'),
-  ex('kabel-crunches', 'Kabel-Crunches', 'bauch'),
-  ex('russian-twists', 'Russian Twists', 'bauch', 'koerpergewicht'),
+  ex('crunches', 'Crunches', 'bauch', BW),
+  ex('beinheben-haengend', 'Beinheben (hängend)', 'bauch', BW),
+  ex('kabel-crunches', 'Kabel-Crunches', 'bauch', 'gewicht', { reps: 15 }),
+  ex('russian-twists', 'Russian Twists', 'bauch', BW),
   ex('plank', 'Plank (Unterarmstütz)', 'bauch', 'zeit'),
 ];
 
@@ -126,12 +139,25 @@ export function validateExerciseInput(raw) {
   else if (name.length > 60) errors.name = 'Höchstens 60 Zeichen.';
   if (!MUSCLE_GROUPS.some((g) => g.id === raw.group)) errors.group = 'Bitte eine Muskelgruppe wählen.';
   if (!EXERCISE_TYPES.some((t) => t.id === raw.type)) errors.type = 'Bitte auswählen.';
+  const exercise = { name, group: raw.group, type: raw.type };
+  if (raw.type === 'gewicht') {
+    const repTarget = Number(String(raw.repTarget ?? DEFAULT_REP_TARGET).trim());
+    if (!Number.isInteger(repTarget) || repTarget < 1 || repTarget > 50) errors.repTarget = 'Eine ganze Zahl von 1 bis 50.';
+    exercise.repTarget = repTarget;
+    exercise.increment = Number(raw.increment) === 1 ? 1 : DEFAULT_INCREMENT_KG;
+  }
   if (Object.keys(errors).length > 0) return { exercise: null, errors };
-  return { errors, exercise: { name, group: raw.group, type: raw.type } };
+  return { errors, exercise };
 }
 
+/** Steigerung pro Schritt: Auswahl im Formular */
+export const INCREMENT_OPTIONS = [
+  { id: '2.5', label: '+2,5 kg', hint: 'Grössere Übungen' },
+  { id: '1', label: '+1 kg', hint: 'Kleine Übungen, z. B. Curls' },
+];
+
 /** Neue Übung anlegen (ohne id) oder bestehende ändern. Gibt die gespeicherte Übung zurück. */
-export async function saveExercise({ id, name, group, type }) {
+export async function saveExercise({ id, name, group, type, repTarget, increment }) {
   const now = Date.now();
   const existing = id ? await get('exercises', id) : null;
   const record = {
@@ -139,6 +165,7 @@ export async function saveExercise({ id, name, group, type }) {
     name,
     group,
     type,
+    ...(type === 'gewicht' ? { repTarget: repTarget ?? DEFAULT_REP_TARGET, increment: increment ?? DEFAULT_INCREMENT_KG } : {}),
     createdAt: existing?.createdAt ?? now,
     updatedAt: now,
   };

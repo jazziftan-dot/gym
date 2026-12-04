@@ -5,8 +5,10 @@
 // {
 //   id, startedAt, name, templateId,
 //   exercises: [{
-//     exerciseId, name, group, type,
+//     exerciseId, name, group, type, repTarget?, increment?,
 //     last: { startedAt, sets: [...] } | null,          ← Werte vom letzten Mal
+//     suggestion: { weightKg, fromKg, … } | null,       ← mehr Gewicht vorschlagen
+//     suggestionApplied?: true,
 //     sets: [{ reps, weightKg, seconds, done, doneAt }]  ← Zahlen oder null
 //   }]
 // }
@@ -21,6 +23,7 @@
 import { get, getAll, getSetting, openDB, put, remove, requestToPromise, setSetting, transactionDone } from './db.js';
 import { listExercises } from './exercises.js';
 import { formatDecimal, localDateKey } from './format.js';
+import { progressionSuggestion } from './stats.js';
 
 const ACTIVE_KEY = 'activeWorkout';
 export const DEFAULT_SET_COUNT = 3;
@@ -131,9 +134,34 @@ export function buildEntry(exercise, last, setCount) {
     name: exercise.name,
     group: exercise.group,
     type: exercise.type,
+    ...(exercise.type === 'gewicht' ? { repTarget: exercise.repTarget, increment: exercise.increment } : {}),
     last: last ? { startedAt: last.startedAt, sets: lastSets } : null,
+    suggestion: progressionSuggestion(exercise, lastSets),
     sets,
   };
+}
+
+/**
+ * Alle bisherigen Einheiten je Übung (ältere zuerst), für Rekorde:
+ * Map(exerciseId → [{ workoutId, startedAt, name, type, sets }])
+ */
+export async function historyForExercises(exerciseIds) {
+  const db = await openDB();
+  const index = db.transaction('workouts').objectStore('workouts').index('exerciseIds');
+  const result = new Map();
+  await Promise.all(
+    [...new Set(exerciseIds)].map(async (exerciseId) => {
+      const workouts = await requestToPromise(index.getAll(IDBKeyRange.only(exerciseId)));
+      const sessions = workouts
+        .map((w) => {
+          const entry = w.exercises.find((e) => e.exerciseId === exerciseId);
+          return { workoutId: w.id, startedAt: w.startedAt, name: entry.name, type: entry.type, sets: entry.sets };
+        })
+        .sort((a, b) => a.startedAt - b.startedAt);
+      result.set(exerciseId, sessions);
+    }),
+  );
+  return result;
 }
 
 /** [{ exerciseId, sets }] → Einträge fürs laufende Training (gelöschte Übungen fallen weg) */
@@ -226,6 +254,11 @@ export async function finishActiveWorkout() {
 // --- Gespeicherte Trainings ---------------------------------------------------
 
 export const getWorkout = (id) => get('workouts', id);
+
+/** Alle gespeicherten Trainings, neueste zuerst */
+export async function listWorkouts() {
+  return (await getAll('workouts')).sort((a, b) => b.startedAt - a.startedAt);
+}
 export const deleteWorkout = (id) => remove('workouts', id);
 
 export async function latestWorkout() {

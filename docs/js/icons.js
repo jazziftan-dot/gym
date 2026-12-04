@@ -23,6 +23,9 @@ export const icons = {
   chevronLeft: svg('<path d="m15 5-7 7 7 7"/>'),
   chevronUp: svg('<path d="m5 15 7-7 7 7"/>'),
   chevronRight: svg('<path d="m9 5 7 7-7 7"/>'),
+  trophy: svg('<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.5v1.5a3 3 0 0 0 3 3M16.5 6h3v1.5a3 3 0 0 1-3 3"/><path d="M12 13.5v3.5M8.5 20.5h7M10 17h4v3.5h-4z"/>'),
+  trendUp: svg('<path d="m3.5 17 6-6 4 4 7-7.5"/><path d="M15 7.5h5.5V13"/>'),
+  calendar: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
   search: svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),
   list: svg('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'),
 };

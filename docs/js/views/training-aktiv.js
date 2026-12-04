@@ -2,6 +2,7 @@
 
 import { formatClock, formatDayMonth, formatDecimal, formatNumber, parseNumber } from '../format.js';
 import { icons } from '../icons.js';
+import { liveRecords } from '../stats.js';
 import { primeAudio, startRestTimer, stopRestTimer } from '../timer.js';
 import { esc, showToast } from '../ui.js';
 import { openPicker } from './training-auswahl.js';
@@ -11,6 +12,7 @@ import {
   describeSets,
   finishActiveWorkout,
   getRestSeconds,
+  historyForExercises,
   missingField,
   REST_TIMER_OPTIONS,
   saveActiveWorkout,
@@ -22,6 +24,24 @@ const FIELD_LABELS = { weightKg: 'Gewicht', reps: 'Wiederholungen', seconds: 'Se
 export async function renderActive(root, ctx, workout) {
   ctx.setTitle(workout.name === 'Training' ? 'Training läuft' : workout.name);
   let restSeconds = await getRestSeconds();
+  // Frühere Einheiten je Übung → neue Rekorde erkennen
+  const histories = await historyForExercises(workout.exercises.map((e) => e.exerciseId)).catch((err) => {
+    console.warn('Rekorde nicht verfügbar:', err);
+    return new Map();
+  });
+
+  /** Rekord-Markierung an den Sätzen einer Übung neu bestimmen; gibt die Rekorde zurück */
+  const updateRecords = (exIndex) => {
+    const entry = workout.exercises[exIndex];
+    const records = liveRecords(entry, histories.get(entry.exerciseId) ?? []);
+    entry.sets.forEach((set, i) => {
+      if (records.has(i)) set.record = records.get(i).kind.id;
+      else delete set.record;
+      const no = $exercises.querySelector(`[data-ex="${exIndex}"] [data-set="${i}"] .set__no`);
+      if (no) no.outerHTML = setNumber(set, i);
+    });
+    return records;
+  };
 
   root.innerHTML = `
     <section class="card workout-head">
@@ -115,6 +135,7 @@ export async function renderActive(root, ctx, workout) {
       const other = $exercises.querySelector(`[data-ex="${exIndex}"] [data-set="${i}"] [data-field="${field}"]`);
       if (other) other.value = value == null ? '' : formatDecimal(value);
     }
+    if (entry.sets[setIndex].done) updateRecords(exIndex);
     updateStats();
     save();
   });
@@ -144,9 +165,30 @@ export async function renderActive(root, ctx, workout) {
       const row = button.closest('.set');
       row.classList.toggle('set--done', set.done);
       button.setAttribute('aria-pressed', String(set.done));
+      const record = updateRecords(exIndex).get(setIndex);
       updateStats();
       save();
       if (set.done) startRestTimer(restSeconds);
+      if (set.done && record) {
+        showToast(`Neuer Rekord! ${entry.name}: ${recordText(record)}`, { duration: 5000, icon: icons.trophy });
+        navigator.vibrate?.(80);
+      }
+      return;
+    }
+
+    if (action === 'apply-suggestion' || action === 'dismiss-suggestion') {
+      const { exIndex } = position(button);
+      const entry = workout.exercises[exIndex];
+      const { suggestion } = entry;
+      if (action === 'apply-suggestion') {
+        for (const set of entry.sets) {
+          if (!set.done && (set.weightKg == null || set.weightKg === suggestion.fromKg)) set.weightKg = suggestion.weightKg;
+        }
+        showToast(`${formatDecimal(suggestion.weightKg)} kg eingetragen. Viel Erfolg!`);
+      }
+      entry.suggestionState = action === 'apply-suggestion' ? 'applied' : 'dismissed';
+      replaceCard(exIndex);
+      save();
       return;
     }
 
@@ -260,6 +302,7 @@ function exerciseCard(entry, exIndex) {
         </div>
         <button type="button" class="icon-btn" data-action="remove-exercise" aria-label="${esc(entry.name)} entfernen">${icons.trash}</button>
       </div>
+      ${entry.suggestion && !entry.suggestionState ? suggestionBox(entry) : ''}
       <div class="sets ${isTime ? 'sets--time' : ''}">
         <div class="sets__head" aria-hidden="true">
           <span>Satz</span>
@@ -287,14 +330,42 @@ function setRow(entry, set, setIndex, weightLabel) {
            value="${valueOf(set.reps)}" aria-label="Satz ${n}: Wiederholungen">`;
   return `
     <div class="set ${set.done ? 'set--done' : ''}" data-set="${setIndex}">
-      <span class="set__no">${n}</span>
+      ${setNumber(set, setIndex)}
       ${inputs}
       <button type="button" class="set__check" data-action="toggle-set" aria-pressed="${set.done}" aria-label="Satz ${n} abhaken">${icons.check}</button>
     </div>`;
 }
 
-/** «Letztes Mal (28.11.): 3 × 60 kg × 8» */
+/** Satznummer, bei einem neuen Rekord ein Pokal */
+function setNumber(set, setIndex) {
+  return set.record
+    ? `<span class="set__no set__no--record" role="img" aria-label="Satz ${setIndex + 1}: neuer Rekord">${icons.trophy}</span>`
+    : `<span class="set__no">${setIndex + 1}</span>`;
+}
+
+/** «55 kg (bisher 50 kg)», «1-RM 64.2 kg (bisher 62 kg)», «12 Wdh. (bisher 10)» */
+function recordText({ kind, value, previous }) {
+  const unit = kind.unit === 'Wdh.' ? ' Wdh.' : ` ${kind.unit}`;
+  const prefix = kind.id === 'e1rm' ? '1-RM ' : kind.id === 'bestWeight' && kind.label.includes('Zusatz') ? '+' : '';
+  const before = previous > 0 ? `bisher ${formatDecimal(previous)}${unit}` : 'bisher ohne';
+  return `${prefix}${formatDecimal(value)}${unit} (${before})`;
+}
+
+function suggestionBox(entry) {
+  const { weightKg, fromKg, repTarget } = entry.suggestion;
+  return `
+    <div class="suggestion">
+      <p class="suggestion__text">${icons.trendUp}<span>Letztes Mal alle Sätze mit ${formatDecimal(fromKg)} kg auf ${repTarget} Wdh. geschafft. Heute <strong>${formatDecimal(weightKg)} kg</strong>?</span></p>
+      <div class="button-row">
+        <button type="button" class="btn btn--primary" data-action="apply-suggestion">Ja, ${formatDecimal(weightKg)} kg</button>
+        <button type="button" class="btn btn--secondary" data-action="dismiss-suggestion">Nein danke</button>
+      </div>
+    </div>`;
+}
+
+/** «Letztes Mal (28.11.): 3 × 60 kg × 8 · Ziel 10 Wdh.» */
 function lastText(entry) {
-  if (!entry.last || entry.last.sets.length === 0) return 'Zum ersten Mal – viel Erfolg!';
-  return `Letztes Mal (${formatDayMonth(entry.last.startedAt)}): ${esc(describeSets(entry.type, entry.last.sets))}`;
+  const target = entry.type === 'gewicht' && entry.repTarget ? ` · Ziel ${entry.repTarget} Wdh.` : '';
+  if (!entry.last || entry.last.sets.length === 0) return `Zum ersten Mal – viel Erfolg!${target}`;
+  return `Letztes Mal (${formatDayMonth(entry.last.startedAt)}): ${esc(describeSets(entry.type, entry.last.sets))}${target}`;
 }

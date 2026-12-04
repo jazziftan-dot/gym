@@ -4,7 +4,7 @@
 //   1. VERSION erhöhen (sonst bekommt das iPhone die neue Version nicht)
 //   2. neue Dateien in ASSETS eintragen
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const CACHE_PREFIX = 'gym-'; // Präfix, weil sich alle GitHub-Pages-Projekte die Domain teilen
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 
@@ -19,6 +19,8 @@ const ASSETS = [
   'js/db.js',
   'js/format.js',
   'js/icons.js',
+  'js/nutrition.js',
+  'js/profile.js',
   'js/pwa.js',
   'js/ui.js',
   'js/views/home.js',
@@ -26,6 +28,7 @@ const ASSETS = [
   'js/views/verlauf.js',
   'js/views/rezepte.js',
   'js/views/einstellungen.js',
+  'js/views/profil.js',
   'icons/icon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',

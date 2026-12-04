@@ -2,6 +2,8 @@
 
 import { BACKUP_REMINDER_DAYS, DAY_MS } from './config.js';
 import { countUserRecords, exportAll, getSetting, importAll, setSetting, validateBackup } from './db.js';
+import { formatDate } from './format.js';
+import { showToast } from './ui.js';
 
 /**
  * Reine Logik, ob ein Backup fällig ist:
@@ -93,4 +95,50 @@ export async function restoreBackup(data) {
   // Der aktuelle Stand entspricht jetzt einer vorhandenen Backup-Datei
   await setSetting('lastBackupAt', Date.now());
   await ensureFirstUse();
+}
+
+let fileInput;
+
+/** Öffnet die Dateiauswahl. Muss direkt aus einem Tipp-Ereignis aufgerufen werden (iOS). */
+function pickBackupFile() {
+  if (!fileInput) {
+    fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = '.json,application/json';
+    fileInput.className = 'visually-hidden';
+    fileInput.tabIndex = -1;
+    fileInput.setAttribute('aria-hidden', 'true');
+    document.body.append(fileInput);
+  }
+  return new Promise((resolve) => {
+    fileInput.onchange = () => {
+      const file = fileInput.files?.[0] ?? null;
+      fileInput.value = ''; // dieselbe Datei soll erneut wählbar sein
+      resolve(file);
+    };
+    fileInput.click();
+  });
+}
+
+/**
+ * Ganzer Import-Ablauf: Datei wählen, prüfen, bestätigen, einspielen, Ansicht neu laden.
+ * Wird in den Einstellungen und beim Willkommens-Bildschirm (neues iPhone) verwendet.
+ */
+export async function importBackupInteractive(ctx) {
+  const file = await pickBackupFile();
+  if (!file) return false;
+  try {
+    const data = await readBackupFile(file);
+    const exportedAt = new Date(data.exportedAt);
+    const from = Number.isNaN(exportedAt.getTime()) ? '' : ` vom ${formatDate(exportedAt)}`;
+    if (!window.confirm(`Backup${from} wiederherstellen?\n\nAlle aktuellen Daten werden dabei ersetzt.`)) return false;
+    await restoreBackup(data);
+    showToast('Backup wiederhergestellt.');
+    await ctx.refresh();
+    return true;
+  } catch (err) {
+    console.error(err);
+    showToast(err.message, { duration: 6000 });
+    return false;
+  }
 }

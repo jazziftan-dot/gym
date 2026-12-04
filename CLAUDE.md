@@ -1,18 +1,19 @@
 # Gym – persönliche Fitness-PWA
 
-Persönliche Fitness-Web-App, die als PWA auf dem iPhone-Homescreen läuft und über GitHub Pages gehostet wird. Nur ein Nutzer, keine Konten, kein Server: Alle Daten liegen lokal im Browser.
+Persönliche Fitness-Web-App, die als PWA auf dem iPhone-Homescreen läuft und über GitHub Pages gehostet wird. Keine Konten, kein Server: Alle Daten liegen lokal im Browser. Jede Installation hat genau einen Nutzer – die App soll aber auch für Kollegen funktionieren, die sie mit ihren eigenen Daten installieren.
 
 ## Nutzer und Ziele
 
 - Hauptnutzer trainiert 2–3× pro Woche im Gym und macht täglich Liegestütze.
 - Ziele: stärkerer Rücken und Bizeps, Bauchfett reduzieren, insgesamt stärker werden, proteinreich essen.
-- **Keine persönlichen Daten (Name, Alter, Grösse, Gewicht, Ernährungszahlen) in Code, Doku oder Commits** – das Repo wird öffentlich.
+- **Keine persönlichen Daten (Name, Alter, Grösse, Gewicht, Ernährungszahlen) in Code, Doku oder Commits** – das Repo wird öffentlich. Alles Nutzerspezifische kommt aus dem Profil, das beim ersten Start in der App eingegeben wird.
 
 ## Technikregeln (verbindlich)
 
 - Reines HTML, CSS und JavaScript (ES-Module), **kein Build-Schritt**, keine Frameworks, keine npm-Abhängigkeiten in der App. Läuft direkt auf GitHub Pages.
 - PWA: `manifest.json`, Service Worker (offline nutzbar), App-Icon, installierbar über «Zum Home-Bildschirm».
 - Daten lokal in **IndexedDB** (`docs/js/db.js`). Kein localStorage für Nutzerdaten.
+- Erster Start: Profil abfragen (Geschlecht, Alter, Grösse, Gewicht, Aktivität, Ziel), daraus Kalorien, Protein usw. automatisch berechnen.
 - Einstellungen: Export und Import **aller** Daten als JSON-Datei. Erinnerung, wenn das letzte Backup älter als 14 Tage ist (Banner auf Home + Punkt am Einstellungen-Tab).
 - Mobile-first fürs iPhone: grosse Buttons (min. 56 px hoch), einhändig im Gym bedienbar, nur Dark Mode, Safe-Area (Notch/Dynamic Island/Home-Indicator) beachten.
 - Sprache: Deutsch (Hochdeutsch). **Schweizer Schreibweise: «ss» statt «ß»**, Anführungszeichen «…». Datums-/Zahlenformat über `LOCALE = 'de-CH'` in `docs/js/config.js`.
@@ -34,23 +35,31 @@ docs/                 ← die App (Quelle für GitHub Pages, nur dieser Ordner w
     db.js             IndexedDB: Migrationen, get/put/remove, Settings, exportAll/importAll
     backup.js         Backup-Datei erstellen/teilen/einlesen, Erinnerungslogik
     pwa.js            Service-Worker-Registrierung, Update-Hinweis, Installationsstatus
-    format.js         Datum/relative Tage
-    ui.js             esc(), showToast(), placeholder()
+    nutrition.js      Bedarfsrechnung (rein, ohne Browser): calculateTargets, ACTIVITY_LEVELS, GOALS, SEXES
+    profile.js        Profil lesen/speichern, Eingaben prüfen (validateProfileInput), targetsForProfile
+    format.js         Datum, relative Tage, Zahlen und Spannen im Schweizer Format
+    ui.js             esc(), showToast(), placeholder(), targetsHtml()
     icons.js          Linien-Icons (SVG-Strings)
     views/            eine Datei pro Tab: home, training, verlauf, rezepte, einstellungen
+                      + profil.js (Willkommens-Bildschirm und «Profil bearbeiten»)
 CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Website
 ```
 
 ## Architektur
 
-- **Routing:** Hash-Router (`#/home`, `#/training`, `#/verlauf`, `#/rezepte`, `#/einstellungen`). Tabs sind in `ROUTES` in `app.js` definiert. Unbekannte Routen → Home.
+- **Routing:** Hash-Router (`#/home`, `#/training`, `#/verlauf`, `#/rezepte`, `#/einstellungen`, `#/profil`). Routen stehen in `ROUTES` in `app.js`; `tab: false` = ohne eigenen Tab, `parent` = welcher Tab hervorgehoben wird. Unbekannte Routen → Home.
+- **Erster Start:** Solange kein Profil gespeichert ist, zeigt `renderRoute()` für jede Route den Willkommens-Bildschirm (`views/profil.js`) ohne Tab-Leiste. Dort kann man auch direkt ein Backup importieren (neues iPhone).
+- **Profil und Bedarf:** Profil als Setting `profile` = `{ sex, birthYear, heightCm, weightKg, activity, goal, updatedAt }`. Gespeichert wird der Jahrgang statt des Alters (Alter stimmt so jedes Jahr). Berechnung in `nutrition.js`:
+  - Kalorien: Grundumsatz nach Mifflin-St Jeor × Aktivitätsfaktor (1.2–1.9) × Zielfaktor (Fett abbauen 0.85, halten 1.0, aufbauen 1.1), angezeigt als Spanne ±100 kcal, auf 50 gerundet.
+  - Protein 1.6–2.0 g/kg, Wasser 35 ml/kg – jeweils mit Bezugsgewicht (bei BMI über 30 das Gewicht bei BMI 30). Fett 25–30 % der Kalorien, Kohlenhydrate = Rest.
+  - Bedarf immer mit `targetsForProfile(profile)` berechnen, nie Zahlen fest in den Code schreiben.
 - **Ansichten:** Jede Datei in `js/views/` exportiert `async function render(root, ctx)`. `root` ist ein neues, noch nicht eingehängtes `<div class="page">` → Elemente immer über `root.querySelector(...)` suchen, nie über `document.getElementById`. `ctx` bietet `navigate(id)`, `refresh()` und `updateBackupBadge()`.
 - **Datenbank:** `MIGRATIONS` in `db.js`; `DB_VERSION = MIGRATIONS.length`. Neue Stores nur über eine **neue Migration am Ende** anlegen, bestehende nie ändern.
   - Jeder Store braucht einen `keyPath` (In-line-Keys) – sonst funktioniert der Import nicht.
   - Nur JSON-taugliche Werte speichern (Datum als ISO-String `YYYY-MM-DD` bzw. Zeitstempel in ms, keine `Date`-Objekte, keine Blobs).
   - Ändert eine Migration die Form bestehender Datensätze, muss `importAll` ältere Backups (`schemaVersion` kleiner) entsprechend umwandeln.
   - Der Store `settings` (`{ key, value }`) zählt nicht als Nutzerdaten. Neue Stores mit Nutzerdaten zählen automatisch für die Backup-Erinnerung.
-- **Backup:** `exportAll()` liest alle Stores aus: `{ app: 'gym', schemaVersion, exportedAt, stores: { name: [...] } }`. `importAll()` ersetzt alles in **einer** Transaktion (bei Fehlern bleibt alles unverändert). Backups aus neueren Versionen werden abgelehnt. Auf dem iPhone läuft der Export über das Teilen-Menü (`navigator.share` mit Datei, Datei wird vorab erstellt, weil iOS das Teilen nur direkt nach dem Tippen erlaubt), sonst als Download.
+- **Backup:** Import-Ablauf für alle Stellen: `importBackupInteractive(ctx)` in `backup.js`. `exportAll()` liest alle Stores aus: `{ app: 'gym', schemaVersion, exportedAt, stores: { name: [...] } }`. `importAll()` ersetzt alles in **einer** Transaktion (bei Fehlern bleibt alles unverändert). Backups aus neueren Versionen werden abgelehnt. Auf dem iPhone läuft der Export über das Teilen-Menü (`navigator.share` mit Datei, Datei wird vorab erstellt, weil iOS das Teilen nur direkt nach dem Tippen erlaubt), sonst als Download.
 - **Service Worker:** Cache-first mit fester Dateiliste (`ASSETS`) und versioniertem Cache-Namen `gym-<VERSION>`. Neue Version → Toast «Neue Version verfügbar» → «Aktualisieren» lädt neu. Die Version wird in Einstellungen → App angezeigt.
 
 ## Checkliste bei jeder Änderung
@@ -58,7 +67,7 @@ CLAUDE.md, README.md  liegen bewusst ausserhalb von docs/ → nicht auf der Webs
 1. **`VERSION` in `docs/sw.js` erhöhen** (z. B. 0.1.0 → 0.2.0). Ohne das bekommt das iPhone die Änderung nicht.
 2. Jede neue Datei in `docs/` in `ASSETS` in `docs/sw.js` eintragen – sonst fehlt sie offline.
 3. Neue Daten: neue Migration in `db.js` (mit `keyPath`), JSON-taugliche Werte.
-4. Texte auf Deutsch, «ss» statt «ß», nur metrische Einheiten.
+4. Texte auf Deutsch, «ss» statt «ß», nur metrische Einheiten. Keine persönlichen Daten in Code oder Doku.
 5. Lokal testen (siehe unten), auch offline und in iPhone-Grösse (375–430 px breit).
 
 ## Lokal testen
@@ -77,5 +86,6 @@ Dann http://localhost:8000 öffnen. Service Worker funktionieren auf `localhost`
 
 ## Stand
 
-- Fertig: Grundgerüst, Tab-Navigation, PWA (Manifest, Service Worker, Icons), IndexedDB-Grundlage, Backup-Export/-Import mit 14-Tage-Erinnerung, Update-Hinweis.
-- Platzhalter: Home, Training, Verlauf, Rezepte. Noch keine Stores für Nutzerdaten.
+- Fertig: Grundgerüst, Tab-Navigation, PWA (Manifest, Service Worker, Icons), IndexedDB-Grundlage, Backup-Export/-Import mit 14-Tage-Erinnerung, Update-Hinweis, Profil mit Willkommens-Bildschirm und Bedarfsrechnung (Tagesziele auf Home, Profil in Einstellungen).
+- Platzhalter: Training, Verlauf, Rezepte, Tagesübersicht auf Home. Noch keine Stores für Nutzerdaten.
+- Idee für später: Gewichtsverlauf erfassen und das Profilgewicht daraus aktualisieren.

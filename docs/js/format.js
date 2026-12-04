@@ -7,6 +7,24 @@ export function formatDate(value) {
   return dateFormat.format(new Date(value));
 }
 
+const numberFormats = new Map();
+
+/** 2’500 bzw. 3.1 (Schweizer Format) */
+export function formatNumber(value, decimals = 0) {
+  if (!numberFormats.has(decimals)) {
+    numberFormats.set(
+      decimals,
+      new Intl.NumberFormat(LOCALE, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }),
+    );
+  }
+  return numberFormats.get(decimals).format(value);
+}
+
+/** { min: 2500, max: 2700 } → «2’500–2’700» */
+export function formatRange({ min, max }, decimals = 0) {
+  return min === max ? formatNumber(min, decimals) : `${formatNumber(min, decimals)}–${formatNumber(max, decimals)}`;
+}
+
 /** Anzahl Kalendertage zwischen zwei Zeitpunkten (lokale Zeit) */
 export function daysBetween(from, to = Date.now()) {
   const a = new Date(from);

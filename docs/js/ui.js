@@ -1,5 +1,7 @@
 // Kleine UI-Helfer
 
+import { formatNumber, formatRange } from './format.js';
+
 /** Text sicher in HTML einsetzen */
 export function esc(value) {
   return String(value ?? '').replace(
@@ -48,4 +50,24 @@ export function placeholder({ icon, title, text, items = [] }) {
       ${items.length ? `<ul class="placeholder__list">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
       <div><span class="badge">In Arbeit</span></div>
     </section>`;
+}
+
+/** Tagesbedarf (Ergebnis von calculateTargets) */
+export function targetsHtml(targets) {
+  return `
+    <div class="stats">
+      <div class="stat">
+        <span class="stat__label">Kalorien</span>
+        <span class="stat__value">${formatRange(targets.kcal)}<small>kcal</small></span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Protein</span>
+        <span class="stat__value">${formatRange(targets.protein)}<small>g</small></span>
+      </div>
+    </div>
+    <dl class="kv kv--compact">
+      <div><dt>Fett</dt><dd>${formatRange(targets.fat)} g</dd></div>
+      <div><dt>Kohlenhydrate</dt><dd>ca. ${formatNumber(targets.carbs)} g</dd></div>
+      <div><dt>Wasser</dt><dd>ca. ${formatNumber(targets.waterL, 1)} l</dd></div>
+    </dl>`;
 }

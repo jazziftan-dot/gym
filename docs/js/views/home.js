@@ -1,20 +1,30 @@
 import { getBackupStatus } from '../backup.js';
 import { formatDate, relativeDay } from '../format.js';
 import { icons } from '../icons.js';
+import { findGoal } from '../nutrition.js';
+import { getProfile, targetsForProfile } from '../profile.js';
 import { isIOSBrowserTab } from '../pwa.js';
-import { placeholder } from '../ui.js';
+import { esc, placeholder, targetsHtml } from '../ui.js';
 
 export async function render(root, ctx) {
-  const backup = await getBackupStatus();
+  const [backup, profile] = await Promise.all([getBackupStatus(), getProfile()]);
 
   root.innerHTML = `
     ${backup.due ? backupBanner(backup.lastBackupAt) : ''}
     ${isIOSBrowserTab() ? installBanner() : ''}
+    <section class="card">
+      <div class="card__head">
+        <h2 class="card__title">Deine Tagesziele</h2>
+        <a class="link-btn" href="#/profil">Anpassen</a>
+      </div>
+      ${targetsHtml(targetsForProfile(profile))}
+      <p class="hint">Geschätzt für dein Ziel «${esc(findGoal(profile.goal)?.label ?? '')}».</p>
+    </section>
     ${placeholder({
       icon: icons.home,
       title: 'Deine Tagesübersicht',
-      text: 'Hier siehst du bald auf einen Blick, wie dein Tag läuft.',
-      items: ['Protein und Kalorien von heute', 'Liegestütze von heute', 'Nächstes Training'],
+      text: 'Hier siehst du bald, wie viel du heute schon geschafft hast.',
+      items: ['Gegessene Kalorien und Protein von heute', 'Liegestütze von heute', 'Nächstes Training'],
     })}`;
 
   root.querySelector('[data-action="backup"]')?.addEventListener('click', () => ctx.navigate('einstellungen'));

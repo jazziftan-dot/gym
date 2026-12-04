@@ -1,20 +1,23 @@
-import { createBackupFile, getBackupStatus, readBackupFile, restoreBackup, saveBackupFile } from '../backup.js';
-import { formatDate, relativeDay } from '../format.js';
+import { createBackupFile, getBackupStatus, importBackupInteractive, saveBackupFile } from '../backup.js';
+import { formatDate, formatNumber, relativeDay } from '../format.js';
 import { icons } from '../icons.js';
+import { findActivity, findGoal, findSex } from '../nutrition.js';
+import { getProfile, profileAge, targetsForProfile } from '../profile.js';
 import { getAppVersion, isStandalone } from '../pwa.js';
-import { showToast } from '../ui.js';
+import { esc, showToast } from '../ui.js';
 
 export async function render(root, ctx) {
-  const status = await getBackupStatus();
+  const [status, profile] = await Promise.all([getBackupStatus(), getProfile()]);
 
   root.innerHTML = `
+    ${profileCard(profile)}
+
     <section class="card">
       <h2 class="card__title">Backup</h2>
       <p class="card__text" data-ref="status"></p>
       <div class="stack">
         <button type="button" class="btn btn--primary btn--block" data-action="export">${icons.download}<span>Backup exportieren</span></button>
         <button type="button" class="btn btn--secondary btn--block" data-action="import">${icons.upload}<span>Backup importieren</span></button>
-        <input type="file" class="visually-hidden" accept=".json,application/json" data-ref="file" tabindex="-1" aria-hidden="true">
       </div>
       <p class="hint">Speichere die Datei mit «In Dateien sichern», z.&nbsp;B. in iCloud Drive. Beim Import werden alle aktuellen Daten ersetzt.</p>
     </section>
@@ -32,7 +35,8 @@ export async function render(root, ctx) {
   const $status = root.querySelector('[data-ref="status"]');
   const $export = root.querySelector('[data-action="export"]');
   const $import = root.querySelector('[data-action="import"]');
-  const $file = root.querySelector('[data-ref="file"]');
+
+  root.querySelector('[data-action="edit-profile"]')?.addEventListener('click', () => ctx.navigate('profil'));
 
   showStatus($status, status);
 
@@ -59,25 +63,7 @@ export async function render(root, ctx) {
     }
   });
 
-  $import.addEventListener('click', () => $file.click());
-
-  $file.addEventListener('change', async () => {
-    const file = $file.files?.[0];
-    $file.value = ''; // dieselbe Datei soll erneut wählbar sein
-    if (!file) return;
-    try {
-      const data = await readBackupFile(file);
-      const exportedAt = new Date(data.exportedAt);
-      const from = Number.isNaN(exportedAt.getTime()) ? '' : ` vom ${formatDate(exportedAt)}`;
-      if (!window.confirm(`Backup${from} wiederherstellen?\n\nAlle aktuellen Daten werden dabei ersetzt.`)) return;
-      await restoreBackup(data);
-      showToast('Backup wiederhergestellt.');
-      await ctx.refresh();
-    } catch (err) {
-      console.error(err);
-      showToast(err.message, { duration: 6000 });
-    }
-  });
+  $import.addEventListener('click', () => importBackupInteractive(ctx));
 
   getAppVersion().then((version) => {
     root.querySelector('[data-ref="version"]').textContent = version ?? '–';
@@ -103,4 +89,26 @@ function showStatus(el, { lastBackupAt, due }) {
     ? `Letztes Backup: ${formatDate(lastBackupAt)} (${relativeDay(lastBackupAt)})`
     : 'Noch kein Backup erstellt.';
   el.classList.toggle('card__text--warning', due);
+}
+
+function profileCard(profile) {
+  if (!profile) return '';
+  const targets = targetsForProfile(profile);
+  const row = (label, value) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`;
+  return `
+    <section class="card">
+      <h2 class="card__title">Profil</h2>
+      <dl class="kv">
+        ${row('Geschlecht', findSex(profile.sex)?.label ?? '–')}
+        ${row('Alter', `${profileAge(profile)} Jahre`)}
+        ${row('Grösse', `${formatNumber(profile.heightCm)} cm`)}
+        ${row('Gewicht', `${formatNumber(profile.weightKg, Number.isInteger(profile.weightKg) ? 0 : 1)} kg`)}
+        ${row('Aktivität', findActivity(profile.activity)?.label ?? '–')}
+        ${row('Ziel', findGoal(profile.goal)?.label ?? '–')}
+        ${row('Grundumsatz', `ca. ${formatNumber(targets.bmr)} kcal`)}
+        ${row('Gesamtumsatz', `ca. ${formatNumber(targets.tdee)} kcal`)}
+        ${row('BMI', formatNumber(targets.bmi, 1))}
+      </dl>
+      <button type="button" class="btn btn--secondary btn--block card__action" data-action="edit-profile">Profil bearbeiten</button>
+    </section>`;
 }

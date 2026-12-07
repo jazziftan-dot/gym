@@ -1,7 +1,9 @@
 // Einstiegspunkt: Tab-Navigation (Hash-Router), Start der Datenbank und des Service Workers
 
+import { checkAchievements, scheduleAchievementCheck, setUnlockHandler } from './achievement-store.js';
 import { ensureFirstUse, getBackupStatus } from './backup.js';
-import { getSetting, openDB } from './db.js';
+import { celebrate } from './celebrate.js';
+import { getSetting, onDataChange, openDB } from './db.js';
 import { icons } from './icons.js';
 import { getProfile } from './profile.js';
 import { registerServiceWorker, requestPersistentStorage } from './pwa.js';
@@ -13,6 +15,7 @@ import * as einstellungen from './views/einstellungen.js';
 import * as profil from './views/profil.js';
 import * as uebungen from './views/uebungen.js';
 import * as fotos from './views/fotos.js';
+import * as erfolge from './views/erfolge.js';
 
 const ROUTES = [
   { id: 'home', label: 'Home', icon: icons.home, view: home },
@@ -24,6 +27,7 @@ const ROUTES = [
   { id: 'profil', label: 'Profil', view: profil, tab: false, parent: 'einstellungen' },
   { id: 'uebungen', label: 'Übungen', view: uebungen, tab: false, parent: 'training' },
   { id: 'fotos', label: 'Progress-Fotos', view: fotos, tab: false, parent: 'home' },
+  { id: 'erfolge', label: 'Erfolge', view: erfolge, tab: false, parent: 'home' },
 ];
 const DEFAULT_ROUTE = 'home';
 
@@ -170,6 +174,7 @@ async function init() {
   requestPersistentStorage();
   await renderRoute();
   await updateBadges();
+  startAchievements();
 
   // Tage vergehen, während die App im Hintergrund liegt
   document.addEventListener('visibilitychange', () => {
@@ -177,6 +182,26 @@ async function init() {
   });
 
   registerServiceWorker();
+}
+
+/**
+ * Erfolge: nach jeder Änderung an Nutzerdaten prüfen (kurz verzögert, mehrere Eingaben → eine Prüfung)
+ * und beim Start (erkennt Badges rückwirkend). Ohne Profil (Willkommens-Bildschirm) wird nichts gefeiert.
+ */
+function startAchievements() {
+  setUnlockHandler(async (badges, { retroactive }) => {
+    if (!(await getProfile())) return;
+    celebrate(badges, {
+      retroactive,
+      onShowAll: () => ctx.navigate('erfolge'),
+    });
+    // Offene Ansicht «Erfolge» bzw. Karte auf Home auffrischen
+    window.dispatchEvent(new CustomEvent('gym:achievements'));
+  });
+  onDataChange(() => scheduleAchievementCheck());
+  getProfile()
+    .then((profile) => profile && checkAchievements())
+    .catch(console.error);
 }
 
 init();

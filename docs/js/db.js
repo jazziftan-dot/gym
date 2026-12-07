@@ -39,6 +39,10 @@ const MIGRATIONS = [
     photos.createIndex('date', 'date');
     db.createObjectStore('photoImages', { keyPath: 'id' });
   },
+  // v6: angeschaute Rezepte (für das Badge «50 Rezepte angeschaut») { id (Rezept-id), firstViewedAt, lastViewedAt, count }
+  (db) => {
+    db.createObjectStore('recipeViews', { keyPath: 'id' });
+  },
 ];
 
 export const DB_VERSION = MIGRATIONS.length;
@@ -100,6 +104,28 @@ export function transactionDone(tx) {
   });
 }
 
+// --- Änderungen melden (z. B. für die Erfolge) ------------------------------
+
+const changeListeners = new Set();
+
+/** fn(storeName) wird nach jeder Änderung an Nutzerdaten aufgerufen (nicht bei 'settings') */
+export function onDataChange(fn) {
+  changeListeners.add(fn);
+  return () => changeListeners.delete(fn);
+}
+
+/** Nach eigenen Transaktionen aufrufen (put/remove/updateRecord/importAll melden selbst) */
+export function notifyDataChange(storeName) {
+  if (INTERNAL_STORES.includes(storeName)) return;
+  for (const fn of changeListeners) {
+    try {
+      fn(storeName);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+}
+
 // --- Einfache Zugriffe -------------------------------------------------------
 
 export async function get(storeName, key) {
@@ -117,6 +143,7 @@ export async function put(storeName, value) {
   const tx = db.transaction(storeName, 'readwrite');
   tx.objectStore(storeName).put(value);
   await transactionDone(tx);
+  notifyDataChange(storeName);
 }
 
 export async function remove(storeName, key) {
@@ -124,6 +151,7 @@ export async function remove(storeName, key) {
   const tx = db.transaction(storeName, 'readwrite');
   tx.objectStore(storeName).delete(key);
   await transactionDone(tx);
+  notifyDataChange(storeName);
 }
 
 /**
@@ -153,6 +181,7 @@ export async function updateRecord(storeName, key, update) {
   } catch (err) {
     throw failure ?? err;
   }
+  notifyDataChange(storeName);
   return result;
 }
 
@@ -249,4 +278,5 @@ export async function importAll(backup) {
     throw new Error(`Das Backup konnte nicht eingespielt werden: ${err.message}`);
   }
   await done;
+  notifyDataChange('*');
 }

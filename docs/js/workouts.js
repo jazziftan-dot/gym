@@ -20,7 +20,7 @@
 //
 // Vorlage (Store 'templates'): { id, name, exercises: [{ exerciseId, sets }], createdAt, updatedAt }
 
-import { get, getAll, getSetting, openDB, put, remove, requestToPromise, setSetting, transactionDone } from './db.js';
+import { get, getAll, getSetting, notifyDataChange, openDB, put, remove, requestToPromise, setSetting, transactionDone } from './db.js';
 import { listExercises } from './exercises.js';
 import { formatDecimal, localDateKey } from './format.js';
 import { progressionSuggestion } from './stats.js';
@@ -248,6 +248,7 @@ export async function finishActiveWorkout() {
   if (workout) tx.objectStore('workouts').put(workout);
   tx.objectStore('settings').delete(ACTIVE_KEY);
   await transactionDone(tx);
+  if (workout) notifyDataChange('workouts');
   return workout;
 }
 

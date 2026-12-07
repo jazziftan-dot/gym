@@ -4,7 +4,7 @@
 import { formatNumber } from '../format.js';
 import { icons } from '../icons.js';
 import { getProfile, targetsForProfile } from '../profile.js';
-import { listFavoriteIds, loadRecipes, setFavorite } from '../recipe-store.js';
+import { listFavoriteIds, loadRecipes, recordRecipeView, setFavorite } from '../recipe-store.js';
 import { categoryLabel, formatQuantity, scaleIngredients, SERVINGS_LIMITS, shareOfTargets } from '../recipes.js';
 import { esc, showToast } from '../ui.js';
 
@@ -41,6 +41,7 @@ export async function renderRecipe(root, ctx, id) {
   }
 
   const [favorites, profile] = await Promise.all([listFavoriteIds(), getProfile()]);
+  recordRecipeView(id).catch((err) => console.error(err)); // für das Badge «50 Rezepte angeschaut»
   let favorite = favorites.has(id);
   let servings = chosenServings.get(id) ?? recipe.servings;
   const share = shareForProfile(recipe, profile);

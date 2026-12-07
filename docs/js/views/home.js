@@ -4,7 +4,10 @@
 //   #/home/liegestuetze    Liegestütze im Detail (home-liegestuetze.js)
 //   #/home/koerper         Gewicht und Bauchumfang im Detail (home-koerper.js)
 
+import { computeAchievements } from '../achievement-store.js';
+import { nextAchievements, progressText } from '../achievements.js';
 import { getBackupStatus } from '../backup.js';
+import { medalHtml } from '../celebrate.js';
 import { listBodyEntries, saveBodyValues } from '../body.js';
 import { formatDate, formatNumber, relativeDay } from '../format.js';
 import { icons } from '../icons.js';
@@ -36,6 +39,9 @@ import { fillThumbs, thumbHtml } from './fotos-teile.js';
 import { renderBody, WAIST_HINT, waistChart, waistHead, WEIGHT_HINT, weightChart, weightHead } from './home-koerper.js';
 import { maxTestChart, renderPushups, TEST_HINT } from './home-liegestuetze.js';
 
+/** Auffrischen der Erfolge-Karte (nur eine Home-Ansicht hört zu) */
+let onAchievements = null;
+
 /** Ab dieser Abweichung (kg) vom Profilgewicht schlägt die App vor, das Profil anzupassen */
 const PROFILE_WEIGHT_TOLERANCE = 1;
 
@@ -47,7 +53,7 @@ export async function render(root, ctx, { params, query }) {
 }
 
 async function renderHome(root, ctx) {
-  const [backup, profile, activeWorkout, days, goal, bodyEntries, workoutsThisWeek, photos, photoSnooze] = await Promise.all([
+  const [backup, profile, activeWorkout, days, goal, bodyEntries, workoutsThisWeek, photos, photoSnooze, achievements] = await Promise.all([
     getBackupStatus(),
     getProfile(),
     getActiveWorkout(),
@@ -57,6 +63,7 @@ async function renderHome(root, ctx) {
     countWorkoutsSince(startOfWeek(Date.now())),
     listPhotos(),
     getPhotoSnooze(),
+    computeAchievements(),
   ]);
   const reminder = photoReminder(photos, todayKey(), { snoozedUntil: photoSnooze });
   const state = {
@@ -80,6 +87,7 @@ async function renderHome(root, ctx) {
     <section class="card" data-ref="weight"></section>
     <section class="card" data-ref="waist"></section>
     <section class="card" data-ref="photos">${photosCard(photos)}</section>
+    <section class="card" data-ref="achievements">${achievementsCard(achievements)}</section>
     <section class="card" data-ref="targets"></section>`;
   fillThumbs(root, photos);
 
@@ -132,6 +140,14 @@ async function renderHome(root, ctx) {
   paintWeight();
   paintWaist();
   paintTargets();
+
+  // Neuer Erfolg (z. B. nach einer Liegestütz-Runde): nur diese Karte neu zeichnen
+  window.removeEventListener('gym:achievements', onAchievements);
+  onAchievements = async () => {
+    if (!root.isConnected) return;
+    $('achievements').innerHTML = achievementsCard(await computeAchievements());
+  };
+  window.addEventListener('gym:achievements', onAchievements);
 
   /** Neuer Tag, während die App offen war? Dann alles neu aufbauen. */
   const checkDay = () => {
@@ -506,6 +522,30 @@ function photosCard(photos) {
       <a class="btn btn--secondary" href="#/fotos/neu">${icons.camera}<span>Neues Foto</span></a>
       ${photos.length >= 2 ? `<a class="btn btn--secondary" href="#/fotos/vergleich">${icons.compare}<span>Vergleich</span></a>` : ''}
     </div>`;
+}
+
+function achievementsCard(results) {
+  const unlocked = results.filter((r) => r.unlocked).sort((a, b) => b.at - a.at);
+  const [next] = nextAchievements(results, 1);
+  return `
+    <div class="card__head">
+      <h2 class="card__title">Erfolge</h2>
+      <a class="link-btn" href="#/erfolge">Alle</a>
+    </div>
+    <a class="ach-home" href="#/erfolge" aria-label="Erfolge: ${unlocked.length} von ${results.length} freigeschaltet">
+      <span class="ach-home__medals">${
+        unlocked.length
+          ? unlocked.slice(0, 4).map((badge) => medalHtml(badge, { size: 'sm' })).join('')
+          : medalHtml({ ...results[0], unlocked: false }, { size: 'sm' })
+      }</span>
+      <span class="ach-home__count"><strong>${unlocked.length}</strong>/${results.length}</span>
+    </a>
+    ${
+      next
+        ? `<p class="ach-home__next">Nächster: <strong>${esc(next.title)}</strong> – ${esc(progressText(next))}</p>
+           <span class="ach-bar ach-bar--off" aria-hidden="true"><span style="width:${Math.round(next.ratio * 100)}%"></span></span>`
+        : ''
+    }`;
 }
 
 function installBanner() {

@@ -1,6 +1,7 @@
-// Rezepte laden (data/rezepte.json) und Favoriten speichern (Store 'recipeFavorites')
+// Rezepte laden (data/rezepte.json), Favoriten (Store 'recipeFavorites') und angeschaute Rezepte
+// (Store 'recipeViews', für das Badge «50 Rezepte angeschaut») speichern
 
-import { getAll, put, remove } from './db.js';
+import { getAll, put, remove, updateRecord } from './db.js';
 import { parseRecipeFile } from './recipes.js';
 
 const RECIPES_URL = 'data/rezepte.json';
@@ -48,3 +49,18 @@ export async function setFavorite(id, favorite) {
   if (favorite) await put('recipeFavorites', { id, addedAt: Date.now() });
   else await remove('recipeFavorites', id);
 }
+
+/** Alle Favoriten mit Zeitpunkt { id, addedAt } */
+export const listFavorites = () => getAll('recipeFavorites');
+
+/** Rezept wurde geöffnet: erstes Mal merken, danach nur zählen */
+export function recordRecipeView(id, now = Date.now()) {
+  return updateRecord('recipeViews', id, (view) => ({
+    id,
+    firstViewedAt: view?.firstViewedAt ?? now,
+    lastViewedAt: now,
+    count: (view?.count ?? 0) + 1,
+  }));
+}
+
+export const listRecipeViews = () => getAll('recipeViews');

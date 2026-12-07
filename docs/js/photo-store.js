@@ -3,7 +3,7 @@
 // Die Fotos bleiben auf dem Gerät. Ins Backup kommen sie nur, wenn «Fotos ins Backup aufnehmen»
 // eingeschaltet ist (Setting backupIncludePhotos, Standard aus).
 
-import { get, getAll, getSetting, openDB, PHOTO_STORES, setSetting, transactionDone } from './db.js';
+import { get, getAll, getSetting, notifyDataChange, openDB, PHOTO_STORES, setSetting, transactionDone } from './db.js';
 import { fitSize, PHOTO_MAX_SIZE, PHOTO_QUALITY, snoozeUntil, sortPhotos, THUMB_QUALITY, THUMB_SIZE } from './photos.js';
 
 const [META, IMAGES] = PHOTO_STORES;
@@ -35,6 +35,7 @@ async function write(run) {
     }
     throw err;
   }
+  notifyDataChange(META);
 }
 
 /** Neues Foto speichern. meta = { date, view, note }, image = Ergebnis von processImage. Gibt die id zurück. */

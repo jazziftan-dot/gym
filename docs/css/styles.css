@@ -3183,3 +3183,291 @@ html.sheet-open body {
   line-height: 1.4;
   resize: vertical;
 }
+
+/* --------------------------------------------------------------------------
+   Muskel-Heatmap (Verlauf → Muskeln)
+   Eine Farbe (Akzent-Grün) von schwach nach kräftig, grau = 0 Sätze.
+   -------------------------------------------------------------------------- */
+:root {
+  --body-base: #262b33;
+  --heat-0: #43484e;
+  --heat-1: #4d642d;
+  --heat-2: #70982f;
+  --heat-3: #9cd242;   /* Zielbereich 10–20 */
+  --heat-4: #ccfd51;
+}
+
+/* Fünf Segmente im Verlauf: Breite nach Inhalt */
+.segments:has(> .segment:nth-child(5)) .segment {
+  flex: 1 1 auto;
+  padding: 4px;
+  font-size: 14px;
+}
+
+.segment[aria-pressed="true"] {
+  background: var(--surface-2);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.heat__period {
+  margin: -4px 0 0;
+  font-size: 15px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.heat__bodies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.heat__sides {
+  display: none;
+  margin-bottom: 8px;
+}
+
+/* iPhone: eine Seite, umschaltbar */
+@media (max-width: 559px) {
+  .heat__sides {
+    display: flex;
+  }
+
+  .heat__bodies {
+    grid-template-columns: 1fr;
+  }
+
+  .heat__bodies[data-show="vorne"] .body[data-side="hinten"],
+  .heat__bodies[data-show="hinten"] .body[data-side="vorne"] {
+    display: none;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+}
+
+.body__svg {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  max-height: 440px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.body figcaption {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.body__base {
+  fill: var(--body-base);
+}
+
+.body__muscle path {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 0.2s ease;
+}
+
+.body__muscle:focus {
+  outline: none;
+}
+
+.body__muscle.is-selected path,
+.body__muscle:focus-visible path {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.body__muscle[data-level="0"] path, .heat-swatch[data-level="0"] { fill: var(--heat-0); background: var(--heat-0); }
+.body__muscle[data-level="1"] path, .heat-swatch[data-level="1"] { fill: var(--heat-1); background: var(--heat-1); }
+.body__muscle[data-level="2"] path, .heat-swatch[data-level="2"] { fill: var(--heat-2); background: var(--heat-2); }
+.body__muscle[data-level="3"] path, .heat-swatch[data-level="3"] { fill: var(--heat-3); background: var(--heat-3); }
+.body__muscle[data-level="4"] path, .heat-swatch[data-level="4"] { fill: var(--heat-4); background: var(--heat-4); }
+
+.heat-swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.heat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.heat-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heat-legend strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.heat__detail {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.heat__hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.heat__hint svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.heat__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.heat__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.heat-status {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.heat-status--ziel {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.heat__value {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.heat__value strong {
+  margin-right: 4px;
+  font-size: 30px;
+  font-weight: 750;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-sources {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heat-sources li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.heat-sources__name {
+  font-weight: 600;
+}
+
+.heat-sources__meta {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.heat-list {
+  display: flex;
+  flex-direction: column;
+  margin: 4px -8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.heat-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.heat-row.is-selected {
+  background: var(--surface-2);
+}
+
+.heat-row:active {
+  opacity: 0.7;
+}
+
+.heat-row__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat-row__ok svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.heat-row__value {
+  grid-column: 4;
+  min-width: 36px;
+  font-weight: 650;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.card__more {
+  justify-content: space-between;
+  margin-top: 14px;
+}

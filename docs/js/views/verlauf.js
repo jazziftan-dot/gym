@@ -4,6 +4,7 @@
 //   #/verlauf/kalender?m=YYYY-MM&d=TT Kalender
 //   #/verlauf/liste                   alle Trainings
 //   #/verlauf/uebungen                Übungen mit Rekorden
+//   #/verlauf/muskeln                 Muskel-Heatmap (Sätze pro Muskel)
 //   #/verlauf/training/<id>           Training-Details (?zurueck=<pfad>)
 //   #/verlauf/uebung/<id>             Übung: Diagramm, Rekorde, alle Einheiten
 
@@ -25,6 +26,7 @@ import {
 import { esc, safePath, segmentLinks } from '../ui.js';
 import { listWorkouts } from '../workouts.js';
 import { renderWorkoutDetail } from './training-einheit.js';
+import { renderMuscleMap } from './verlauf-muskeln.js';
 import { renderExerciseHistory } from './verlauf-uebung.js';
 
 const SEGMENTS = [
@@ -32,6 +34,7 @@ const SEGMENTS = [
   { id: 'kalender', label: 'Kalender' },
   { id: 'liste', label: 'Liste' },
   { id: 'uebungen', label: 'Übungen' },
+  { id: 'muskeln', label: 'Muskeln' },
 ];
 let lastSegment = 'woche';
 
@@ -50,20 +53,22 @@ export async function render(root, ctx, { params, query }) {
 
   const segment = SEGMENTS.some((s) => s.id === sub) ? sub : lastSegment;
   lastSegment = segment;
-  const [workouts, exercises] = await Promise.all([listWorkouts(), listExercises()]);
-
   const tabs = segmentLinks(
     SEGMENTS.map((s) => ({ ...s, href: `#/verlauf/${s.id}` })),
     segment,
     'Ansicht wählen',
   );
+  // Die Heatmap zählt auch Liegestütze – darum auch ohne Trainings
+  if (segment === 'muskeln') return renderMuscleMap(root, ctx, { tabs });
+
+  const [workouts, exercises] = await Promise.all([listWorkouts(), listExercises()]);
 
   if (workouts.length === 0) {
     root.innerHTML = `
       ${tabs}
       <section class="card">
         <h2 class="card__title">Noch keine Trainings</h2>
-        <p class="card__text">Sobald du ein Training beendest, siehst du hier deine Woche, den Kalender, alle Trainings und deine Rekorde.</p>
+        <p class="card__text">Sobald du ein Training beendest, siehst du hier deine Woche, den Kalender, alle Trainings, deine Rekorde und die Muskel-Heatmap.</p>
         <a class="btn btn--primary btn--block" href="#/training">${icons.play}<span>Zum Training</span></a>
       </section>`;
     return;
@@ -108,6 +113,7 @@ function weekView({ workouts, exercisesById, query }) {
     <section class="card">
       <h2 class="card__title">Sätze pro Muskelgruppe</h2>
       ${groupBars(week.groups)}
+      <a class="btn btn--ghost btn--block card__more" href="#/verlauf/muskeln"><span>Muskel-Heatmap ansehen</span>${icons.chevronRight}</a>
     </section>
 
     <section class="card">

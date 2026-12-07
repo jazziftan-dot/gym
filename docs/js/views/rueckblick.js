@@ -21,9 +21,18 @@ import { fillThumbs } from './fotos-teile.js';
 
 const MAX_TILE_ROWS = 3;
 
+/** Neu freigeschaltete Erfolge (z. B. die rückwirkende Prüfung beim App-Start) → Rückblick neu zeichnen */
+let onAchievements = null;
+
 export async function render(root, ctx, { params, query }) {
   const back = safePath(query.get('zurueck'), 'verlauf/kalender');
   ctx.setBack(back);
+
+  window.removeEventListener('gym:achievements', onAchievements);
+  onAchievements = () => {
+    if (root.isConnected) ctx.refresh();
+  };
+  window.addEventListener('gym:achievements', onAchievements);
 
   const [workouts, exercises, pushupDays, pushupGoal, bodyEntries, photos, unlocked, seen] = await Promise.all([
     listWorkouts(),
@@ -240,7 +249,7 @@ function photosTile({ before, after }) {
   const figure = (photo, label) => `
     <figure class="review__photo">
       <img data-thumb="${esc(photo.id)}" alt="${label}: ${formatDayMonth(keyToTime(photo.date))}" width="${photo.width}" height="${photo.height}" decoding="async">
-      <figcaption>${label} · ${formatDayMonth(keyToTime(photo.date))}</figcaption>
+      <figcaption><strong>${label}</strong> <span>${formatDayMonth(keyToTime(photo.date))}</span></figcaption>
     </figure>`;
   if (!before) {
     return `

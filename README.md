@@ -71,6 +71,8 @@ Ist eine neue Version online, erscheint in der App unten **«Neue Version verfü
 - In cm, mit eigenem Diagramm. Einmal pro Woche messen reicht: Messband auf Höhe des Bauchnabels, morgens, locker ausatmen.
 - Unter **Alle** trägst du Gewicht und Bauchumfang für frühere Tage nach oder löschst Einträge.
 
+**Weitere Karten:** Progress-Fotos (siehe Abschnitt 8), Erfolge (Abschnitt 9) und am Monatsanfang der Hinweis auf den Monatsrückblick (Abschnitt 10).
+
 ## 5. Training
 
 - **Training starten:** Übungen antippen (die Nummern zeigen die Reihenfolge), dann **Training starten**. Über die Suche findest du Übungen nach Name oder Muskelgruppe, z. B. «Rücken» oder «Curl».
@@ -84,12 +86,33 @@ Ist eine neue Version online, erscheint in der App unten **«Neue Version verfü
 
 > **Hinweis zum Pausentimer auf dem iPhone:** iPhone-Web-Apps können **nicht vibrieren** – am Ende der Pause gibt es darum einen **Ton** (Lautlos-Schalter beachten). Der Ton kommt nur, solange die App offen ist. Während der Pause bleibt der Bildschirm deshalb eingeschaltet.
 
+**Anleitungen:** Im laufenden Training und unter **Training → Übungen verwalten** öffnet das **ⓘ** neben einer Übung die Anleitung als Blatt von unten: kurze Beschreibung, Haupt- und Hilfsmuskeln, Ausführung Schritt für Schritt, Technik-Tipps und häufige Fehler. Das Training läuft dabei weiter, auch der Pausentimer. Zum Schliessen nach unten wischen, daneben tippen oder auf das **✕**. Bei eigenen Übungen trägst du die Anleitung und die Muskeln selbst ein (Übung bearbeiten → **Anleitung**).
+
+### Übungsanleitungen ergänzen
+
+Die Anleitungen der Standardübungen stehen in [`docs/data/uebungen.json`](docs/data/uebungen.json), Aufbau wie bei den Rezepten (auf github.com bearbeiten, Komma zwischen den Einträgen):
+
+```json
+{
+  "id": "bankdruecken",
+  "beschreibung": "Ein bis drei Sätze: was die Übung trainiert und wie sie abläuft.",
+  "ausfuehrung": ["Schritt 1", "Schritt 2", "Schritt 3"],
+  "technik": ["Tipp 1", "Tipp 2"],
+  "fehler": ["Fehler 1", "Fehler 2"]
+}
+```
+
+- `id` = id der Übung in der App (steht in `docs/js/exercises.js`). Nie ändern.
+- Alle vier Teile sind Pflicht, Listen mit mindestens einem Eintrag. Ein fehlerhafter Eintrag wird übersprungen, die anderen Anleitungen bleiben nutzbar.
+- Die Muskeln stehen nicht in dieser Datei, sondern bei der Übung in `exercises.js` (sie zählen auch für die Heatmap).
+- Wie bei den Rezepten ist keine neue App-Version nötig: Die Datei wird im Hintergrund neu geladen und gilt ab dem nächsten Start.
+
 ## 6. Verlauf
 
-Oben wählst du zwischen vier Ansichten:
+Oben wählst du zwischen fünf Ansichten:
 
 - **Woche:** Trainings, Sätze und Volumen der Woche (Montag bis Sonntag) und die Sätze pro Muskelgruppe. Mit den Pfeilen blätterst du zu früheren Wochen.
-- **Kalender:** Trainingstage sind grün markiert. Einen Tag antippen öffnet das Training.
+- **Kalender:** Trainingstage sind grün markiert. Einen Tag antippen öffnet das Training. Bei abgeschlossenen Monaten führt **Monatsrückblick** zum Rückblick.
 - **Liste:** alle Trainings nach Datum, das neueste zuerst. Antippen zeigt alle Übungen und Sätze. Dort kannst du ein Training auch löschen.
 - **Übungen:** jede Übung, die du schon trainiert hast, mit deinen Bestwerten. Antippen zeigt ein Diagramm über die Zeit:
   - **Gewicht:** schwerstes Gewicht pro Training
@@ -97,6 +120,7 @@ Oben wählst du zwischen vier Ansichten:
   - **Volumen:** Gewicht × Wiederholungen aller Sätze eines Trainings
 
   Diagramm antippen oder mit dem Finger darüberstreichen zeigt Wert und Datum.
+- **Muskeln:** die Muskel-Heatmap (siehe unten).
 
 **Persönliche Rekorde:** Pro Übung merkt sich die App das schwerste Gewicht, das beste 1-RM und das grösste Volumen in einem Training. Bei Körpergewicht-Übungen zählen die meisten Wiederholungen und das Zusatzgewicht, bei Übungen auf Zeit die längste Zeit. Schaffst du im Training einen neuen Rekord, erscheint beim Abhaken eine Meldung und beim Satz ein Pokal. Nach dem Training steht noch einmal eine Übersicht. Beim allerersten Mal mit einer Übung gibt es noch keinen Rekord – es fehlt der Vergleich.
 
@@ -108,6 +132,11 @@ Oben wählst du zwischen vier Ansichten:
 Leichtere Aufwärmsätze zählen nicht. Den Vorschlag übernimmst du im Training mit einem Tipp oder lehnst ihn ab. Ziel und Steigerung änderst du unter **Training → Übungen verwalten → Übung → Steigerung** (oder im Verlauf der Übung über **Ziel ändern**).
 
 **Druck und Zug:** Die Wochenansicht vergleicht Druckübungen (Brust, Schultern, Trizeps – z. B. Bankdrücken, Schulterdrücken, Liegestütze) mit Zugübungen (Rücken, Bizeps, Face Pulls). Beine und Bauch zählen nicht mit. Machst du in einer Woche mindestens 4 Druck-Sätze mehr als Zug-Sätze **und** mehr als anderthalbmal so viele, erscheint eine Warnung. Zu viel Druck und zu wenig Zug fördert eine nach vorne gezogene Schulterhaltung.
+
+**Muskel-Heatmap** (Verlauf → **Muskeln**, oder in der Wochenansicht **Muskel-Heatmap ansehen**): ein Körperbild von vorne und hinten, jeder Muskel eingefärbt nach der Anzahl Sätze. Ein Satz zählt für den Hauptmuskel ganz und für Hilfsmuskeln halb (Rudern z. B.: Latissimus 1, Bizeps ½). Eine Runde Liegestütze zählt als Satz für die Brust. Zeitraum: **Diese Woche**, **Letzte Woche** oder **4 Wochen** (dann Ø pro Woche).
+
+- Grau = 0 Sätze, dann immer kräftiger: unter 5, 5–9, **10–20 (Zielbereich)**, über 20 Sätze pro Woche.
+- Einen Muskel antippen zeigt die Sätze und die Übungen dafür. Darunter alle Muskeln als Liste – so siehst du schnell, was zu kurz kommt.
 
 ## 7. Rezepte
 
@@ -178,12 +207,66 @@ Regeln für neue Rezepte: gesund, viel Protein (Hauptmahlzeiten mindestens 30 g 
 
 **Fehler in der Datei?** Ist ein Rezept unvollständig (z. B. Kategorie falsch geschrieben), zeigt die App alle anderen Rezepte an und unten einen Hinweis, was bei welchem Rezept fehlt. Ist die ganze Datei kaputt (meist ein fehlendes oder überzähliges Komma), erscheint auf der Rezepte-Seite eine Fehlermeldung. Dann die letzte Änderung auf GitHub prüfen.
 
-## 8. Backup
+## 8. Progress-Fotos
+
+Auf Home in der Karte **Progress-Fotos** → **Foto**: mit der Kamera aufnehmen oder aus der Mediathek wählen, dann Ansicht (**Vorne**, **Seitlich**, **Hinten**), Datum und optional eine Notiz.
+
+- **Tipps für vergleichbare Fotos:** gleiches Licht, gleicher Ort, gleiche Tageszeit (am besten morgens), gleiche Haltung, Handy auf Brusthöhe.
+- **Zeitstrahl** (Karte → **Alle**): alle Fotos nach Datum, filterbar nach Ansicht. Ein Foto antippen zeigt es gross, mit Gewicht und Bauchumfang vom selben Tag (oder bis 3 Tage daneben).
+- **Vergleich:** zwei Fotos übereinander, mit dem Schieberegler zwischen Vorher und Nachher wechseln. Darunter die Veränderung bei Gewicht und Bauchumfang. Vorher und Nachher lassen sich frei wählen.
+- **Erinnerung:** Ist das letzte Foto älter als 30 Tage, erscheint auf Home ein Hinweis (mit «Später» für 7 Tage ausblenden).
+- **Privat:** Die Fotos bleiben nur auf diesem Gerät – sie werden nirgends hochgeladen und liegen nie auf GitHub. Gespeichert werden sie verkleinert (längere Seite 1600 px, JPEG).
+- **Im Backup** nur, wenn du unter **Einstellungen → Backup** den Schalter **Fotos ins Backup aufnehmen** einschaltest. Die Datei wird damit deutlich grösser – wie viel, steht unter dem Schalter. Ohne Schalter sind die Fotos nach einem Gerätewechsel weg.
+
+## 9. Erfolge
+
+28 Erfolge in fünf Kategorien. Auf Home zeigt die Karte **Erfolge** die neuesten und den nächsten; **Alle** öffnet die ganze Liste.
+
+| Kategorie | Erfolge |
+|---|---|
+| Liegestütze | Serie 7, 30, 100 und 365 Tage · insgesamt 1'000, 10'000 und 50'000 · Max-Test 30, 40 und 50 am Stück |
+| Training | Erstes Training · 10, 50, 100 und 250 Trainings · Dranbleiben (4 Wochen in Folge mindestens 2 Trainings) |
+| Kraft | Erster Klimmzug, 5 und 10 Klimmzüge am Stück · Bankdrücken mit dem eigenen Körpergewicht · 100 kg bei Kniebeuge oder Kreuzheben · 10 persönliche Rekorde |
+| Körper | Erstes Foto · 6 Monate in Folge ein Foto · −2 kg und −5 kg (7-Tage-Schnitt gegenüber der ersten Messung) |
+| Ernährung | 50 verschiedene Rezepte angeschaut · 10 Favoriten |
+
+- **Gesperrte** Erfolge sind grau und zeigen den Fortschritt, z. B. «18/30 Tage». **Fast geschafft** oben zeigt die drei nächsten.
+- Einen Erfolg antippen zeigt, was dafür nötig ist und wann du ihn erreicht hast.
+- **Freischalten:** Sobald du einen Erfolg erreichst, erscheint eine Medaille mit Animation. Auf Android vibriert das Handy dazu. iPhone-Web-Apps haben keine Vibrations-Schnittstelle; ab iOS 18 versucht die App ein kurzes haptisches Feedback, das klappt aber nicht auf jedem Gerät.
+- **Rückwirkend:** Beim ersten Start mit dieser Funktion prüft die App alle vorhandenen Daten und schaltet frei, was du schon geschafft hast – mit dem Datum, an dem es tatsächlich so weit war.
+- Einmal freigeschaltet bleibt freigeschaltet, auch wenn z. B. eine Serie später reisst. Erfolge sind im Backup enthalten.
+
+## 10. Monatsrückblick
+
+Für jeden abgeschlossenen Monat gibt es einen Rückblick: **Verlauf → Kalender → Monatsrückblick …**, oder am Monatsanfang über den Hinweis auf Home **«Dein Rückblick für … ist bereit»** (verschwindet, sobald du ihn angeschaut oder ausgeblendet hast). Mit den Pfeilen wechselst du zwischen den Monaten.
+
+Auf einem Bildschirm (gut für einen Screenshot):
+
+- **Training:** Anzahl, Trainingszeit und Volumen in kg, jeweils mit Veränderung zum Vormonat in %
+- **Liegestütze:** gesamt, aktive Tage und längste Serie im Monat
+- **Gewicht:** Start, Ende und Differenz (7-Tage-Schnitt) mit kleinem Diagramm
+- **Muskeln:** die drei meisttrainierten Muskeln (Sätze)
+- **Rekorde:** Anzahl und die wichtigsten neuen persönlichen Rekorde
+- **Fotos:** Vorher-Nachher vom Monatsanfang und -ende (ein Foto aus den ersten 7 Tagen des Folgemonats zählt noch als «Ende»). Antippen öffnet den Vergleich.
+- **Erfolge**, die im Monat freigeschaltet wurden
+
+Darunter, ausserhalb des Screenshots, die vollständige Liste aller Rekorde des Monats.
+
+## 11. Backup
 
 - **Einstellungen → Backup exportieren:** erstellt eine Datei `gym-backup-JJJJ-MM-TT.json` mit allen Daten. Im Teilen-Menü **«In Dateien sichern»** wählen und z. B. in iCloud Drive ablegen.
 - **Einstellungen → Backup importieren:** stellt alle Daten aus so einer Datei wieder her. Achtung: Die aktuellen Daten werden dabei ersetzt.
 - **Neues iPhone:** App installieren, beim Willkommens-Bildschirm ganz unten **Backup importieren** wählen – dann ist alles wieder da, inklusive Profil.
 - Ist dein letztes Backup älter als 14 Tage, erscheint auf Home ein Hinweis und am Einstellungen-Tab ein oranger Punkt.
+- **Fotos** sind nur dabei, wenn der Schalter **Fotos ins Backup aufnehmen** an ist (siehe Progress-Fotos).
+
+## 12. Testdaten
+
+Zum Ausprobieren: **Einstellungen → Testdaten → Testdaten erzeugen** legt Beispieldaten für die letzten 3 Monate an – Trainings (Montag, Donnerstag und meist Samstag) mit steigenden Gewichten, tägliche Liegestütze mit Max-Tests, Gewicht, Bauchumfang, Rezeptaufrufe und Testfotos (vorne, seitlich, hinten am Anfang jedes Monats). Danach sind Verlauf, Heatmap, Fotos, Erfolge und Monatsrückblick gefüllt.
+
+- Deine eigenen Daten bleiben erhalten. Tage, an denen du schon etwas eingetragen hast, werden übersprungen.
+- **Testdaten löschen** entfernt nur die Testdaten wieder – alles auf einmal. Erfolge und der Rückblick-Hinweis werden auf den Stand vor den Testdaten zurückgesetzt.
+- Testdaten nicht mit echten Daten vermischen: Für ein echtes Backup vorher löschen.
 
 ## Lokal testen (am Computer)
 

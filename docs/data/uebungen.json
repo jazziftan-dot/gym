@@ -1,0 +1,970 @@
+{
+  "hinweis": "Anleitungen der Standardübungen. id = id der Übung in der App. Aufbau und Regeln: README, Abschnitt «Übungsanleitungen».",
+  "version": 1,
+  "anleitungen": [
+    {
+      "id": "bankdruecken",
+      "beschreibung": "Die Grundübung für eine kräftige Brust. Die Langhantel wird im Liegen kontrolliert zur Brust gesenkt und wieder nach oben gedrückt. Vordere Schulter und Trizeps arbeiten mit.",
+      "ausfuehrung": [
+        "Rücklings auf die Bank legen, die Augen etwa unter der Stange. Füsse fest auf den Boden stellen.",
+        "Schulterblätter nach hinten-unten ziehen und auf die Bank drücken, leichtes Hohlkreuz zulassen.",
+        "Stange etwas breiter als schulterbreit greifen und mit gestreckten Armen aus der Ablage heben.",
+        "Einatmen und die Stange kontrolliert zur unteren Brust (Höhe Brustbein) senken.",
+        "Kurz die Brust berühren, dann ausatmend kraftvoll nach oben drücken, bis die Arme fast gestreckt sind."
+      ],
+      "technik": [
+        "Ellbogen etwa 45–70° vom Körper, nicht ganz seitlich abspreizen – das schont die Schultern.",
+        "Handgelenke gerade halten, die Stange liegt über dem Unterarm.",
+        "Gesäss bleibt während des ganzen Satzes auf der Bank.",
+        "Bei schweren Sätzen mit Sicherheitsablagen oder einer Hilfsperson trainieren."
+      ],
+      "fehler": [
+        "Stange auf der Brust abfedern lassen statt kontrolliert abzubremsen.",
+        "Schulterblätter lösen sich von der Bank, die Schultern rollen nach vorne.",
+        "Füsse heben vom Boden ab oder das Gesäss hebt sich von der Bank."
+      ]
+    },
+    {
+      "id": "schraegbankdruecken-kh",
+      "beschreibung": "Drücken auf der Schrägbank betont die obere Brust. Mit Kurzhanteln ist der Bewegungsweg grösser als mit der Langhantel, und jede Seite muss allein arbeiten.",
+      "ausfuehrung": [
+        "Bank auf 30–45° einstellen. Mit den Kurzhanteln auf den Oberschenkeln hinsetzen.",
+        "Zurücklegen und die Hanteln dabei auf Schulterhöhe bringen, Handflächen schauen nach vorne.",
+        "Schulterblätter zusammenziehen, Füsse fest auf den Boden.",
+        "Hanteln ausatmend nach oben drücken, oben leicht zueinander führen.",
+        "Kontrolliert wieder absenken, bis die Hanteln seitlich auf Brusthöhe sind."
+      ],
+      "technik": [
+        "Nicht steiler als 45° einstellen, sonst übernimmt vor allem die vordere Schulter.",
+        "Unterarme bleiben senkrecht über den Ellbogen.",
+        "Unten eine leichte Dehnung in der Brust spüren, aber nicht weiter absenken als bequem."
+      ],
+      "fehler": [
+        "Hanteln oben aneinanderschlagen und dabei die Spannung verlieren.",
+        "Ellbogen ganz seitlich auf Schulterhöhe – belastet das Schultergelenk.",
+        "Rücken stark überstrecken, damit das Gewicht hochgeht."
+      ]
+    },
+    {
+      "id": "butterfly",
+      "beschreibung": "Isolationsübung für die Brust an der Maschine. Die Arme werden in einem Bogen vor der Brust zusammengeführt. Gut als Ergänzung nach dem Drücken.",
+      "ausfuehrung": [
+        "Sitzhöhe so einstellen, dass die Griffe etwa auf Brusthöhe sind.",
+        "Rücken an die Lehne, Brust leicht heraus, Schulterblätter zurück.",
+        "Griffe fassen, Ellbogen leicht gebeugt.",
+        "Arme ausatmend in einem Bogen vor der Brust zusammenführen und kurz die Brust anspannen.",
+        "Langsam zurück, bis eine leichte Dehnung in der Brust spürbar ist."
+      ],
+      "technik": [
+        "Der Winkel im Ellbogen bleibt während der ganzen Bewegung gleich.",
+        "Die Bewegung kommt aus der Schulter, nicht aus den Armen.",
+        "Zurück langsamer als nach vorne (etwa 2–3 Sekunden)."
+      ],
+      "fehler": [
+        "Arme strecken und beugen – dann wird es eine Drückbewegung.",
+        "Zu weit nach hinten gehen und die Schultern überdehnen.",
+        "Schultern hochziehen oder den Kopf nach vorne schieben."
+      ]
+    },
+    {
+      "id": "kabelzug-crossover",
+      "beschreibung": "Brustübung am Kabelturm mit gleichmässiger Spannung über den ganzen Weg. Die Arme werden von oben-seitlich vor dem Körper zusammengeführt.",
+      "ausfuehrung": [
+        "Rollen auf Schulterhöhe oder etwas höher einstellen, je einen Griff fassen.",
+        "Einen Schritt nach vorne gehen, leichte Schrittstellung, Oberkörper leicht nach vorne geneigt.",
+        "Ellbogen leicht gebeugt, Arme seitlich geöffnet.",
+        "Griffe ausatmend in einem Bogen nach vorne-unten vor dem Bauch zusammenführen.",
+        "Kurz halten, dann kontrolliert in die Ausgangsposition zurück."
+      ],
+      "technik": [
+        "Stabil stehen, damit sich nur die Arme bewegen.",
+        "Hände treffen sich vor dem Körper, nicht über Kreuz ziehen.",
+        "Lieber leichter und sauber: Die Spannung in der Brust zählt, nicht das Gewicht."
+      ],
+      "fehler": [
+        "Mit dem Oberkörper Schwung holen.",
+        "Ellbogen zu stark beugen – die Übung wird zum Drücken.",
+        "Schultern nach vorne fallen lassen."
+      ]
+    },
+    {
+      "id": "dips",
+      "beschreibung": "Anspruchsvolle Körpergewichtsübung am Barren für Brust und Trizeps. Je weiter der Oberkörper nach vorne geneigt ist, desto mehr arbeitet die Brust.",
+      "ausfuehrung": [
+        "An den Holmen hochstützen, Arme gestreckt, Schultern tief.",
+        "Oberkörper leicht nach vorne neigen, Beine gekreuzt oder gestreckt.",
+        "Einatmen und langsam absenken, bis die Oberarme etwa waagrecht sind.",
+        "Ausatmend wieder hochdrücken, bis die Arme fast gestreckt sind."
+      ],
+      "technik": [
+        "Schultern bleiben unten – nicht zu den Ohren ziehen.",
+        "Nur so tief gehen, wie es ohne Schmerz in der Schulter geht.",
+        "Zu schwer? Mit Gummiband oder an der Dip-Maschine mit Unterstützung beginnen.",
+        "Zusatzgewicht erst, wenn 12 saubere Wiederholungen klappen."
+      ],
+      "fehler": [
+        "Zu tief absinken und die Schulter überdehnen.",
+        "Mit Schwung aus den Beinen hochkommen.",
+        "Unten die Spannung verlieren und in die Schultern fallen."
+      ]
+    },
+    {
+      "id": "liegestuetze",
+      "beschreibung": "Der Klassiker ohne Geräte für Brust, Trizeps und vordere Schulter. Der ganze Körper bleibt dabei gespannt wie ein Brett.",
+      "ausfuehrung": [
+        "Hände etwas breiter als schulterbreit aufsetzen, Finger zeigen nach vorne.",
+        "Beine nach hinten strecken, Körper bildet von Kopf bis Fuss eine gerade Linie.",
+        "Bauch und Gesäss anspannen.",
+        "Einatmen und die Brust kontrolliert bis knapp über den Boden senken.",
+        "Ausatmend wieder hochdrücken, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Ellbogen etwa 45° vom Körper, nicht seitlich abspreizen.",
+        "Blick leicht nach vorne auf den Boden, Kopf in Verlängerung der Wirbelsäule.",
+        "Zu schwer? An einer Bank oder Wand üben. Zu leicht? Füsse erhöhen oder langsamer absenken."
+      ],
+      "fehler": [
+        "Hüfte hängt durch oder streckt sich nach oben.",
+        "Nur halbe Wiederholungen ohne volle Tiefe.",
+        "Kopf voraus zum Boden nicken."
+      ]
+    },
+    {
+      "id": "klimmzuege",
+      "beschreibung": "Eine der besten Übungen für einen breiten, starken Rücken. Mit Obergriff arbeitet vor allem der Latissimus, Bizeps und oberer Rücken helfen mit.",
+      "ausfuehrung": [
+        "Stange im Obergriff etwas breiter als schulterbreit fassen, Daumen um die Stange.",
+        "Mit gestreckten Armen hängen, Schultern aktiv nach unten ziehen.",
+        "Bauch anspannen, Beine ruhig halten.",
+        "Ausatmend hochziehen, bis das Kinn über der Stange ist. Dabei die Ellbogen nach unten zum Körper ziehen.",
+        "Kontrolliert wieder absenken, bis die Arme fast gestreckt sind."
+      ],
+      "technik": [
+        "Gedanklich die Ellbogen in die Hosentaschen ziehen statt mit den Armen ziehen.",
+        "Brust zur Stange führen, nicht nur das Kinn.",
+        "Noch kein Klimmzug? Mit Gummiband, an der Klimmzugmaschine oder mit langsamen Negativen (nur absenken) üben."
+      ],
+      "fehler": [
+        "Mit Schwung aus den Beinen (Kipping) hochkommen.",
+        "Nur halbe Wiederholungen ohne Strecken der Arme unten.",
+        "Schultern unten nicht aktiv halten und locker in die Gelenke hängen."
+      ]
+    },
+    {
+      "id": "chin-ups",
+      "beschreibung": "Klimmzug im Untergriff. Der Bizeps arbeitet hier stärker mit als beim Obergriff, darum schaffen die meisten ein paar Wiederholungen mehr.",
+      "ausfuehrung": [
+        "Stange im Untergriff schulterbreit fassen, Handflächen zeigen zu dir.",
+        "Mit gestreckten Armen hängen, Schultern nach unten ziehen.",
+        "Ausatmend hochziehen, bis das Kinn über der Stange ist.",
+        "Oben kurz Rücken und Bizeps anspannen.",
+        "Langsam absenken, bis die Arme fast gestreckt sind."
+      ],
+      "technik": [
+        "Ellbogen zeigen nach vorne-unten und bleiben eng am Körper.",
+        "Oberkörper leicht nach hinten lehnen, Brust zur Stange.",
+        "Absenken dauert etwa doppelt so lange wie das Hochziehen."
+      ],
+      "fehler": [
+        "Beine anziehen und mit Schwung arbeiten.",
+        "Oben den Kopf nach vorne strecken, um das Kinn über die Stange zu bringen.",
+        "Unten nicht ganz strecken."
+      ]
+    },
+    {
+      "id": "latzug-breit",
+      "beschreibung": "Zugübung an der Maschine für einen breiten Rücken – ideal, um auf Klimmzüge hinzuarbeiten. Das Gewicht lässt sich genau einstellen.",
+      "ausfuehrung": [
+        "Kniepolster so einstellen, dass die Oberschenkel fest darunter sitzen.",
+        "Stange breit im Obergriff fassen und hinsetzen.",
+        "Oberkörper leicht zurücklehnen (etwa 10–20°), Brust heraus.",
+        "Stange ausatmend zur oberen Brust ziehen, die Ellbogen nach unten-hinten führen.",
+        "Kontrolliert nach oben zurück, bis die Arme gestreckt sind und der Rücken gedehnt ist."
+      ],
+      "technik": [
+        "Zuerst die Schulterblätter nach unten ziehen, dann mit den Armen ziehen.",
+        "Stange vor dem Kopf ziehen, nie in den Nacken.",
+        "Oberkörper bleibt während des Satzes im gleichen Winkel."
+      ],
+      "fehler": [
+        "Mit dem ganzen Oberkörper nach hinten werfen.",
+        "Stange in den Nacken ziehen – belastet Schultern und Halswirbelsäule.",
+        "Gewicht oben hochschnellen lassen statt kontrolliert zurückzugeben."
+      ]
+    },
+    {
+      "id": "latzug-eng",
+      "beschreibung": "Latzug mit engem, neutralem Griff (Handflächen zueinander). Der Bewegungsweg ist länger, der untere Latissimus arbeitet stärker.",
+      "ausfuehrung": [
+        "Engen V-Griff einhängen, Kniepolster einstellen.",
+        "Griff fassen, hinsetzen, Oberkörper leicht zurücklehnen.",
+        "Griff ausatmend zur Brust ziehen, Ellbogen dicht am Körper nach unten führen.",
+        "Unten kurz die Schulterblätter zusammendrücken.",
+        "Langsam zurück, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Brust dem Griff entgegenbringen, nicht den Griff zum Bauch ziehen.",
+        "Schultern unten lassen, Nacken locker.",
+        "Volle Streckung oben für die Dehnung im Rücken."
+      ],
+      "fehler": [
+        "Mit Schwung aus dem Oberkörper ziehen.",
+        "Runder Rücken und nach vorne hängende Schultern.",
+        "Nur mit den Armen ziehen, der Rücken bleibt passiv."
+      ]
+    },
+    {
+      "id": "langhantelrudern",
+      "beschreibung": "Freie Grundübung für einen dicken, starken Rücken. Im vorgebeugten Stand wird die Langhantel zum Bauch gezogen. Der untere Rücken hält die Position.",
+      "ausfuehrung": [
+        "Hüftbreit stehen, Langhantel schulterbreit im Obergriff fassen.",
+        "Knie leicht beugen, Oberkörper mit geradem Rücken nach vorne neigen (etwa 45°).",
+        "Arme hängen gestreckt unter den Schultern.",
+        "Stange ausatmend zum Bauchnabel ziehen, Ellbogen nach hinten führen.",
+        "Oben die Schulterblätter zusammendrücken, dann kontrolliert absenken."
+      ],
+      "technik": [
+        "Rücken bleibt die ganze Zeit gerade – Bauch fest anspannen.",
+        "Oberkörperwinkel bleibt gleich, nicht aufrichten.",
+        "Blick schräg nach unten, Nacken neutral."
+      ],
+      "fehler": [
+        "Runder Rücken, besonders bei schwerem Gewicht.",
+        "Oberkörper richtet sich bei jeder Wiederholung auf (Schwung).",
+        "Stange zur Brust statt zum Bauch ziehen."
+      ]
+    },
+    {
+      "id": "kurzhantelrudern",
+      "beschreibung": "Einarmiges Rudern mit Abstützen auf der Bank. Jede Seite arbeitet allein, Ungleichgewichte fallen auf, und der untere Rücken wird geschont.",
+      "ausfuehrung": [
+        "Linkes Knie und linke Hand auf die Bank, rechter Fuss steht seitlich daneben.",
+        "Rücken gerade und etwa parallel zum Boden.",
+        "Kurzhantel in der rechten Hand, Arm hängt gestreckt.",
+        "Hantel ausatmend zur Hüfte ziehen, Ellbogen dicht am Körper nach hinten-oben.",
+        "Kontrolliert absenken, unten den Rücken kurz dehnen. Nach dem Satz Seite wechseln."
+      ],
+      "technik": [
+        "Zur Hüfte ziehen, nicht zur Schulter.",
+        "Oberkörper nicht aufdrehen – Hüfte und Schultern bleiben parallel zur Bank.",
+        "Mit der schwächeren Seite beginnen und gleich viele Wiederholungen machen."
+      ],
+      "fehler": [
+        "Mit Rotation des Oberkörpers Schwung holen.",
+        "Schulter zum Ohr hochziehen.",
+        "Runder Rücken."
+      ]
+    },
+    {
+      "id": "kabelrudern",
+      "beschreibung": "Sitzendes Rudern am Kabel für die Mitte des Rückens. Die gleichmässige Spannung macht die Übung gelenkschonend und gut kontrollierbar.",
+      "ausfuehrung": [
+        "Hinsetzen, Füsse an die Fussstützen, Knie leicht gebeugt.",
+        "Griff fassen und mit geradem Rücken aufrecht sitzen.",
+        "Griff ausatmend zum Bauch ziehen, Ellbogen dicht am Körper nach hinten.",
+        "Schulterblätter am Ende zusammendrücken, Brust heraus.",
+        "Langsam nach vorne zurück, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Oberkörper bleibt aufrecht, höchstens leichte Bewegung in der Hüfte.",
+        "Schultern unten lassen, nicht hochziehen.",
+        "Vorne die Arme strecken und die Schulterblätter leicht nach vorne gleiten lassen."
+      ],
+      "fehler": [
+        "Mit dem ganzen Oberkörper nach hinten reissen.",
+        "Runder Rücken in der Ausgangsposition.",
+        "Ellbogen seitlich abspreizen."
+      ]
+    },
+    {
+      "id": "t-bar-rudern",
+      "beschreibung": "Rudern an der T-Stange, oft mit Brustauflage. Erlaubt schwere Gewichte und trainiert den mittleren und oberen Rücken kräftig.",
+      "ausfuehrung": [
+        "Auf die Plattform stellen (oder Brust auf die Auflage legen), Knie leicht gebeugt.",
+        "Griffe fassen, Rücken gerade, Oberkörper nach vorne geneigt.",
+        "Gewicht ausatmend zur Brust bzw. zum Bauch ziehen, Ellbogen nach hinten.",
+        "Oben Schulterblätter zusammendrücken.",
+        "Kontrolliert absenken, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Rücken die ganze Zeit gerade, Bauch angespannt.",
+        "Mit Brustauflage den unteren Rücken entlasten.",
+        "Gewicht unten nicht ablegen, die Spannung bleibt."
+      ],
+      "fehler": [
+        "Mit den Beinen und dem Oberkörper Schwung holen.",
+        "Runder Rücken bei schwerem Gewicht.",
+        "Zu kurzer Bewegungsweg."
+      ]
+    },
+    {
+      "id": "maschinenrudern",
+      "beschreibung": "Rudern an der Maschine mit Brustpolster. Der Oberkörper ist abgestützt, so kann man sich ganz auf den Rücken konzentrieren.",
+      "ausfuehrung": [
+        "Sitz so einstellen, dass die Griffe etwa auf Brusthöhe sind.",
+        "Brust an das Polster lehnen, Griffe fassen.",
+        "Griffe ausatmend zum Körper ziehen, Ellbogen nach hinten führen.",
+        "Schulterblätter zusammendrücken und kurz halten.",
+        "Langsam zurück, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Brust bleibt am Polster.",
+        "Erst die Schulterblätter bewegen, dann die Arme.",
+        "Breiter Griff betont den oberen Rücken, enger Griff den Latissimus."
+      ],
+      "fehler": [
+        "Sich vom Polster wegdrücken, um mehr Gewicht zu bewegen.",
+        "Schultern hochziehen.",
+        "Gewichtsblöcke zurückschlagen lassen."
+      ]
+    },
+    {
+      "id": "kreuzheben",
+      "beschreibung": "Ganzkörper-Grundübung: Die Langhantel wird mit geradem Rücken vom Boden gehoben. Trainiert unteren Rücken, Gesäss und Beinbeuger, aber auch Griffkraft und Rumpf.",
+      "ausfuehrung": [
+        "Hüftbreit stehen, die Stange über der Fussmitte, nahe am Schienbein.",
+        "In die Hocke gehen, Stange etwas breiter als hüftbreit greifen.",
+        "Rücken gerade, Brust heraus, Schultern über oder knapp vor der Stange.",
+        "Tief einatmen, Bauch fest anspannen und die Stange nah am Körper hochziehen, indem du Beine und Hüfte streckst.",
+        "Oben aufrecht stehen, Gesäss anspannen, nicht nach hinten lehnen.",
+        "Kontrolliert ablegen: zuerst Hüfte nach hinten, dann die Knie beugen."
+      ],
+      "technik": [
+        "Die Stange bleibt während der ganzen Bewegung nah am Körper.",
+        "Hüfte und Schultern steigen gleichzeitig.",
+        "Vor jeder Wiederholung neu Spannung aufbauen.",
+        "Mit leichtem Gewicht die Technik lernen, erst dann steigern."
+      ],
+      "fehler": [
+        "Runder Rücken – grösstes Verletzungsrisiko.",
+        "Stange weit vor den Füssen, dadurch Hebel auf den Rücken.",
+        "Oben ins Hohlkreuz überstrecken."
+      ]
+    },
+    {
+      "id": "rueckenstrecker",
+      "beschreibung": "Übung am Hyperextension-Gerät für den unteren Rücken. Stärkt die Rückenstrecker und hilft, den Rücken im Alltag und bei schweren Übungen zu stabilisieren.",
+      "ausfuehrung": [
+        "Gerät so einstellen, dass die Hüfte knapp über dem Polster liegt.",
+        "Füsse einhaken, Arme vor der Brust kreuzen.",
+        "Oberkörper mit geradem Rücken langsam nach vorne-unten senken.",
+        "Ausatmend wieder hochkommen, bis der Körper eine gerade Linie bildet."
+      ],
+      "technik": [
+        "Oben nur bis zur geraden Linie – nicht ins Hohlkreuz.",
+        "Langsam und kontrolliert, ohne Schwung.",
+        "Zu leicht? Eine Hantelscheibe vor der Brust halten."
+      ],
+      "fehler": [
+        "Oben stark überstrecken.",
+        "Mit Schwung arbeiten.",
+        "Kopf in den Nacken legen."
+      ]
+    },
+    {
+      "id": "schulterdruecken-kh",
+      "beschreibung": "Drücken über Kopf mit Kurzhanteln für kräftige Schultern. Im Sitzen mit Rückenlehne ist die Übung stabil und schont den unteren Rücken.",
+      "ausfuehrung": [
+        "Bank fast senkrecht einstellen (etwa 80–90°), hinsetzen.",
+        "Kurzhanteln auf Schulterhöhe bringen, Handflächen nach vorne.",
+        "Rücken an die Lehne, Bauch anspannen, Füsse fest am Boden.",
+        "Hanteln ausatmend nach oben drücken, bis die Arme fast gestreckt sind.",
+        "Kontrolliert zurück auf Schulterhöhe senken."
+      ],
+      "technik": [
+        "Ellbogen leicht vor dem Körper, nicht ganz seitlich.",
+        "Unterarme bleiben senkrecht unter den Hanteln.",
+        "Oben nicht durchstrecken, damit die Spannung bleibt."
+      ],
+      "fehler": [
+        "Ins Hohlkreuz ausweichen, um das Gewicht hochzubringen.",
+        "Hanteln zu tief absenken und die Spannung verlieren.",
+        "Mit den Beinen Schwung holen."
+      ]
+    },
+    {
+      "id": "military-press",
+      "beschreibung": "Stehendes Drücken der Langhantel über Kopf. Trainiert Schultern und Trizeps und verlangt einen stabilen, angespannten Rumpf.",
+      "ausfuehrung": [
+        "Langhantel auf Schulterhöhe aus dem Ständer nehmen, Griff etwas breiter als schulterbreit.",
+        "Hüftbreit stehen, Gesäss und Bauch fest anspannen.",
+        "Stange liegt vorne auf den Schultern, Ellbogen leicht vor der Stange.",
+        "Ausatmend senkrecht nach oben drücken, den Kopf kurz nach hinten nehmen und nach dem Passieren wieder unter die Stange schieben.",
+        "Oben die Arme strecken, dann kontrolliert zurück auf die Schultern."
+      ],
+      "technik": [
+        "Die Stange bewegt sich in einer geraden Linie über der Fussmitte.",
+        "Der Rumpf bleibt wie ein Brett gespannt – kein Hohlkreuz.",
+        "Knie gestreckt, sonst wird es ein Push Press mit Beinschwung."
+      ],
+      "fehler": [
+        "Weit nach hinten lehnen, um das Gewicht hochzubekommen.",
+        "Stange vor dem Gesicht in einem Bogen führen.",
+        "Handgelenke nach hinten abknicken."
+      ]
+    },
+    {
+      "id": "seitheben",
+      "beschreibung": "Isolationsübung für die seitliche Schulter – sie macht die Schultern optisch breiter. Leichtes Gewicht und saubere Technik sind hier wichtiger als viel Last.",
+      "ausfuehrung": [
+        "Aufrecht stehen, Kurzhanteln seitlich neben dem Körper, Handflächen zum Körper.",
+        "Ellbogen leicht beugen und so halten.",
+        "Arme ausatmend seitlich anheben, bis sie etwa auf Schulterhöhe sind.",
+        "Kurz halten, dann langsam absenken."
+      ],
+      "technik": [
+        "Mit den Ellbogen führen, die Hände sind nicht höher als die Ellbogen.",
+        "Leicht nach vorne geneigt stehen, Arme minimal vor dem Körper.",
+        "Absenken dauert 2–3 Sekunden.",
+        "Schultern unten lassen, der Nacken bleibt locker."
+      ],
+      "fehler": [
+        "Mit dem Oberkörper Schwung holen.",
+        "Schultern zu den Ohren hochziehen – dann arbeitet vor allem der Trapez.",
+        "Zu schweres Gewicht und darum zu kleiner Bewegungsweg."
+      ]
+    },
+    {
+      "id": "reverse-butterfly",
+      "beschreibung": "Butterfly in umgekehrter Richtung für die hintere Schulter und den oberen Rücken. Gleicht viel Drückarbeit aus und hilft bei einer aufrechten Haltung.",
+      "ausfuehrung": [
+        "An der Butterfly-Maschine mit der Brust zum Polster sitzen.",
+        "Griffe auf Schulterhöhe einstellen und mit leicht gebeugten Armen fassen.",
+        "Arme ausatmend in einem Bogen nach hinten-aussen führen, bis sie etwa auf Höhe des Körpers sind.",
+        "Kurz halten, dann langsam zurück."
+      ],
+      "technik": [
+        "Bewegung kommt aus der Schulter, die Arme bleiben gleich gebeugt.",
+        "Nicht zu weit nach hinten – die Schulterblätter nur leicht zusammenziehen.",
+        "Leichtes Gewicht, dafür 12–15 saubere Wiederholungen."
+      ],
+      "fehler": [
+        "Schultern hochziehen.",
+        "Mit Schwung arbeiten und nach hinten reissen.",
+        "Sich vom Polster wegdrücken."
+      ]
+    },
+    {
+      "id": "face-pulls",
+      "beschreibung": "Kabelübung mit Seil für hintere Schulter und oberen Rücken. Sehr gut für gesunde Schultern und als Ausgleich zu Bankdrücken und Liegestützen.",
+      "ausfuehrung": [
+        "Kabelrolle auf Kopfhöhe oder etwas höher einstellen, Seil einhängen.",
+        "Seil mit beiden Händen fassen (Daumen zeigen nach hinten) und einen Schritt zurückgehen.",
+        "Seil ausatmend Richtung Gesicht ziehen und dabei die Hände nach aussen auseinanderziehen.",
+        "Am Ende sind die Ellbogen hoch und die Hände neben den Ohren. Kurz halten.",
+        "Kontrolliert nach vorne zurück."
+      ],
+      "technik": [
+        "Ellbogen bleiben auf Schulterhöhe oder höher.",
+        "Am Ende die Hände nach hinten drehen, als würdest du einen Bizeps zeigen.",
+        "Aufrecht stehen, ohne nach hinten zu lehnen."
+      ],
+      "fehler": [
+        "Zu schweres Gewicht und mit dem Oberkörper ziehen.",
+        "Seil zum Hals oder zur Brust ziehen.",
+        "Ellbogen sinken nach unten – dann wird es Rudern."
+      ]
+    },
+    {
+      "id": "langhantel-curls",
+      "beschreibung": "Die Grundübung für den Bizeps. Mit der Langhantel kann man am meisten Gewicht bewegen, beide Arme arbeiten gleichzeitig.",
+      "ausfuehrung": [
+        "Aufrecht stehen, Langhantel schulterbreit im Untergriff fassen.",
+        "Arme hängen gestreckt, Ellbogen am Körper.",
+        "Stange ausatmend in einem Bogen zu den Schultern beugen.",
+        "Oben kurz den Bizeps anspannen.",
+        "Langsam wieder absenken, bis die Arme fast gestreckt sind."
+      ],
+      "technik": [
+        "Ellbogen bleiben seitlich am Körper und wandern nicht nach vorne.",
+        "Oberkörper ruhig halten, Knie leicht locker.",
+        "Absenken dauert etwa 2–3 Sekunden."
+      ],
+      "fehler": [
+        "Mit dem Oberkörper und der Hüfte schwingen.",
+        "Unten nicht ganz strecken (halbe Wiederholungen).",
+        "Handgelenke einrollen oder nach hinten abknicken."
+      ]
+    },
+    {
+      "id": "kurzhantel-curls",
+      "beschreibung": "Bizeps-Curls mit Kurzhanteln, abwechselnd oder gleichzeitig. Jeder Arm arbeitet allein, und die Hand kann während der Bewegung nach aussen drehen.",
+      "ausfuehrung": [
+        "Aufrecht stehen oder sitzen, Kurzhanteln seitlich, Handflächen zum Körper.",
+        "Hantel ausatmend hochbeugen und dabei die Handfläche nach oben drehen.",
+        "Oben den Bizeps anspannen, kleiner Finger leicht höher als der Daumen.",
+        "Langsam absenken und die Hand wieder zum Körper drehen.",
+        "Abwechselnd oder beide Arme gleichzeitig."
+      ],
+      "technik": [
+        "Ellbogen bleiben fix am Körper.",
+        "Das Drehen der Hand (Supination) aktiviert den Bizeps zusätzlich.",
+        "Lieber leichter und dafür voll strecken."
+      ],
+      "fehler": [
+        "Mit Schwung aus dem Oberkörper.",
+        "Ellbogen nach vorne schieben, dann hilft die Schulter mit.",
+        "Hanteln unten fallen lassen."
+      ]
+    },
+    {
+      "id": "hammer-curls",
+      "beschreibung": "Curls mit neutralem Griff (Daumen oben). Trainiert neben dem Bizeps besonders den Oberarmmuskel darunter und die Unterarme – für dickere Arme und mehr Griffkraft.",
+      "ausfuehrung": [
+        "Aufrecht stehen, Kurzhanteln seitlich, Handflächen zeigen zum Körper.",
+        "Hanteln ausatmend hochbeugen, die Daumen zeigen dabei nach oben.",
+        "Oben kurz anspannen.",
+        "Langsam absenken, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Griff bleibt während der ganzen Bewegung neutral.",
+        "Ellbogen am Körper, Oberkörper ruhig.",
+        "Variante: Hantel vor dem Körper zur gegenüberliegenden Schulter führen."
+      ],
+      "fehler": [
+        "Mit Schwung arbeiten.",
+        "Handgelenke abknicken.",
+        "Zu schnelles Absenken."
+      ]
+    },
+    {
+      "id": "sz-curls",
+      "beschreibung": "Bizeps-Curls mit der gewellten SZ-Stange. Der leicht gedrehte Griff entlastet die Handgelenke im Vergleich zur geraden Langhantel.",
+      "ausfuehrung": [
+        "SZ-Stange an den inneren, schrägen Griffflächen im Untergriff fassen.",
+        "Aufrecht stehen, Arme gestreckt, Ellbogen am Körper.",
+        "Stange ausatmend zu den Schultern beugen.",
+        "Oben kurz halten.",
+        "Kontrolliert absenken."
+      ],
+      "technik": [
+        "Ellbogen bleiben seitlich am Körper.",
+        "Gute Wahl, wenn die gerade Langhantel in den Handgelenken drückt.",
+        "Unten fast ganz strecken, aber die Spannung halten."
+      ],
+      "fehler": [
+        "Oberkörper schwingt mit.",
+        "Ellbogen wandern nach vorne.",
+        "Stange unten fallen lassen."
+      ]
+    },
+    {
+      "id": "scottcurls",
+      "beschreibung": "Curls an der Scottbank (Preacher Curls). Die Oberarme liegen auf dem Polster, so ist kein Schwung möglich und der Bizeps arbeitet isoliert.",
+      "ausfuehrung": [
+        "Sitzhöhe so einstellen, dass die Achseln oben am Polster anliegen.",
+        "SZ-Stange oder Kurzhantel im Untergriff fassen, Oberarme flach auf dem Polster.",
+        "Gewicht ausatmend nach oben beugen.",
+        "Oben kurz anspannen.",
+        "Langsam absenken, bis die Arme fast gestreckt sind."
+      ],
+      "technik": [
+        "Unten nicht ganz durchstrecken – das schont die Ellbogen.",
+        "Oberarme bleiben die ganze Zeit auf dem Polster.",
+        "Leichter als bei normalen Curls beginnen."
+      ],
+      "fehler": [
+        "Unten ruckartig ganz durchstrecken.",
+        "Gesäss vom Sitz heben oder sich nach hinten lehnen.",
+        "Zu schweres Gewicht, darum nur halbe Wiederholungen."
+      ]
+    },
+    {
+      "id": "konzentrationscurls",
+      "beschreibung": "Einarmige Curls im Sitzen, der Ellbogen ist am Oberschenkel abgestützt. Ermöglicht eine sehr bewusste, saubere Bewegung.",
+      "ausfuehrung": [
+        "Auf eine Bank setzen, Beine gespreizt.",
+        "Ellbogen des Arbeitsarms innen am Oberschenkel abstützen, Arm hängt gestreckt.",
+        "Hantel ausatmend zur Schulter beugen.",
+        "Oben den Bizeps fest anspannen und kurz halten.",
+        "Langsam absenken. Nach dem Satz Arm wechseln."
+      ],
+      "technik": [
+        "Oberarm bleibt am Oberschenkel, nur der Unterarm bewegt sich.",
+        "Oberkörper ruhig, nicht mitbewegen.",
+        "Gut als letzte Bizepsübung im Training."
+      ],
+      "fehler": [
+        "Mit der Schulter nachhelfen.",
+        "Zu schnell absenken.",
+        "Oberkörper nach hinten lehnen."
+      ]
+    },
+    {
+      "id": "kabel-curls",
+      "beschreibung": "Bizeps-Curls am Kabel. Das Kabel hält die Spannung über den ganzen Bewegungsweg, auch unten, wo Hanteln kaum Widerstand geben.",
+      "ausfuehrung": [
+        "Kabelrolle ganz unten einstellen, Stange oder Seil einhängen.",
+        "Griff im Untergriff fassen, einen kleinen Schritt zurück.",
+        "Aufrecht stehen, Ellbogen am Körper.",
+        "Griff ausatmend zu den Schultern beugen.",
+        "Kontrolliert absenken, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Ellbogen fix lassen, nur die Unterarme bewegen sich.",
+        "Mit dem Seil als Griff werden es Hammer-Curls am Kabel.",
+        "Gleichmässiges Tempo, keine Pausen unten."
+      ],
+      "fehler": [
+        "Sich nach hinten lehnen und mit dem Körpergewicht ziehen.",
+        "Ellbogen nach vorne heben.",
+        "Gewicht zurückschnellen lassen."
+      ]
+    },
+    {
+      "id": "trizepsdruecken-kabel",
+      "beschreibung": "Trizepsdrücken am Kabel mit Stange oder Seil. Einfache und gelenkschonende Isolationsübung für die Rückseite der Oberarme.",
+      "ausfuehrung": [
+        "Kabelrolle oben einstellen, Stange oder Seil einhängen.",
+        "Griff fassen, aufrecht stehen, Oberkörper leicht nach vorne geneigt.",
+        "Ellbogen seitlich am Körper, Unterarme etwa waagrecht.",
+        "Griff ausatmend nach unten drücken, bis die Arme gestreckt sind.",
+        "Kontrolliert zurück, bis die Unterarme wieder waagrecht sind."
+      ],
+      "technik": [
+        "Nur die Unterarme bewegen sich, die Ellbogen bleiben am Körper.",
+        "Mit dem Seil unten die Hände nach aussen ziehen – zusätzliche Spannung.",
+        "Schultern unten und hinten halten."
+      ],
+      "fehler": [
+        "Mit dem Oberkörper nach vorne kippen und drücken.",
+        "Ellbogen wandern nach vorne und hinten.",
+        "Zu weit hochkommen lassen, die Spannung geht verloren."
+      ]
+    },
+    {
+      "id": "french-press",
+      "beschreibung": "Trizepsübung im Liegen mit der SZ-Stange (Skull Crusher). Die Stange wird zur Stirn gesenkt und wieder nach oben gestreckt – trainiert besonders den langen Trizepskopf.",
+      "ausfuehrung": [
+        "Rücklings auf die Bank legen, SZ-Stange mit engem Obergriff über der Brust halten.",
+        "Oberarme etwas nach hinten Richtung Kopf neigen und so halten.",
+        "Stange durch Beugen der Ellbogen langsam Richtung Stirn bzw. knapp hinter den Kopf senken.",
+        "Ausatmend die Arme wieder strecken."
+      ],
+      "technik": [
+        "Ellbogen zeigen zur Decke und gehen nicht nach aussen.",
+        "Oberarme bleiben ruhig, nur die Ellbogen beugen und strecken.",
+        "Mit leichtem Gewicht beginnen – die Ellbogen brauchen Zeit."
+      ],
+      "fehler": [
+        "Ellbogen seitlich auseinanderfallen lassen.",
+        "Zu schweres Gewicht und darum Drücken statt Strecken.",
+        "Zu schnell absenken."
+      ]
+    },
+    {
+      "id": "trizeps-ueberkopf",
+      "beschreibung": "Trizepsstrecken über dem Kopf mit Kurzhantel oder Kabel. Die Dehnung über dem Kopf trainiert den langen Trizepskopf besonders gut.",
+      "ausfuehrung": [
+        "Aufrecht sitzen oder stehen, eine Kurzhantel mit beiden Händen an der Scheibe fassen.",
+        "Hantel mit gestreckten Armen über den Kopf bringen.",
+        "Bauch anspannen, Rücken gerade.",
+        "Hantel durch Beugen der Ellbogen langsam hinter den Kopf senken.",
+        "Ausatmend wieder nach oben strecken."
+      ],
+      "technik": [
+        "Ellbogen zeigen nach vorne-oben und bleiben nah am Kopf.",
+        "Oberarme bewegen sich kaum.",
+        "Rücken an eine Lehne, wenn das Hohlkreuz zu gross wird."
+      ],
+      "fehler": [
+        "Ellbogen weit nach aussen.",
+        "Ins Hohlkreuz ausweichen.",
+        "Zu schnelles Absenken hinter den Kopf."
+      ]
+    },
+    {
+      "id": "enges-bankdruecken",
+      "beschreibung": "Bankdrücken mit schulterbreitem Griff. Der Trizeps übernimmt hier mehr Arbeit als beim normalen Bankdrücken, man kann aber trotzdem schweres Gewicht nehmen.",
+      "ausfuehrung": [
+        "Rücklings auf die Bank, Füsse fest am Boden, Schulterblätter zurück.",
+        "Langhantel etwa schulterbreit greifen (nicht enger).",
+        "Stange aus der Ablage heben.",
+        "Kontrolliert zur unteren Brust senken, Ellbogen nah am Körper.",
+        "Ausatmend hochdrücken, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Schulterbreit reicht – zu eng belastet die Handgelenke.",
+        "Ellbogen bleiben dicht am Körper.",
+        "Gleiche Grundtechnik wie beim Bankdrücken."
+      ],
+      "fehler": [
+        "Hände berühren sich fast in der Mitte der Stange.",
+        "Ellbogen seitlich abspreizen.",
+        "Stange auf der Brust abfedern."
+      ]
+    },
+    {
+      "id": "bankdips",
+      "beschreibung": "Dips zwischen Bank und Boden (oder zwei Bänken) mit dem eigenen Körpergewicht. Einfache Trizepsübung, die fast überall geht.",
+      "ausfuehrung": [
+        "Hände hinter dem Körper schulterbreit auf die Bankkante, Finger zeigen nach vorne.",
+        "Beine nach vorne stellen, Gesäss vor der Bank.",
+        "Einatmend absenken, bis die Oberarme etwa waagrecht sind.",
+        "Ausatmend wieder hochdrücken, bis die Arme gestreckt sind."
+      ],
+      "technik": [
+        "Rücken bleibt nah an der Bank.",
+        "Schultern tief halten, nicht zu den Ohren ziehen.",
+        "Leichter mit gebeugten Knien, schwerer mit gestreckten oder erhöhten Beinen."
+      ],
+      "fehler": [
+        "Zu tief absenken – belastet die Schultern.",
+        "Mit den Beinen nachhelfen.",
+        "Ellbogen seitlich nach aussen."
+      ]
+    },
+    {
+      "id": "kniebeugen",
+      "beschreibung": "Die Königsübung für die Beine: Mit der Langhantel auf dem oberen Rücken in die Hocke gehen und wieder aufstehen. Trainiert Quadrizeps und Gesäss, der Rumpf stabilisiert.",
+      "ausfuehrung": [
+        "Langhantel im Rack auf Schulterhöhe einstellen, darunter treten und die Stange auf den oberen Rücken (nicht auf den Nacken) legen.",
+        "Stange etwas breiter als schulterbreit fassen, aus dem Rack heben und zwei Schritte zurückgehen.",
+        "Füsse etwa schulterbreit, Fussspitzen leicht nach aussen.",
+        "Tief einatmen, Bauch anspannen und Hüfte nach hinten-unten bewegen, als würdest du dich auf einen Stuhl setzen.",
+        "So tief gehen, wie es mit geradem Rücken geht – ideal bis die Oberschenkel waagrecht sind.",
+        "Ausatmend über die ganze Fusssohle kraftvoll aufstehen."
+      ],
+      "technik": [
+        "Knie zeigen in die gleiche Richtung wie die Fussspitzen.",
+        "Gewicht bleibt über der Fussmitte, die Fersen bleiben am Boden.",
+        "Brust bleibt oben, der Blick geradeaus.",
+        "Sicherheitsablagen im Rack auf passende Höhe einstellen."
+      ],
+      "fehler": [
+        "Knie fallen nach innen.",
+        "Fersen heben ab, das Gewicht wandert auf die Zehen.",
+        "Runder Rücken in der Tiefe."
+      ]
+    },
+    {
+      "id": "beinpresse",
+      "beschreibung": "Beintraining an der Maschine. Der Rücken ist abgestützt, darum kann man die Beine auch ohne viel Technik schwer belasten.",
+      "ausfuehrung": [
+        "Hinsetzen, Rücken und Gesäss ganz an die Lehne.",
+        "Füsse schulterbreit in der Mitte der Plattform aufsetzen.",
+        "Sicherung lösen und die Plattform mit fast gestreckten Beinen halten.",
+        "Einatmend die Knie beugen und die Plattform langsam zu dir kommen lassen, bis die Knie etwa 90° gebeugt sind.",
+        "Ausatmend über die ganze Fusssohle wieder wegdrücken, ohne die Knie ganz durchzustrecken."
+      ],
+      "technik": [
+        "Gesäss bleibt auf dem Sitz – nur so tief, wie es ohne Abheben geht.",
+        "Füsse höher auf der Plattform: mehr Gesäss und Beinbeuger; tiefer: mehr Quadrizeps.",
+        "Knie zeigen in Richtung der Fussspitzen."
+      ],
+      "fehler": [
+        "Knie oben ganz durchdrücken.",
+        "Zu tief gehen, sodass sich das Becken einrollt und der Rücken rund wird.",
+        "Hände auf die Knie stützen und mitdrücken."
+      ]
+    },
+    {
+      "id": "rumaenisches-kreuzheben",
+      "beschreibung": "Kreuzheben mit fast gestreckten Beinen für Beinbeuger und Gesäss. Die Bewegung kommt aus der Hüfte, die Hantel gleitet nah an den Beinen nach unten.",
+      "ausfuehrung": [
+        "Aufrecht stehen, Langhantel oder Kurzhanteln vor den Oberschenkeln.",
+        "Knie leicht beugen und diesen Winkel halten.",
+        "Hüfte nach hinten schieben und den Oberkörper mit geradem Rücken nach vorne neigen.",
+        "Die Hantel nah an den Beinen bis etwa Mitte Schienbein senken, bis die Beinbeuger deutlich gedehnt sind.",
+        "Ausatmend die Hüfte nach vorne bringen und wieder aufrichten, oben das Gesäss anspannen."
+      ],
+      "technik": [
+        "Gedanklich die Hüfte nach hinten zur Wand schieben statt nach unten beugen.",
+        "Rücken bleibt die ganze Zeit gerade.",
+        "Nur so tief gehen, wie der Rücken gerade bleibt."
+      ],
+      "fehler": [
+        "Runder Rücken, um tiefer zu kommen.",
+        "Knie zu stark beugen – dann wird es eine Kniebeuge.",
+        "Hantel weit vor den Beinen."
+      ]
+    },
+    {
+      "id": "ausfallschritte",
+      "beschreibung": "Einbeinige Beinübung mit Kurzhanteln für Quadrizeps und Gesäss. Trainiert auch Gleichgewicht und gleicht Unterschiede zwischen den Beinen aus.",
+      "ausfuehrung": [
+        "Aufrecht stehen, Kurzhanteln seitlich neben dem Körper.",
+        "Einen grossen Schritt nach vorne machen.",
+        "Beide Knie beugen, bis das hintere Knie knapp über dem Boden ist.",
+        "Über die Ferse des vorderen Beins kraftvoll zurück in den Stand drücken.",
+        "Bein wechseln (oder alle Wiederholungen mit einem Bein, dann wechseln)."
+      ],
+      "technik": [
+        "Vorderes Knie bleibt etwa über dem Fussgelenk und kippt nicht nach innen.",
+        "Oberkörper bleibt aufrecht.",
+        "Schrittbreite etwa hüftbreit, nicht auf einer Linie wie auf einem Seil."
+      ],
+      "fehler": [
+        "Zu kleiner Schritt, das vordere Knie schiebt weit über die Zehen.",
+        "Hinteres Knie knallt auf den Boden.",
+        "Oberkörper fällt nach vorne."
+      ]
+    },
+    {
+      "id": "beinstrecker",
+      "beschreibung": "Isolationsübung an der Maschine für die Vorderseite der Oberschenkel. Gut als Ergänzung nach Kniebeugen oder Beinpresse.",
+      "ausfuehrung": [
+        "Lehne so einstellen, dass die Knie genau auf Höhe der Drehachse sind.",
+        "Fusspolster knapp über den Füssen an das Schienbein legen.",
+        "Griffe seitlich fassen, Gesäss bleibt auf dem Sitz.",
+        "Beine ausatmend strecken und oben kurz anspannen.",
+        "Langsam wieder beugen."
+      ],
+      "technik": [
+        "Gleichmässiges Tempo, oben 1 Sekunde halten.",
+        "Fussspitzen zeigen nach oben.",
+        "Lieber 12–15 saubere Wiederholungen als schweres Gewicht."
+      ],
+      "fehler": [
+        "Mit Schwung nach oben kicken.",
+        "Gesäss hebt vom Sitz ab.",
+        "Gewicht unten fallen lassen."
+      ]
+    },
+    {
+      "id": "beinbeuger",
+      "beschreibung": "Isolationsübung an der Maschine für die Rückseite der Oberschenkel. Starke Beinbeuger schützen die Knie und gleichen viel Quadrizepstraining aus.",
+      "ausfuehrung": [
+        "Maschine einstellen: Knie auf Höhe der Drehachse, Polster knapp über den Fersen.",
+        "Hinlegen bzw. hinsetzen und die Griffe fassen.",
+        "Beine ausatmend so weit wie möglich beugen.",
+        "Kurz halten, dann langsam wieder strecken."
+      ],
+      "technik": [
+        "Hüfte bleibt auf dem Polster bzw. am Sitz.",
+        "Absenken langsamer als Beugen (2–3 Sekunden).",
+        "Unten nicht ganz ablegen, die Spannung halten."
+      ],
+      "fehler": [
+        "Hüfte hebt ab, um mehr Gewicht zu bewegen.",
+        "Ruckartige Bewegungen.",
+        "Zu kurzer Bewegungsweg."
+      ]
+    },
+    {
+      "id": "wadenheben",
+      "beschreibung": "Training für die Waden im Stehen an der Maschine, an der Beinpresse oder auf einer Stufe. Die Waden mögen viele Wiederholungen und einen vollen Bewegungsweg.",
+      "ausfuehrung": [
+        "Mit den Fussballen auf die Kante einer Stufe oder der Maschine stellen.",
+        "Fersen langsam so tief wie möglich absenken und die Waden dehnen.",
+        "Ausatmend so hoch wie möglich auf die Zehenspitzen drücken.",
+        "Oben 1 Sekunde halten, dann langsam absenken."
+      ],
+      "technik": [
+        "Knie bleiben fast gestreckt.",
+        "Unten kurz in der Dehnung verharren, nicht abfedern.",
+        "Über die Grosszehe nach oben drücken, nicht über die Aussenkante."
+      ],
+      "fehler": [
+        "Kleine, wippende Bewegungen ohne vollen Bewegungsweg.",
+        "Mit den Knien mitfedern.",
+        "Zu schnelles Tempo."
+      ]
+    },
+    {
+      "id": "crunches",
+      "beschreibung": "Einfache Bauchübung am Boden. Der Oberkörper wird nur so weit eingerollt, bis die Schulterblätter abheben – das trainiert den geraden Bauchmuskel.",
+      "ausfuehrung": [
+        "Rücklings auf den Boden legen, Knie gebeugt, Füsse aufgestellt.",
+        "Hände an die Schläfen oder vor der Brust kreuzen.",
+        "Ausatmend den Oberkörper einrollen, bis die Schulterblätter abheben.",
+        "Oben kurz den Bauch anspannen.",
+        "Langsam wieder ablegen."
+      ],
+      "technik": [
+        "Der untere Rücken bleibt am Boden.",
+        "Zwischen Kinn und Brust passt eine Faust.",
+        "Kleine, kontrollierte Bewegung ist richtig."
+      ],
+      "fehler": [
+        "Mit den Händen am Kopf ziehen.",
+        "Ganz aufsitzen – dann arbeitet vor allem der Hüftbeuger.",
+        "Mit Schwung arbeiten."
+      ]
+    },
+    {
+      "id": "beinheben-haengend",
+      "beschreibung": "Anspruchsvolle Bauchübung an der Klimmzugstange. Die Beine werden im Hängen angehoben – trainiert vor allem den unteren Bauch und die Griffkraft.",
+      "ausfuehrung": [
+        "An der Stange im Obergriff hängen, Arme gestreckt, Schultern aktiv.",
+        "Bauch anspannen, Körper ruhig halten.",
+        "Beine ausatmend anheben – gebeugt bis zur Brust oder gestreckt bis auf Hüfthöhe.",
+        "Oben das Becken leicht einrollen.",
+        "Langsam absenken, ohne zu schwingen."
+      ],
+      "technik": [
+        "Das Becken einrollen, nicht nur die Beine heben.",
+        "Einfacher mit gebeugten Knien oder an der Dip-Station mit Unterarmstütze.",
+        "Zwischen den Wiederholungen nicht pendeln."
+      ],
+      "fehler": [
+        "Mit Schwung arbeiten und pendeln.",
+        "Nur die Beine heben, das Becken bleibt passiv.",
+        "Beine fallen lassen."
+      ]
+    },
+    {
+      "id": "kabel-crunches",
+      "beschreibung": "Crunches kniend am Kabel. Das Gewicht lässt sich genau einstellen, so kann man den Bauch wie andere Muskeln gezielt steigern.",
+      "ausfuehrung": [
+        "Seil oben am Kabelzug einhängen, davor knien.",
+        "Seil seitlich neben dem Kopf halten.",
+        "Hüfte bleibt fix, den Oberkörper ausatmend nach unten einrollen.",
+        "Unten den Bauch fest anspannen, Ellbogen Richtung Oberschenkel.",
+        "Langsam wieder aufrollen."
+      ],
+      "technik": [
+        "Die Bewegung kommt aus der Wirbelsäule, nicht aus der Hüfte.",
+        "Hände bleiben beim Kopf, die Arme ziehen nicht.",
+        "Lieber 12–15 saubere Wiederholungen."
+      ],
+      "fehler": [
+        "Mit dem Körpergewicht nach unten fallen – die Hüfte beugt sich.",
+        "Mit den Armen ziehen.",
+        "Zu schweres Gewicht."
+      ]
+    },
+    {
+      "id": "russian-twists",
+      "beschreibung": "Drehübung im Sitzen für die seitlichen Bauchmuskeln. Mit einer Hantelscheibe oder einem Medizinball wird sie schwerer.",
+      "ausfuehrung": [
+        "Hinsetzen, Knie gebeugt, Fersen am Boden oder leicht angehoben.",
+        "Oberkörper mit geradem Rücken etwa 45° nach hinten lehnen.",
+        "Hände vor der Brust zusammen (oder Gewicht halten).",
+        "Oberkörper kontrolliert nach rechts drehen, dann nach links.",
+        "Jede Seite zählt als eine Wiederholung."
+      ],
+      "technik": [
+        "Die Drehung kommt aus dem Oberkörper, nicht nur aus den Armen.",
+        "Rücken bleibt gerade.",
+        "Langsam und kontrolliert statt schnell."
+      ],
+      "fehler": [
+        "Runder Rücken.",
+        "Nur die Arme hin und her schwingen.",
+        "Zu schnelles Tempo."
+      ]
+    },
+    {
+      "id": "plank",
+      "beschreibung": "Statische Halteübung im Unterarmstütz. Stärkt den ganzen Rumpf und hilft, den Körper bei anderen Übungen stabil zu halten.",
+      "ausfuehrung": [
+        "Unterarme schulterbreit auf den Boden, Ellbogen unter den Schultern.",
+        "Beine nach hinten strecken, auf den Zehenspitzen abstützen.",
+        "Körper bildet eine gerade Linie von Kopf bis Fersen.",
+        "Bauch und Gesäss anspannen und die Position halten.",
+        "Ruhig weiteratmen."
+      ],
+      "technik": [
+        "Gedanklich die Ellbogen zu den Füssen ziehen – mehr Spannung im Bauch.",
+        "Lieber kürzer und sauber halten als lange mit durchhängender Hüfte.",
+        "Zu schwer? Mit den Knien am Boden beginnen."
+      ],
+      "fehler": [
+        "Hüfte hängt durch – belastet den unteren Rücken.",
+        "Gesäss weit nach oben strecken.",
+        "Luft anhalten."
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { icons } from '../icons.js';
 import { liveRecords } from '../stats.js';
 import { primeAudio, startRestTimer, stopRestTimer } from '../timer.js';
 import { esc, showToast } from '../ui.js';
+import { openGuide } from './anleitung.js';
 import { openPicker } from './training-auswahl.js';
 import {
   clearActiveWorkout,
@@ -176,6 +177,14 @@ export async function renderActive(root, ctx, workout) {
       return;
     }
 
+    if (action === 'info') {
+      // Anleitung als Bottom Sheet – das Training bleibt offen, der Pausentimer läuft weiter
+      const { exIndex } = position(button);
+      const entry = workout.exercises[exIndex];
+      openGuide(entry, { editHref: `#/uebungen/${encodeURIComponent(entry.exerciseId)}?zurueck=training` });
+      return;
+    }
+
     if (action === 'apply-suggestion' || action === 'dismiss-suggestion') {
       const { exIndex } = position(button);
       const entry = workout.exercises[exIndex];
@@ -300,7 +309,10 @@ function exerciseCard(entry, exIndex) {
           <h2 class="exercise__name">${esc(entry.name)}</h2>
           <p class="exercise__last">${lastText(entry)}</p>
         </div>
-        <button type="button" class="icon-btn" data-action="remove-exercise" aria-label="${esc(entry.name)} entfernen">${icons.trash}</button>
+        <div class="exercise__actions">
+          <button type="button" class="icon-btn" data-action="info" aria-label="Anleitung: ${esc(entry.name)}">${icons.info}</button>
+          <button type="button" class="icon-btn" data-action="remove-exercise" aria-label="${esc(entry.name)} entfernen">${icons.trash}</button>
+        </div>
       </div>
       ${entry.suggestion && !entry.suggestionState ? suggestionBox(entry) : ''}
       <div class="sets ${isTime ? 'sets--time' : ''}">

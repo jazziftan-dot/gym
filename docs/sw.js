@@ -4,9 +4,9 @@
 //   1. VERSION erhöhen (sonst bekommt das iPhone die neue Version nicht)
 //   2. neue Dateien in ASSETS eintragen
 // Ausnahme: Dateien in data/ (z. B. rezepte.json) – die holt der Service Worker bei jedem
-// Öffnen im Hintergrund neu (siehe DATA_PATH). Neue Rezepte brauchen darum keine neue VERSION.
+// Öffnen im Hintergrund neu (siehe DATA_PATH). Neue Rezepte und Anleitungen brauchen darum keine neue VERSION.
 
-const VERSION = '0.6.0';
+const VERSION = '0.7.0';
 const CACHE_PREFIX = 'gym-'; // Präfix, weil sich alle GitHub-Pages-Projekte die Domain teilen
 const CACHE = `${CACHE_PREFIX}${VERSION}`;
 const DATA_PATH = '/data/';
@@ -23,7 +23,9 @@ const ASSETS = [
   'js/db.js',
   'js/exercises.js',
   'js/format.js',
+  'js/guides.js',
   'js/icons.js',
+  'js/muscles.js',
   'js/nutrition.js',
   'js/profile.js',
   'js/pwa.js',
@@ -33,9 +35,11 @@ const ASSETS = [
   'js/body.js',
   'js/recipes.js',
   'js/recipe-store.js',
+  'js/sheet.js',
   'js/timer.js',
   'js/ui.js',
   'js/workouts.js',
+  'js/views/anleitung.js',
   'js/views/home.js',
   'js/views/training.js',
   'js/views/training-aktiv.js',
@@ -57,6 +61,7 @@ const ASSETS = [
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
   'data/rezepte.json',
+  'data/uebungen.json',
 ];
 
 self.addEventListener('install', (event) => {

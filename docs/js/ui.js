@@ -115,6 +115,18 @@ export function textField({ name, label, value = '', placeholder = '', maxlength
     </div>`;
 }
 
+/** Mehrzeiliges Textfeld */
+export function textAreaField({ name, label, value = '', placeholder = '', rows = 4, maxlength = 4000 }) {
+  const id = `field-${name}`;
+  return `
+    <div class="field" data-field="${name}">
+      <label class="field__label" for="${id}">${esc(label)}</label>
+      <textarea class="input input--textarea" id="${id}" name="${name}" rows="${rows}" maxlength="${maxlength}" autocapitalize="sentences"
+        placeholder="${esc(placeholder)}" aria-describedby="${id}-error">${esc(value)}</textarea>
+      <p class="field__error" id="${id}-error" hidden></p>
+    </div>`;
+}
+
 /** Auswahl als grosse Karten (Radio-Buttons). options: [{ id, label, hint? }] */
 export function choiceGroup({ name, legend, options, value, columns = 1, hideLegend = false }) {
   return `

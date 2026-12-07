@@ -1,4 +1,5 @@
 import { createBackupFile, getBackupStatus, importBackupInteractive, saveBackupFile } from '../backup.js';
+import { createDemoData, deleteDemoData, getDemoInfo } from '../demo.js';
 import { formatDate, formatNumber, relativeDay } from '../format.js';
 import { icons } from '../icons.js';
 import { getBackupIncludesPhotos, photoStorageInfo, setBackupIncludesPhotos } from '../photo-store.js';
@@ -6,14 +7,17 @@ import { formatBytes } from '../photos.js';
 import { findActivity, findGoal, findSex } from '../nutrition.js';
 import { getProfile, profileAge, targetsForProfile } from '../profile.js';
 import { getAppVersion, isStandalone } from '../pwa.js';
+import { loadRecipes } from '../recipe-store.js';
+import { keyToTime } from '../tracking.js';
 import { esc, showToast } from '../ui.js';
 
 export async function render(root, ctx) {
-  const [status, profile, withPhotos, photoInfo] = await Promise.all([
+  const [status, profile, withPhotos, photoInfo, demo] = await Promise.all([
     getBackupStatus(),
     getProfile(),
     getBackupIncludesPhotos(),
     photoStorageInfo(),
+    getDemoInfo(),
   ]);
 
   root.innerHTML = `
@@ -35,6 +39,8 @@ export async function render(root, ctx) {
       </label>
       <p class="hint">Speichere die Datei mit «In Dateien sichern», z.&nbsp;B. in iCloud Drive. Beim Import werden alle aktuellen Daten ersetzt.</p>
     </section>
+
+    ${demoCard(demo)}
 
     <section class="card">
       <h2 class="card__title">App</h2>
@@ -96,6 +102,42 @@ export async function render(root, ctx) {
     backupFile.catch(() => {});
   });
 
+  // Testdaten
+  root.querySelector('[data-action="demo-create"]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const ok = window.confirm(
+      'Testdaten für die letzten 3 Monate erzeugen?\n\nTrainings, Liegestütze, Gewicht, Bauchumfang und Testfotos kommen dazu. Deine eigenen Daten bleiben erhalten; Tage mit eigenen Einträgen werden übersprungen. Du kannst alles mit «Testdaten löschen» wieder entfernen.',
+    );
+    if (!ok) return;
+    button.disabled = true;
+    try {
+      const recipeIds = await loadRecipes()
+        .then(({ recipes }) => recipes.map((r) => r.id))
+        .catch(() => []);
+      const result = await createDemoData({ weightKg: profile?.weightKg ?? 75, recipeIds });
+      showToast(`Testdaten erzeugt: ${result.workouts} Trainings, ${result.pushupDays} Tage Liegestütze, ${result.photos} Fotos.`, { duration: 5000 });
+      await ctx.refresh();
+    } catch (err) {
+      console.error(err);
+      showToast(`Testdaten konnten nicht erzeugt werden: ${err.message}`, { duration: 5000 });
+      button.disabled = false;
+    }
+  });
+  root.querySelector('[data-action="demo-delete"]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    if (!window.confirm('Alle Testdaten löschen?\n\nDeine eigenen Einträge bleiben erhalten.')) return;
+    button.disabled = true;
+    try {
+      await deleteDemoData();
+      showToast('Testdaten gelöscht.');
+      await ctx.refresh();
+    } catch (err) {
+      console.error(err);
+      showToast(`Testdaten konnten nicht gelöscht werden: ${err.message}`, { duration: 5000 });
+      button.disabled = false;
+    }
+  });
+
   getAppVersion().then((version) => {
     root.querySelector('[data-ref="version"]').textContent = version ?? '–';
   });
@@ -113,6 +155,25 @@ export async function render(root, ctx) {
   } else {
     $storage.textContent = 'Unbekannt';
   }
+}
+
+function demoCard(demo) {
+  if (demo) {
+    return `
+      <section class="card" data-ref="demo">
+        <h2 class="card__title">Testdaten</h2>
+        <p class="card__text">Testdaten sind aktiv (erzeugt am ${formatDate(demo.createdAt)}, für ${formatDate(keyToTime(demo.from))} bis ${formatDate(keyToTime(demo.to))}).</p>
+        <button type="button" class="btn btn--ghost btn--danger btn--block" data-action="demo-delete">${icons.trash}<span>Testdaten löschen</span></button>
+        <p class="hint">Entfernt alle Testdaten. Erfolge und Rückblick-Hinweis werden auf den Stand vorher zurückgesetzt.</p>
+      </section>`;
+  }
+  return `
+    <section class="card" data-ref="demo">
+      <h2 class="card__title">Testdaten</h2>
+      <p class="card__text">Beispieldaten für die letzten 3 Monate, um Verlauf, Heatmap, Fotos, Erfolge und Monatsrückblick auszuprobieren.</p>
+      <button type="button" class="btn btn--secondary btn--block" data-action="demo-create">${icons.plus}<span>Testdaten erzeugen</span></button>
+      <p class="hint">Lassen sich jederzeit wieder vollständig löschen. Deine eigenen Daten bleiben unverändert.</p>
+    </section>`;
 }
 
 function showStatus(el, { lastBackupAt, due }) {

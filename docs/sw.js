@@ -39,6 +39,7 @@ const ASSETS = [
   'js/achievement-store.js',
   'js/celebrate.js',
   'js/review.js',
+  'js/demo.js',
   'js/body.js',
   'js/recipes.js',
   'js/recipe-store.js',

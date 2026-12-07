@@ -8,6 +8,8 @@ import { computeAchievements } from '../achievement-store.js';
 import { nextAchievements, progressText } from '../achievements.js';
 import { getBackupStatus } from '../backup.js';
 import { medalHtml } from '../celebrate.js';
+import { getSetting, setSetting } from '../db.js';
+import { monthLabel, REVIEW_SEEN_KEY, reviewReminder } from '../review.js';
 import { listBodyEntries, saveBodyValues } from '../body.js';
 import { formatDate, formatNumber, relativeDay } from '../format.js';
 import { icons } from '../icons.js';
@@ -34,7 +36,7 @@ import {
   weightTrend,
 } from '../tracking.js';
 import { esc, renderErrors, showToast, targetsHtml } from '../ui.js';
-import { countWorkoutsSince, getActiveWorkout } from '../workouts.js';
+import { countWorkoutsSince, getActiveWorkout, listWorkouts } from '../workouts.js';
 import { fillThumbs, thumbHtml } from './fotos-teile.js';
 import { renderBody, WAIST_HINT, waistChart, waistHead, WEIGHT_HINT, weightChart, weightHead } from './home-koerper.js';
 import { maxTestChart, renderPushups, TEST_HINT } from './home-liegestuetze.js';
@@ -53,7 +55,7 @@ export async function render(root, ctx, { params, query }) {
 }
 
 async function renderHome(root, ctx) {
-  const [backup, profile, activeWorkout, days, goal, bodyEntries, workoutsThisWeek, photos, photoSnooze, achievements] = await Promise.all([
+  const [backup, profile, activeWorkout, days, goal, bodyEntries, workoutsThisWeek, photos, photoSnooze, achievements, workouts, reviewSeen] = await Promise.all([
     getBackupStatus(),
     getProfile(),
     getActiveWorkout(),
@@ -64,7 +66,10 @@ async function renderHome(root, ctx) {
     listPhotos(),
     getPhotoSnooze(),
     computeAchievements(),
+    listWorkouts(),
+    getSetting(REVIEW_SEEN_KEY, null),
   ]);
+  const reviewMonth = reviewReminder({ workouts, pushupDays: days, bodyEntries, photos }, reviewSeen);
   const reminder = photoReminder(photos, todayKey(), { snoozedUntil: photoSnooze });
   const state = {
     today: todayKey(),
@@ -80,6 +85,7 @@ async function renderHome(root, ctx) {
   root.innerHTML = `
     <section class="summary summary--3 overview" data-ref="overview" aria-label="Übersicht"></section>
     ${activeWorkout ? workoutBanner(activeWorkout) : ''}
+    ${reviewMonth ? reviewBanner(reviewMonth) : ''}
     ${backup.due ? backupBanner(backup.lastBackupAt) : ''}
     ${reminder ? photoBanner(reminder) : ''}
     ${isIOSBrowserTab() ? installBanner() : ''}
@@ -183,6 +189,11 @@ async function renderHome(root, ctx) {
     if (!button) return;
     const { action } = button.dataset;
     if (action === 'backup') ctx.navigate('einstellungen');
+    if (action === 'review-dismiss') {
+      await setSetting(REVIEW_SEEN_KEY, button.dataset.month);
+      root.querySelector('[data-ref="review-banner"]')?.remove();
+      showToast('Den Rückblick findest du jederzeit unter Verlauf → Kalender.');
+    }
     if (action === 'photo-snooze') {
       await snoozePhotoReminder(state.today);
       root.querySelector('[data-ref="photo-banner"]')?.remove();
@@ -481,6 +492,23 @@ function backupBanner(lastBackupAt) {
         </div>
       </div>
       <button type="button" class="btn btn--primary btn--block" data-action="backup">${icons.download}<span>Jetzt sichern</span></button>
+    </section>`;
+}
+
+function reviewBanner(month) {
+  return `
+    <section class="banner banner--info banner--review" data-ref="review-banner">
+      <div class="banner__body">
+        <span class="banner__icon">${icons.calendar}</span>
+        <div>
+          <p class="banner__title">Dein Rückblick für ${esc(monthLabel(month, { year: false }))} ist bereit</p>
+          <p class="banner__text">Trainings, Rekorde, Liegestütze, Gewicht und Erfolge des Monats auf einen Blick.</p>
+        </div>
+      </div>
+      <div class="button-row">
+        <a class="btn btn--primary" href="#/rueckblick/${month}?zurueck=home">${icons.chart}<span>Ansehen</span></a>
+        <button type="button" class="btn btn--ghost" data-action="review-dismiss" data-month="${month}">Ausblenden</button>
+      </div>
     </section>`;
 }
 

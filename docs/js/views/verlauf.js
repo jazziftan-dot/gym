@@ -248,6 +248,11 @@ function calendarView({ workouts, query }) {
       <div class="cal__grid">${monthGrid(year, month).flat().map(cell).join('')}</div>
       <p class="cal__legend"><span class="cal__dot"></span>Trainingstag – antippen für die Details</p>
     </section>
+    ${
+      isCurrent
+        ? ''
+        : `<a class="btn btn--secondary btn--block review-link" href="#/rueckblick/${monthKey(year, month)}?zurueck=${encodeURIComponent(here)}">${icons.chart}<span>Monatsrückblick ${esc(monthFormat.format(new Date(year, month, 1)).split(' ')[0])}</span></a>`
+    }
 
     ${
       dayList.length

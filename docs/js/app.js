@@ -16,6 +16,7 @@ import * as profil from './views/profil.js';
 import * as uebungen from './views/uebungen.js';
 import * as fotos from './views/fotos.js';
 import * as erfolge from './views/erfolge.js';
+import * as rueckblick from './views/rueckblick.js';
 
 const ROUTES = [
   { id: 'home', label: 'Home', icon: icons.home, view: home },
@@ -28,6 +29,7 @@ const ROUTES = [
   { id: 'uebungen', label: 'Übungen', view: uebungen, tab: false, parent: 'training' },
   { id: 'fotos', label: 'Progress-Fotos', view: fotos, tab: false, parent: 'home' },
   { id: 'erfolge', label: 'Erfolge', view: erfolge, tab: false, parent: 'home' },
+  { id: 'rueckblick', label: 'Rückblick', view: rueckblick, tab: false, parent: 'verlauf' },
 ];
 const DEFAULT_ROUTE = 'home';
 

@@ -12,6 +12,7 @@ import * as rezepte from './views/rezepte.js';
 import * as einstellungen from './views/einstellungen.js';
 import * as profil from './views/profil.js';
 import * as uebungen from './views/uebungen.js';
+import * as fotos from './views/fotos.js';
 
 const ROUTES = [
   { id: 'home', label: 'Home', icon: icons.home, view: home },
@@ -22,6 +23,7 @@ const ROUTES = [
   // Ohne eigenen Tab; parent bestimmt, welcher Tab hervorgehoben wird
   { id: 'profil', label: 'Profil', view: profil, tab: false, parent: 'einstellungen' },
   { id: 'uebungen', label: 'Übungen', view: uebungen, tab: false, parent: 'training' },
+  { id: 'fotos', label: 'Progress-Fotos', view: fotos, tab: false, parent: 'home' },
 ];
 const DEFAULT_ROUTE = 'home';
 

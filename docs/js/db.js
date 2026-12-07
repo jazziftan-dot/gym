@@ -32,12 +32,25 @@ const MIGRATIONS = [
   (db) => {
     db.createObjectStore('recipeFavorites', { keyPath: 'id' });
   },
+  // v5: Progress-Fotos – Angaben mit kleinem Vorschaubild (photos) und das Bild als JPEG-Data-URL
+  // (photoImages, gleiche id). Getrennt, damit die Galerie nicht alle grossen Bilder laden muss.
+  (db) => {
+    const photos = db.createObjectStore('photos', { keyPath: 'id' });
+    photos.createIndex('date', 'date');
+    db.createObjectStore('photoImages', { keyPath: 'id' });
+  },
 ];
 
 export const DB_VERSION = MIGRATIONS.length;
 
 /** Stores, die keine Nutzerdaten enthalten (zählen nicht für die Backup-Erinnerung) */
 const INTERNAL_STORES = ['settings'];
+
+/**
+ * Fotos sind im Backup optional (Einstellungen → «Fotos ins Backup aufnehmen»).
+ * Enthält ein Backup diese Stores nicht, bleiben die vorhandenen Fotos beim Import erhalten.
+ */
+export const PHOTO_STORES = ['photos', 'photoImages'];
 
 let dbPromise;
 
@@ -166,19 +179,29 @@ export async function countUserRecords() {
   return counts.reduce((sum, n) => sum + n, 0);
 }
 
-/** Liest alle Stores aus – Grundlage für das JSON-Backup */
-export async function exportAll() {
+/**
+ * Liest alle Stores aus – Grundlage für das JSON-Backup.
+ * exclude: Stores, die nicht ins Backup sollen (z. B. PHOTO_STORES); sie stehen dann in excludedStores.
+ */
+export async function exportAll({ exclude = [] } = {}) {
   const db = await openDB();
-  const names = [...db.objectStoreNames];
+  const names = [...db.objectStoreNames].filter((name) => !exclude.includes(name));
   const tx = db.transaction(names);
   const lists = await Promise.all(names.map((name) => requestToPromise(tx.objectStore(name).getAll())));
   const stores = Object.fromEntries(names.map((name, i) => [name, lists[i]]));
+  const excludedStores = [...db.objectStoreNames].filter((name) => exclude.includes(name));
   return {
     app: 'gym',
     schemaVersion: DB_VERSION,
     exportedAt: new Date().toISOString(),
+    ...(excludedStores.length && { excludedStores }),
     stores,
   };
+}
+
+/** Werden beim Import dieses Backups die vorhandenen Fotos behalten? (Backup ohne Fotos) */
+export function keepsPhotos(backup) {
+  return PHOTO_STORES.some((name) => !(name in (backup?.stores ?? {})));
 }
 
 /** Prüft, ob ein eingelesenes Objekt ein gültiges Backup ist. Wirft sonst einen Fehler. */
@@ -203,11 +226,13 @@ export function validateBackup(backup) {
 /**
  * Ersetzt ALLE Daten durch den Inhalt des Backups – in einer einzigen Transaktion:
  * Entweder klappt alles, oder es bleibt alles beim Alten.
+ * Ausnahme Fotos: Fehlen sie im Backup (ohne Fotos exportiert oder älter als v5), bleiben die vorhandenen.
  */
 export async function importAll(backup) {
   validateBackup(backup);
   const db = await openDB();
-  const names = [...db.objectStoreNames];
+  const keep = keepsPhotos(backup) ? PHOTO_STORES : [];
+  const names = [...db.objectStoreNames].filter((name) => !keep.includes(name));
   const tx = db.transaction(names, 'readwrite');
   const done = transactionDone(tx);
   try {

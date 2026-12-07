@@ -1,5 +1,5 @@
 // Home: Übersicht (Trainings diese Woche, Liegestütz-Serie, Gewichtstrend), Liegestütze heute,
-// Körpergewicht, Bauchumfang und Tagesziele
+// Körpergewicht, Bauchumfang, Progress-Fotos und Tagesziele
 //   #/home                 diese Ansicht
 //   #/home/liegestuetze    Liegestütze im Detail (home-liegestuetze.js)
 //   #/home/koerper         Gewicht und Bauchumfang im Detail (home-koerper.js)
@@ -8,6 +8,8 @@ import { getBackupStatus } from '../backup.js';
 import { listBodyEntries, saveBodyValues } from '../body.js';
 import { formatDate, formatNumber, relativeDay } from '../format.js';
 import { icons } from '../icons.js';
+import { getPhotoSnooze, listPhotos, snoozePhotoReminder } from '../photo-store.js';
+import { photoReminder } from '../photos.js';
 import { findGoal } from '../nutrition.js';
 import { getProfile, saveProfile, targetsForProfile } from '../profile.js';
 import { addRound, getPushupGoal, listPushupDays, removeRoundAt } from '../pushups.js';
@@ -16,6 +18,7 @@ import { startOfWeek } from '../stats.js';
 import {
   bodySeries,
   currentAverage,
+  keyToTime,
   dayTotals,
   defaultRoundReps,
   maxTests,
@@ -29,6 +32,7 @@ import {
 } from '../tracking.js';
 import { esc, renderErrors, showToast, targetsHtml } from '../ui.js';
 import { countWorkoutsSince, getActiveWorkout } from '../workouts.js';
+import { fillThumbs, thumbHtml } from './fotos-teile.js';
 import { renderBody, WAIST_HINT, waistChart, waistHead, WEIGHT_HINT, weightChart, weightHead } from './home-koerper.js';
 import { maxTestChart, renderPushups, TEST_HINT } from './home-liegestuetze.js';
 
@@ -43,7 +47,7 @@ export async function render(root, ctx, { params, query }) {
 }
 
 async function renderHome(root, ctx) {
-  const [backup, profile, activeWorkout, days, goal, bodyEntries, workoutsThisWeek] = await Promise.all([
+  const [backup, profile, activeWorkout, days, goal, bodyEntries, workoutsThisWeek, photos, photoSnooze] = await Promise.all([
     getBackupStatus(),
     getProfile(),
     getActiveWorkout(),
@@ -51,7 +55,10 @@ async function renderHome(root, ctx) {
     getPushupGoal(),
     listBodyEntries(),
     countWorkoutsSince(startOfWeek(Date.now())),
+    listPhotos(),
+    getPhotoSnooze(),
   ]);
+  const reminder = photoReminder(photos, todayKey(), { snoozedUntil: photoSnooze });
   const state = {
     today: todayKey(),
     profile,
@@ -67,11 +74,14 @@ async function renderHome(root, ctx) {
     <section class="summary summary--3 overview" data-ref="overview" aria-label="Übersicht"></section>
     ${activeWorkout ? workoutBanner(activeWorkout) : ''}
     ${backup.due ? backupBanner(backup.lastBackupAt) : ''}
+    ${reminder ? photoBanner(reminder) : ''}
     ${isIOSBrowserTab() ? installBanner() : ''}
     <section class="card" data-ref="pushups"></section>
     <section class="card" data-ref="weight"></section>
     <section class="card" data-ref="waist"></section>
+    <section class="card" data-ref="photos">${photosCard(photos)}</section>
     <section class="card" data-ref="targets"></section>`;
+  fillThumbs(root, photos);
 
   const $ = (ref) => root.querySelector(`[data-ref="${ref}"]`);
 
@@ -157,6 +167,11 @@ async function renderHome(root, ctx) {
     if (!button) return;
     const { action } = button.dataset;
     if (action === 'backup') ctx.navigate('einstellungen');
+    if (action === 'photo-snooze') {
+      await snoozePhotoReminder(state.today);
+      root.querySelector('[data-ref="photo-banner"]')?.remove();
+      showToast('Erinnerung in 7 Tagen wieder.');
+    }
     if (action === 'reps-minus' || action === 'reps-plus') {
       const current = validateReps($('pushups').querySelector('[name="reps"]').value).value ?? state.reps;
       setReps(current + (action === 'reps-plus' ? 1 : -1));
@@ -451,6 +466,46 @@ function backupBanner(lastBackupAt) {
       </div>
       <button type="button" class="btn btn--primary btn--block" data-action="backup">${icons.download}<span>Jetzt sichern</span></button>
     </section>`;
+}
+
+function photoBanner({ lastDate, days }) {
+  return `
+    <section class="banner banner--info" data-ref="photo-banner">
+      <div class="banner__body">
+        <span class="banner__icon">${icons.camera}</span>
+        <div>
+          <p class="banner__title">Zeit für ein Progress-Foto</p>
+          <p class="banner__text">Dein letztes Foto ist vom ${formatDate(keyToTime(lastDate))} (vor ${days} Tagen). Ein Foto pro Monat zeigt deinen Fortschritt am besten.</p>
+        </div>
+      </div>
+      <div class="button-row">
+        <a class="btn btn--primary" href="#/fotos/neu">${icons.camera}<span>Foto</span></a>
+        <button type="button" class="btn btn--ghost" data-action="photo-snooze">Später</button>
+      </div>
+    </section>`;
+}
+
+function photosCard(photos) {
+  if (!photos.length) {
+    return `
+      <h2 class="card__title">Progress-Fotos</h2>
+      <p class="card__text">Halte deinen Fortschritt fest: vorne, seitlich und hinten – am besten einmal pro Monat.</p>
+      <a class="btn btn--secondary btn--block" href="#/fotos/neu">${icons.camera}<span>Erstes Foto aufnehmen</span></a>`;
+  }
+  const lastDate = photos[0].date; // listPhotos: neueste zuerst
+  const latest = photos.filter((p) => p.date === lastDate);
+  const time = keyToTime(lastDate);
+  return `
+    <div class="card__head">
+      <h2 class="card__title">Progress-Fotos</h2>
+      <a class="link-btn" href="#/fotos">Alle (${photos.length})</a>
+    </div>
+    <div class="photo-row">${latest.map((p) => thumbHtml(p, { href: `#/fotos/foto/${encodeURIComponent(p.id)}` })).join('')}</div>
+    <p class="hint">Letztes Foto: ${formatDate(time)} (${relativeDay(time)})</p>
+    <div class="button-row">
+      <a class="btn btn--secondary" href="#/fotos/neu">${icons.camera}<span>Neues Foto</span></a>
+      ${photos.length >= 2 ? `<a class="btn btn--secondary" href="#/fotos/vergleich">${icons.compare}<span>Vergleich</span></a>` : ''}
+    </div>`;
 }
 
 function installBanner() {

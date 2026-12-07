@@ -1,7 +1,7 @@
 // Backup: Export und Import aller Daten als JSON-Datei, Erinnerung nach 14 Tagen
 
 import { BACKUP_REMINDER_DAYS, DAY_MS } from './config.js';
-import { countUserRecords, exportAll, getSetting, importAll, setSetting, validateBackup } from './db.js';
+import { countUserRecords, exportAll, getSetting, importAll, keepsPhotos, PHOTO_STORES, setSetting, validateBackup } from './db.js';
 import { formatDate } from './format.js';
 import { showToast } from './ui.js';
 
@@ -41,8 +41,10 @@ export function backupFileName(date = new Date()) {
   return `gym-backup-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.json`;
 }
 
+/** Backup-Datei erstellen; Fotos nur, wenn «Fotos ins Backup aufnehmen» eingeschaltet ist */
 export async function createBackupFile() {
-  const data = await exportAll();
+  const withPhotos = (await getSetting('backupIncludePhotos', false)) === true;
+  const data = await exportAll({ exclude: withPhotos ? [] : PHOTO_STORES });
   return new File([JSON.stringify(data, null, 2)], backupFileName(), { type: 'application/json' });
 }
 
@@ -131,7 +133,10 @@ export async function importBackupInteractive(ctx) {
     const data = await readBackupFile(file);
     const exportedAt = new Date(data.exportedAt);
     const from = Number.isNaN(exportedAt.getTime()) ? '' : ` vom ${formatDate(exportedAt)}`;
-    if (!window.confirm(`Backup${from} wiederherstellen?\n\nAlle aktuellen Daten werden dabei ersetzt.`)) return false;
+    const photos = keepsPhotos(data)
+      ? ' Das Backup enthält keine Fotos – deine Progress-Fotos auf diesem Gerät bleiben erhalten.'
+      : ' Auch die Progress-Fotos werden durch die Fotos aus dem Backup ersetzt.';
+    if (!window.confirm(`Backup${from} wiederherstellen?\n\nAlle aktuellen Daten werden dabei ersetzt.${photos}`)) return false;
     await restoreBackup(data);
     showToast('Backup wiederhergestellt.');
     await ctx.refresh();

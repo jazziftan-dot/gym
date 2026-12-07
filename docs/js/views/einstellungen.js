@@ -1,13 +1,20 @@
 import { createBackupFile, getBackupStatus, importBackupInteractive, saveBackupFile } from '../backup.js';
 import { formatDate, formatNumber, relativeDay } from '../format.js';
 import { icons } from '../icons.js';
+import { getBackupIncludesPhotos, photoStorageInfo, setBackupIncludesPhotos } from '../photo-store.js';
+import { formatBytes } from '../photos.js';
 import { findActivity, findGoal, findSex } from '../nutrition.js';
 import { getProfile, profileAge, targetsForProfile } from '../profile.js';
 import { getAppVersion, isStandalone } from '../pwa.js';
 import { esc, showToast } from '../ui.js';
 
 export async function render(root, ctx) {
-  const [status, profile] = await Promise.all([getBackupStatus(), getProfile()]);
+  const [status, profile, withPhotos, photoInfo] = await Promise.all([
+    getBackupStatus(),
+    getProfile(),
+    getBackupIncludesPhotos(),
+    photoStorageInfo(),
+  ]);
 
   root.innerHTML = `
     ${profileCard(profile)}
@@ -19,6 +26,13 @@ export async function render(root, ctx) {
         <button type="button" class="btn btn--primary btn--block" data-action="export">${icons.download}<span>Backup exportieren</span></button>
         <button type="button" class="btn btn--secondary btn--block" data-action="import">${icons.upload}<span>Backup importieren</span></button>
       </div>
+      <label class="switch-row">
+        <span class="switch-row__text">
+          <span class="switch-row__title">Fotos ins Backup aufnehmen</span>
+          <span class="switch-row__hint" data-ref="photo-info"></span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-ref="photos-switch" ${withPhotos ? 'checked' : ''}>
+      </label>
       <p class="hint">Speichere die Datei mit «In Dateien sichern», z.&nbsp;B. in iCloud Drive. Beim Import werden alle aktuellen Daten ersetzt.</p>
     </section>
 
@@ -64,6 +78,23 @@ export async function render(root, ctx) {
   });
 
   $import.addEventListener('click', () => importBackupInteractive(ctx));
+
+  // Fotos im Backup: Schalter ändert die vorbereitete Datei
+  const $photoSwitch = root.querySelector('[data-ref="photos-switch"]');
+  const showPhotoInfo = () => {
+    const { count, bytes } = photoInfo;
+    const size = count ? `${count} ${count === 1 ? 'Foto' : 'Fotos'}, ca. ${formatBytes(bytes)}` : 'Noch keine Fotos';
+    root.querySelector('[data-ref="photo-info"]').textContent = $photoSwitch.checked
+      ? `${size} – die Backup-Datei wird entsprechend grösser.`
+      : `${size}. Ohne Fotos bleibt die Datei klein; die Fotos bleiben nur auf diesem Gerät.`;
+  };
+  showPhotoInfo();
+  $photoSwitch.addEventListener('change', async () => {
+    await setBackupIncludesPhotos($photoSwitch.checked);
+    showPhotoInfo();
+    backupFile = createBackupFile();
+    backupFile.catch(() => {});
+  });
 
   getAppVersion().then((version) => {
     root.querySelector('[data-ref="version"]').textContent = version ?? '–';
